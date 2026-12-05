@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Amortized Path Shadowing and settlement forecasts for delta-hedged index calls.">
+    <meta name="description" content="Settlement forecast results for delta-hedged index calls using Amortized Path Shadowing.">
     <title>Forecasting settlement cash flows for delta-hedged index calls</title>
     <style>
       :root {
@@ -11,8 +11,8 @@
         --paper: #f8f7f2;
         --white: #fefdf9;
         --ink: #192d31;
-        --muted: #44565a;
-        --line: #cbd3cf;
+        --muted: #45565a;
+        --line: #ccd4d0;
         --teal: #086962;
         --rust: #a5442c;
         --serif: Georgia, 'Times New Roman', serif;
@@ -20,7 +20,6 @@
       }
 
       *, *::before, *::after { box-sizing: border-box; }
-
       body {
         margin: 0;
         background: var(--paper);
@@ -28,281 +27,336 @@
         font: 1rem/1.65 var(--sans);
       }
 
-      .shell {
-        width: min(100% - 3rem, 68rem);
-        margin-inline: auto;
-      }
-
+      .shell { width: min(100% - 3rem, 68rem); margin-inline: auto; }
       .site-header {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: baseline;
-        gap: .5rem 1.5rem;
-        padding-block: 1.4rem;
+        gap: .55rem 1.5rem;
+        padding-block: 1.2rem;
         border-bottom: 1px solid var(--line);
         font-size: .875rem;
       }
 
       .project-name { font-weight: 650; }
-
-      a {
-        color: var(--teal);
-        text-underline-offset: .22em;
-      }
-
-      a:focus-visible {
+      .site-header nav { display: flex; gap: 1.15rem; }
+      a { color: var(--teal); text-underline-offset: .22em; }
+      a:focus-visible, summary:focus-visible {
         outline: .15rem solid var(--teal);
         outline-offset: .25rem;
       }
 
       main { padding-bottom: clamp(3rem, 9vw, 6rem); }
-
-      .hero {
-        display: grid;
-        gap: clamp(2rem, 4vw, 3.25rem);
-        align-items: center;
-        padding-block: clamp(2.65rem, 7vw, 5.75rem);
-      }
-
-      h1, h2, p, figure { margin: 0; }
-
-      h1, h2 {
-        font-family: var(--serif);
-        font-weight: 400;
-      }
-
+      h1, h2, h3, p, figure { margin: 0; }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
       h1 {
-        max-width: 18ch;
-        font-size: clamp(2.65rem, 5.4vw, 4.45rem);
-        line-height: 1.02;
+        max-width: 24ch;
+        font-size: clamp(2.45rem, 5.4vw, 4.15rem);
+        line-height: 1.03;
         letter-spacing: -.045em;
         text-wrap: balance;
       }
 
-      h2 {
-        font-size: clamp(1.65rem, 3vw, 2.15rem);
-        line-height: 1.15;
-        letter-spacing: -.02em;
-      }
-
-      p { max-width: 62ch; }
-
+      h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.15; letter-spacing: -.025em; }
+      h3 { font-size: clamp(1.25rem, 2.3vw, 1.55rem); line-height: 1.2; letter-spacing: -.015em; }
+      p { max-width: 69ch; }
+      .intro { padding-block: clamp(2.2rem, 5.6vw, 4.4rem) clamp(1.8rem, 4.6vw, 3.3rem); }
       .lead {
-        margin-top: 1.45rem;
+        margin-top: 1.05rem;
         color: var(--muted);
-        font-size: clamp(1rem, 1.7vw, 1.14rem);
+        font-size: 1.08rem;
       }
 
-      .figure {
-        min-width: 0;
-        padding: clamp(1rem, 3vw, 1.6rem);
+      .section { padding-block: clamp(1.85rem, 4.5vw, 3rem); border-top: 1px solid var(--line); }
+      .section > p { margin-top: .7rem; }
+      .subhead { color: var(--muted); }
+      .summary-grid { display: grid; gap: .7rem; margin-top: 1.15rem; }
+      .metric {
+        --market: var(--teal);
+        padding: clamp(.9rem, 2.5vw, 1.35rem);
         border: 1px solid var(--line);
-        border-top: .18rem solid var(--teal);
+        border-top: .17rem solid var(--market);
         background: var(--white);
       }
 
-      .chart-title {
+      .metric.uk { --market: var(--rust); }
+      .metric h3 { font-family: var(--sans); font-size: .95rem; font-weight: 650; }
+      .metric p { margin-top: .35rem; }
+      .metric strong {
+        display: inline-block;
+        margin-right: .34em;
+        color: var(--market);
+        font: 400 clamp(2.05rem, 4vw, 2.9rem)/1.12 var(--serif);
+        letter-spacing: -.04em;
+      }
+
+      .metric .context, .chart-caption, .note {
         color: var(--muted);
-        font-size: .78rem;
-        font-weight: 650;
+        font-size: .87rem;
       }
 
-      .plot {
-        position: relative;
-        height: clamp(8rem, 20vw, 13rem);
-        margin-top: .2rem;
+      .interval-figure {
+        margin-top: 1.15rem;
+        padding: clamp(.85rem, 2.4vw, 1.6rem);
+        border: 1px solid var(--line);
+        background: var(--white);
       }
 
-      .plot > span { position: absolute; }
-
-      .guide {
-        top: 12%;
-        bottom: 12%;
-        border-left: 1px solid var(--line);
-      }
-
-      /* Positions are shared by both paths, their markers, and the day labels. */
-      .start { left: 7%; }
-      .middle { left: 50%; }
-      .end { left: 93%; }
-
-      .baseline {
-        top: 50%;
-        right: 7%;
-        left: 7%;
-        border-top: 1px dashed var(--line);
-      }
-
-      .path { inset: 0; }
-
-      .path-rise {
-        background: var(--teal);
-        clip-path: polygon(7% 49.15%, 50% 17.15%, 93% 49.15%, 93% 50.85%, 50% 18.85%, 7% 50.85%);
-      }
-
-      .path-fall {
-        background: var(--rust);
-        clip-path: polygon(7% 49.15%, 50% 81.15%, 93% 49.15%, 93% 50.85%, 50% 82.85%, 7% 50.85%);
-      }
-
-      .dot {
-        width: .52rem;
-        height: .52rem;
-        transform: translate(-50%, -50%);
-        background: var(--ink);
-      }
-
-      .endpoint {
-        top: 50%;
-        border-radius: 50%;
-      }
-
-      .high {
-        top: 18%;
-        border-radius: 50%;
-        background: var(--teal);
-      }
-
-      .low {
-        top: 82%;
-        transform: translate(-50%, -50%) rotate(45deg);
-        background: var(--rust);
-      }
-
-      .day {
-        bottom: -.5rem;
-        transform: translateX(-50%);
-        white-space: nowrap;
-        color: var(--muted);
-        font-size: .75rem;
-      }
-
-      .legend {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: .25rem 1.5rem;
-        margin-top: 1.4rem;
-        color: var(--ink);
-        font-size: .79rem;
-      }
-
+      .chart-caption { margin-top: .45rem; }
+      .legend { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin-block: .8rem .75rem; font-size: .82rem; }
       .legend span::before {
         display: inline-block;
-        width: .5rem;
-        height: .5rem;
-        margin-right: .45rem;
+        width: .45rem;
+        height: .45rem;
+        margin-right: .42rem;
+        background: var(--market);
         content: '';
-        background: currentColor;
-        vertical-align: .04em;
+        vertical-align: .1em;
       }
 
-      .legend .rise::before {
-        border-radius: 50%;
-        color: var(--teal);
-      }
+      .us { --market: var(--teal); }
+      .uk { --market: var(--rust); }
+      .us::before { border-radius: 50%; }
+      .uk::before { transform: rotate(45deg); }
 
-      .legend .fall::before {
-        transform: rotate(45deg);
-        color: var(--rust);
-      }
-
-      figcaption {
-        margin-top: 1rem;
-        padding-top: .8rem;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        font-size: .8rem;
-      }
-
-      .study {
+      /* The plotted horizontal scale is −2 to 22 percentage points. */
+      .plot {
+        --row-size: 2.65rem;
         display: grid;
-        gap: 2rem 3.5rem;
-        padding-block: clamp(1.9rem, 5vw, 3rem);
-        border-top: 1px solid var(--line);
+        grid-template-columns: max-content minmax(0, 1fr);
+        column-gap: .65rem;
+        padding-inline-end: .35rem;
+        color: var(--muted);
+        font-size: .78rem;
       }
 
-      .study p, .release p { margin-top: .65rem; }
+      .row-labels span { display: grid; height: var(--row-size); align-items: center; font-variant-numeric: tabular-nums; }
+      .graph { position: relative; }
+      .guides { position: absolute; inset: 0 0 1.75rem; pointer-events: none; }
+      .guide, .tick, .mark { left: calc((var(--value) + 2) * 100% / 24); }
+      .guide { position: absolute; top: 0; bottom: 0; border-left: 1px solid #dee4e0; }
+      .guide.zero { border-left: 1px dashed #617571; }
+      .pair {
+        display: grid;
+        grid-template-rows: repeat(2, 1fr);
+        height: var(--row-size);
+        padding-block: .27rem;
+        border-bottom: 1px solid #e7ebe8;
+      }
 
+      .track { position: relative; }
+      .whisker, .mark { position: absolute; top: 50%; background: var(--market); }
+      .whisker {
+        left: calc((var(--low) + 2) * 100% / 24);
+        width: calc((var(--high) - var(--low)) * 100% / 24);
+        height: 2px;
+        transform: translateY(-50%);
+      }
+
+      .mark { width: .48rem; height: .48rem; transform: translate(-50%, -50%); }
+      .track.us .mark { border-radius: 50%; }
+      .track.uk .mark { transform: translate(-50%, -50%) rotate(45deg); }
+      .axis { position: relative; height: 1.75rem; }
+      .tick { position: absolute; top: .3rem; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+      .axis-title { max-width: none; margin: .1rem 0 .3rem; text-align: center; color: var(--muted); font-size: .82rem; }
+
+      details { margin-top: .55rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+      summary { width: fit-content; max-width: 100%; color: var(--teal); font-size: .89rem; font-weight: 600; cursor: pointer; }
+      table { width: 100%; margin-top: .65rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      caption { padding-block: .2rem .3rem; text-align: left; color: var(--muted); font-size: .84rem; }
+      th, td { padding: .48rem .25rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: .85rem; line-height: 1.4; }
+      thead th { font-weight: 600; color: var(--muted); }
+      tbody th { font-weight: 550; }
+      .values td span { display: block; color: var(--muted); font-size: .8rem; }
+      .estimate { font-weight: 650; }
+
+      .experiment-grid { display: grid; gap: .85rem; margin-top: .95rem; }
+      .experiment {
+        min-width: 0;
+        padding: clamp(.85rem, 2.4vw, 1.4rem);
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+
+      .experiment p { margin-top: .55rem; font-size: .93rem; }
+      .methods { display: grid; gap: 1.5rem 2.75rem; }
+      .methods p { margin-top: .6rem; }
       .release {
         padding: clamp(1rem, 4vw, 2rem);
-        border-top: 1px solid var(--line);
+        border: 1px solid var(--line);
         border-left: .18rem solid var(--teal);
         background: #edf3ee;
       }
 
-      @media (min-width: 50rem) {
-        .hero { grid-template-columns: 1.22fr 1fr; }
-        .study { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .release p { margin-top: .6rem; }
+      @media (min-width: 35rem) {
+        .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (min-width: 51rem) {
+        .experiment-grid, .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
       @media (max-width: 25rem) {
         .shell { width: calc(100% - 2rem); }
         .site-header { font-size: .8rem; }
+        .site-header nav { gap: .8rem; }
       }
     </style>
   </head>
   <body>
     <header class="site-header shell">
       <span class="project-name">Amortized Path Shadowing</span>
-      <a href="#release">Paper and code</a>
+      <nav aria-label="On this page">
+        <a href="#results">Results</a>
+        <a href="#release">Paper and code</a>
+      </nav>
     </header>
 
     <main class="shell">
-      <div class="hero">
-        <div>
-          <h1>Forecasting settlement cash flows for delta-hedged index calls</h1>
-          <p class="lead">
-            Two index paths can finish at the same level and leave a call writer with different cash needs at expiry.
-            The final call payoff is the same on both paths. Rebalancing the hedge each day can generate different trading gains.
-          </p>
+      <header class="intro">
+        <h1>Forecasting settlement cash flows for delta-hedged index calls</h1>
+        <p class="lead">Two models can share a near-term volatility forecast and differ in how much cash they predict a delta-hedged call writer will need at expiry. We compare the models on historical S&amp;P 500 and FTSE 100 paths.</p>
+      </header>
+
+      <section class="section" id="results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Historical results</h2>
+        <p class="subhead">Forecasts from 2019 to 2025, pooled across maturities. Gains are reductions in mean squared settlement error (MSE) relative to the symmetric model fitted in each market.</p>
+
+        <div class="summary-grid">
+          <div class="metric">
+            <h3>S&amp;P 500</h3>
+            <p><strong>5.86%</strong> lower settlement MSE</p>
+            <p class="context">324 forecast dates · 95% interval 3.31% to 13.98%</p>
+          </div>
+          <div class="metric uk">
+            <h3>FTSE 100</h3>
+            <p><strong>9.71%</strong> lower settlement MSE</p>
+            <p class="context">323 forecast dates · 95% interval 6.36% to 14.53%</p>
+          </div>
         </div>
 
-        <figure class="figure">
-          <div aria-hidden="true">
-            <div class="chart-title">Index level</div>
-            <div class="plot">
-              <span class="guide start"></span>
-              <span class="guide middle"></span>
-              <span class="guide end"></span>
-              <span class="baseline"></span>
-              <span class="path path-rise"></span>
-              <span class="path path-fall"></span>
-              <span class="dot start endpoint"></span>
-              <span class="dot middle high"></span>
-              <span class="dot middle low"></span>
-              <span class="dot end endpoint"></span>
-              <span class="day start">Day 0</span>
-              <span class="day middle">Day 1</span>
-              <span class="day end">Day 2</span>
-            </div>
-            <div class="legend">
-              <span class="rise">Rises first</span>
-              <span class="fall">Falls first</span>
-            </div>
-          </div>
-          <figcaption>Illustrative paths. One rises and one falls on day one. Both return to their starting level on day two.</figcaption>
-        </figure>
-      </div>
+        <p>The two models share a joint forecast distribution for realized volatility over one and seven trading days. Eight-day calls show the smallest estimated gain in both markets, and the U.S. interval at that maturity includes zero. The U.S. estimate peaks at 50 days. For the FTSE 100, the estimated gain rises with maturity.</p>
 
-      <div class="study">
-        <section aria-labelledby="design-heading">
-          <h2 id="design-heading">Study design</h2>
-          <p>
-            Amortized Path Shadowing (APS) simulates future index paths from recent returns.
-            The comparison uses two separately fitted models with the same joint forecast distribution for realized volatility over one and seven trading days.
-            One model allows positive and negative shocks of the same size to have different effects on variance.
-            We apply a common daily hedging rule to simulated paths and to historical S&amp;P 500 and FTSE 100 paths, then compare forecast and realized cash settlements.
-          </p>
+        <figure class="interval-figure" aria-labelledby="maturity-heading">
+          <figcaption>
+            <h3 id="maturity-heading">Settlement accuracy by maturity</h3>
+            <p class="chart-caption">Positive values favor the asymmetric model. Points show estimates and lines show paired pointwise 95% date-block intervals.</p>
+          </figcaption>
+
+          <div aria-hidden="true">
+            <div class="legend">
+              <span class="us">S&amp;P 500</span>
+              <span class="uk">FTSE 100</span>
+            </div>
+            <div class="plot">
+              <div class="row-labels">
+                <span>8 days</span>
+                <span>25 days</span>
+                <span>50 days</span>
+                <span>75 days</span>
+                <span>150 days</span>
+              </div>
+              <div class="graph">
+                <div class="guides">
+                  <span class="guide zero" style="--value: 0"></span>
+                  <span class="guide" style="--value: 5"></span>
+                  <span class="guide" style="--value: 10"></span>
+                  <span class="guide" style="--value: 15"></span>
+                  <span class="guide" style="--value: 20"></span>
+                </div>
+                <div class="pair">
+                  <div class="track us"><span class="whisker" style="--low: -.35; --high: .85"></span><span class="mark" style="--value: .57"></span></div>
+                  <div class="track uk"><span class="whisker" style="--low: .60; --high: 1.67"></span><span class="mark" style="--value: 1.17"></span></div>
+                </div>
+                <div class="pair">
+                  <div class="track us"><span class="whisker" style="--low: 4.04; --high: 8.02"></span><span class="mark" style="--value: 5.81"></span></div>
+                  <div class="track uk"><span class="whisker" style="--low: 1.32; --high: 6.88"></span><span class="mark" style="--value: 3.70"></span></div>
+                </div>
+                <div class="pair">
+                  <div class="track us"><span class="whisker" style="--low: 3.79; --high: 13.47"></span><span class="mark" style="--value: 7.18"></span></div>
+                  <div class="track uk"><span class="whisker" style="--low: 2.89; --high: 10.55"></span><span class="mark" style="--value: 6.21"></span></div>
+                </div>
+                <div class="pair">
+                  <div class="track us"><span class="whisker" style="--low: 2.97; --high: 16.12"></span><span class="mark" style="--value: 6.60"></span></div>
+                  <div class="track uk"><span class="whisker" style="--low: 5.92; --high: 13.86"></span><span class="mark" style="--value: 9.25"></span></div>
+                </div>
+                <div class="pair">
+                  <div class="track us"><span class="whisker" style="--low: 3.16; --high: 18.08"></span><span class="mark" style="--value: 5.63"></span></div>
+                  <div class="track uk"><span class="whisker" style="--low: 8.54; --high: 20.06"></span><span class="mark" style="--value: 12.97"></span></div>
+                </div>
+                <div class="axis">
+                  <span class="tick" style="--value: 0">0</span>
+                  <span class="tick" style="--value: 5">5</span>
+                  <span class="tick" style="--value: 10">10</span>
+                  <span class="tick" style="--value: 15">15</span>
+                  <span class="tick" style="--value: 20">20</span>
+                </div>
+              </div>
+            </div>
+            <p class="axis-title">Reduction in settlement MSE (%)</p>
+          </div>
+
+          <details>
+            <summary>View estimates and intervals</summary>
+            <table class="values">
+              <caption>Percentage reduction in settlement MSE and pointwise 95% intervals</caption>
+              <thead><tr><th scope="col">Maturity</th><th scope="col">S&amp;P 500</th><th scope="col">FTSE 100</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">8 days</th><td><strong class="estimate">0.57%</strong><span>−0.35% to 0.85%</span></td><td><strong class="estimate">1.17%</strong><span>0.60% to 1.67%</span></td></tr>
+                <tr><th scope="row">25 days</th><td><strong class="estimate">5.81%</strong><span>4.04% to 8.02%</span></td><td><strong class="estimate">3.70%</strong><span>1.32% to 6.88%</span></td></tr>
+                <tr><th scope="row">50 days</th><td><strong class="estimate">7.18%</strong><span>3.79% to 13.47%</span></td><td><strong class="estimate">6.21%</strong><span>2.89% to 10.55%</span></td></tr>
+                <tr><th scope="row">75 days</th><td><strong class="estimate">6.60%</strong><span>2.97% to 16.12%</span></td><td><strong class="estimate">9.25%</strong><span>5.92% to 13.86%</span></td></tr>
+                <tr><th scope="row">150 days</th><td><strong class="estimate">5.63%</strong><span>3.16% to 18.08%</span></td><td><strong class="estimate">12.97%</strong><span>8.54% to 20.06%</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="experiments-heading">
+        <h2 id="experiments-heading">25-day S&amp;P 500 calls</h2>
+        <p class="note">324 forecast dates. Both tables report paired 95% date-block intervals.</p>
+
+        <div class="experiment-grid">
+          <section class="experiment" aria-labelledby="match-heading">
+            <h3 id="match-heading">Matching volatility through expiry</h3>
+            <p>To examine how the gap changes when the models agree on volatility after day seven, we also match the forecast distribution of cumulative squared returns from day eight to expiry. The estimated gap shrinks, and its interval includes zero.</p>
+            <table>
+              <caption>Asymmetric model vs. symmetric model</caption>
+              <thead><tr><th scope="col">Match horizon</th><th scope="col">MSE reduction</th><th scope="col">95% interval</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">7 days</th><td class="estimate">5.812%</td><td>4.038% to 8.017%</td></tr>
+                <tr><th scope="row">25 days</th><td class="estimate">0.025%</td><td>−0.987% to 0.624%</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Root mean squared error rose from 0.7840 to 0.8445 for the asymmetric model and from 0.8079 to 0.8446 for the symmetric model, in index points at an initial level of 100.</p>
+          </section>
+
+          <section class="experiment" aria-labelledby="order-heading">
+            <h3 id="order-heading">Keeping returns in order</h3>
+            <p>We shuffle the signed returns from day eight to expiry within each matched path. The call payoff stays fixed, and the prices used to rebalance the hedge change. Both models have lower forecast error with the original order.</p>
+            <table>
+              <caption>Original order vs. shuffled returns within each model</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">MSE reduction</th><th scope="col">95% interval</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Asymmetric</th><td class="estimate">1.283%</td><td>0.949% to 2.462%</td></tr>
+                <tr><th scope="row">Symmetric</th><td class="estimate">0.340%</td><td>0.227% to 0.666%</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+
+      <div class="section methods">
+        <section aria-labelledby="methods-heading">
+          <h2 id="methods-heading">Study design</h2>
+          <p>Amortized Path Shadowing (APS) simulates future index paths from recent returns. We apply the same daily hedging rule to simulated and observed paths. The cash due at expiry is the call payoff less hedging gains, before crediting the option premium. Each model is fitted separately. The asymmetric specification allows positive and negative shocks of equal size to have different effects on future variance.</p>
         </section>
-        <section aria-labelledby="findings-heading">
-          <h2 id="findings-heading">Historical results</h2>
-          <p>
-            The model with an asymmetric variance response had lower mean squared settlement error in both historical samples.
-            For 25-day U.S. calls, the gap narrowed when the models also shared the distribution of cumulative squared returns from day eight to expiry.
-            Shuffling those later returns within each simulated path kept the call payoff fixed and increased forecast errors for both models.
-          </p>
+        <section aria-labelledby="later-heading">
+          <h2 id="later-heading">Later U.S. sample</h2>
+          <p>We kept the original model estimates for a retrospective check on 25-day S&amp;P 500 calls in 2026. Across 41 forecast dates, the asymmetric model’s settlement MSE was an estimated 3.28% lower than the symmetric model’s. The paired 95% interval using blocks of ten forecast dates was −2.10% to 11.13%. All three block lengths gave intervals that included zero.</p>
         </section>
       </div>
 

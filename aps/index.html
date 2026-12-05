@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Amortized Path Shadowing and settlement forecasts for delta-hedged index calls.">
+    <title>Forecasting settlement cash flows for delta-hedged index calls</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f8f7f2;
+        --white: #fefdf9;
+        --ink: #192d31;
+        --muted: #44565a;
+        --line: #cbd3cf;
+        --teal: #086962;
+        --rust: #a5442c;
+        --serif: Georgia, 'Times New Roman', serif;
+        --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 1rem/1.65 var(--sans);
+      }
+
+      .shell {
+        width: min(100% - 3rem, 68rem);
+        margin-inline: auto;
+      }
+
+      .site-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: .5rem 1.5rem;
+        padding-block: 1.4rem;
+        border-bottom: 1px solid var(--line);
+        font-size: .875rem;
+      }
+
+      .project-name { font-weight: 650; }
+
+      a {
+        color: var(--teal);
+        text-underline-offset: .22em;
+      }
+
+      a:focus-visible {
+        outline: .15rem solid var(--teal);
+        outline-offset: .25rem;
+      }
+
+      main { padding-bottom: clamp(3rem, 9vw, 6rem); }
+
+      .hero {
+        display: grid;
+        gap: clamp(2rem, 4vw, 3.25rem);
+        align-items: center;
+        padding-block: clamp(2.65rem, 7vw, 5.75rem);
+      }
+
+      h1, h2, p, figure { margin: 0; }
+
+      h1, h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+      }
+
+      h1 {
+        max-width: 18ch;
+        font-size: clamp(2.65rem, 5.4vw, 4.45rem);
+        line-height: 1.02;
+        letter-spacing: -.045em;
+        text-wrap: balance;
+      }
+
+      h2 {
+        font-size: clamp(1.65rem, 3vw, 2.15rem);
+        line-height: 1.15;
+        letter-spacing: -.02em;
+      }
+
+      p { max-width: 62ch; }
+
+      .lead {
+        margin-top: 1.45rem;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.7vw, 1.14rem);
+      }
+
+      .figure {
+        min-width: 0;
+        padding: clamp(1rem, 3vw, 1.6rem);
+        border: 1px solid var(--line);
+        border-top: .18rem solid var(--teal);
+        background: var(--white);
+      }
+
+      .chart-title {
+        color: var(--muted);
+        font-size: .78rem;
+        font-weight: 650;
+      }
+
+      .plot {
+        position: relative;
+        height: clamp(8rem, 20vw, 13rem);
+        margin-top: .2rem;
+      }
+
+      .plot > span { position: absolute; }
+
+      .guide {
+        top: 12%;
+        bottom: 12%;
+        border-left: 1px solid var(--line);
+      }
+
+      /* Positions are shared by both paths, their markers, and the day labels. */
+      .start { left: 7%; }
+      .middle { left: 50%; }
+      .end { left: 93%; }
+
+      .baseline {
+        top: 50%;
+        right: 7%;
+        left: 7%;
+        border-top: 1px dashed var(--line);
+      }
+
+      .path { inset: 0; }
+
+      .path-rise {
+        background: var(--teal);
+        clip-path: polygon(7% 49.15%, 50% 17.15%, 93% 49.15%, 93% 50.85%, 50% 18.85%, 7% 50.85%);
+      }
+
+      .path-fall {
+        background: var(--rust);
+        clip-path: polygon(7% 49.15%, 50% 81.15%, 93% 49.15%, 93% 50.85%, 50% 82.85%, 7% 50.85%);
+      }
+
+      .dot {
+        width: .52rem;
+        height: .52rem;
+        transform: translate(-50%, -50%);
+        background: var(--ink);
+      }
+
+      .endpoint {
+        top: 50%;
+        border-radius: 50%;
+      }
+
+      .high {
+        top: 18%;
+        border-radius: 50%;
+        background: var(--teal);
+      }
+
+      .low {
+        top: 82%;
+        transform: translate(-50%, -50%) rotate(45deg);
+        background: var(--rust);
+      }
+
+      .day {
+        bottom: -.5rem;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: .75rem;
+      }
+
+      .legend {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: .25rem 1.5rem;
+        margin-top: 1.4rem;
+        color: var(--ink);
+        font-size: .79rem;
+      }
+
+      .legend span::before {
+        display: inline-block;
+        width: .5rem;
+        height: .5rem;
+        margin-right: .45rem;
+        content: '';
+        background: currentColor;
+        vertical-align: .04em;
+      }
+
+      .legend .rise::before {
+        border-radius: 50%;
+        color: var(--teal);
+      }
+
+      .legend .fall::before {
+        transform: rotate(45deg);
+        color: var(--rust);
+      }
+
+      figcaption {
+        margin-top: 1rem;
+        padding-top: .8rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: .8rem;
+      }
+
+      .study {
+        display: grid;
+        gap: 2rem 3.5rem;
+        padding-block: clamp(1.9rem, 5vw, 3rem);
+        border-top: 1px solid var(--line);
+      }
+
+      .study p, .release p { margin-top: .65rem; }
+
+      .release {
+        padding: clamp(1rem, 4vw, 2rem);
+        border-top: 1px solid var(--line);
+        border-left: .18rem solid var(--teal);
+        background: #edf3ee;
+      }
+
+      @media (min-width: 50rem) {
+        .hero { grid-template-columns: 1.22fr 1fr; }
+        .study { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 25rem) {
+        .shell { width: calc(100% - 2rem); }
+        .site-header { font-size: .8rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header shell">
+      <span class="project-name">Amortized Path Shadowing</span>
+      <a href="#release">Paper and code</a>
+    </header>
+
+    <main class="shell">
+      <div class="hero">
+        <div>
+          <h1>Forecasting settlement cash flows for delta-hedged index calls</h1>
+          <p class="lead">
+            Two index paths can finish at the same level and leave a call writer with different cash needs at expiry.
+            The final call payoff is the same on both paths. Rebalancing the hedge each day can generate different trading gains.
+          </p>
+        </div>
+
+        <figure class="figure">
+          <div aria-hidden="true">
+            <div class="chart-title">Index level</div>
+            <div class="plot">
+              <span class="guide start"></span>
+              <span class="guide middle"></span>
+              <span class="guide end"></span>
+              <span class="baseline"></span>
+              <span class="path path-rise"></span>
+              <span class="path path-fall"></span>
+              <span class="dot start endpoint"></span>
+              <span class="dot middle high"></span>
+              <span class="dot middle low"></span>
+              <span class="dot end endpoint"></span>
+              <span class="day start">Day 0</span>
+              <span class="day middle">Day 1</span>
+              <span class="day end">Day 2</span>
+            </div>
+            <div class="legend">
+              <span class="rise">Rises first</span>
+              <span class="fall">Falls first</span>
+            </div>
+          </div>
+          <figcaption>Illustrative paths. One rises and one falls on day one. Both return to their starting level on day two.</figcaption>
+        </figure>
+      </div>
+
+      <div class="study">
+        <section aria-labelledby="design-heading">
+          <h2 id="design-heading">Study design</h2>
+          <p>
+            Amortized Path Shadowing (APS) simulates future index paths from recent returns.
+            The comparison uses two separately fitted models with the same joint forecast distribution for realized volatility over one and seven trading days.
+            One model allows positive and negative shocks of the same size to have different effects on variance.
+            We apply a common daily hedging rule to simulated paths and to historical S&amp;P 500 and FTSE 100 paths, then compare forecast and realized cash settlements.
+          </p>
+        </section>
+        <section aria-labelledby="findings-heading">
+          <h2 id="findings-heading">Historical results</h2>
+          <p>
+            The model with an asymmetric variance response had lower mean squared settlement error in both historical samples.
+            For 25-day U.S. calls, the gap narrowed when the models also shared the distribution of cumulative squared returns from day eight to expiry.
+            Shuffling those later returns within each simulated path kept the call payoff fixed and increased forecast errors for both models.
+          </p>
+        </section>
+      </div>
+
+      <section class="release" id="release" aria-labelledby="release-heading">
+        <h2 id="release-heading">Paper and code</h2>
+        <p>The paper and code will be released on this page.</p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -40,7 +40,7 @@
       }
 
       .project-name { font-weight: 650; }
-      .site-header nav { display: flex; gap: 1.15rem; }
+      .site-header nav { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; }
       a { color: var(--teal); text-underline-offset: .22em; }
       a:focus-visible, summary:focus-visible {
         outline: .15rem solid var(--teal);
@@ -96,7 +96,7 @@
         font-size: .87rem;
       }
 
-      .interval-figure {
+      .interval-figure, .runtime-archive {
         margin-top: 1.15rem;
         padding: clamp(.85rem, 2.4vw, 1.6rem);
         border: 1px solid var(--line);
@@ -104,6 +104,7 @@
       }
 
       .chart-caption { margin-top: .45rem; }
+      .runtime-archive .note { margin-top: .65rem; }
       .legend { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin-block: .8rem .75rem; font-size: .82rem; }
       .legend span::before {
         display: inline-block;
@@ -210,6 +211,7 @@
       <span class="project-name">Amortized Path Shadowing</span>
       <nav aria-label="On this page">
         <a href="#results">Results</a>
+        <a href="#runtime">Runtime</a>
         <a href="#release">Paper and code</a>
       </nav>
     </header>
@@ -313,6 +315,38 @@
             </table>
           </details>
         </figure>
+      </section>
+
+      <section class="section" id="runtime" aria-labelledby="runtime-heading">
+        <h2 id="runtime-heading">Batch prediction time</h2>
+        <p class="subhead">Amortized Path Shadowing (APS) uses fitted networks to initialize simulated paths from recent returns. Path Shadowing Monte Carlo (PS-MC) searches for similar return histories at forecast time.</p>
+
+        <div class="summary-grid">
+          <div class="metric">
+            <h3>Volatility forecasts</h3>
+            <p><strong>7.28 s</strong> for 1,610 dates</p>
+            <p class="context">About 221 forecast dates per second across the batch</p>
+          </div>
+          <div class="metric">
+            <h3>Option-grid forecasts</h3>
+            <p><strong>3.45 s</strong> for 324 dates</p>
+            <p class="context">About 94 forecast dates per second, with 2,880 paths and 45 contracts per date</p>
+          </div>
+        </div>
+
+        <div class="runtime-archive">
+          <h3>Archived timing comparison</h3>
+          <p class="chart-caption">For volatility, the recorded PS-MC time was 89.3 times the APS time. The runs share a date count within each task. Hardware, scenario counts, and timed operations were uncontrolled across runs.</p>
+          <table>
+            <caption>Total batch time in seconds</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">APS</th><th scope="col">GJR-FHS</th><th scope="col">PS-MC</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Volatility · 1,610 dates</th><td class="estimate">7.28</td><td>12.46</td><td>650.70</td></tr>
+              <tr><th scope="row">Option grid · 324 dates</th><td class="estimate">3.45</td><td>52.61</td><td aria-label="No batch timing in the archive">—</td></tr>
+            </tbody>
+          </table>
+          <p class="note">The APS timer starts after data preparation and checkpoint loading and stops at the raw forecasts, before option price projection. GJR-FHS uses a GJR volatility model with filtered historical simulation. Its option time covers path generation.</p>
+        </div>
       </section>
 
       <section class="section" aria-labelledby="experiments-heading">

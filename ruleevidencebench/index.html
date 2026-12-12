@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>RuleEvidenceBench · When the Answer Stays the Same but the Evidence Changes</title>
+  <meta name="description" content="Can a language model tell when the same answer needs different evidence? Try the beacon experiment and explore results from eight models on RuleEvidenceBench.">
+  <meta property="og:title" content="When the Answer Stays the Same but the Evidence Changes">
+  <meta property="og:description" content="Test which records prove an answer and explore how Certify finds a shortest proof on RuleEvidenceBench.">
+  <meta property="og:image" content="https://tsi-yoontae.github.io/ruleevidencebench/beacon.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="project.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a class="brand" href="#overview"><img src="mark.svg" width="36" height="36" alt="">RuleEvidenceBench</a>
+      <nav aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#demo">Interactive demo</a>
+        <a href="#contributions">Contributions</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="title">
+      <div class="wrap hero-layout">
+        <div class="intro">
+          <h1 id="title">When the Answer<br>Stays the Same but<br><em>the Evidence Changes</em></h1>
+          <p>A language model can get the answer right and still cite the wrong records. RuleEvidenceBench tests whether it can tell when the same answer needs different evidence.</p>
+          <div class="actions">
+            <a class="primary" href="#demo">Try the demo
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+            </a>
+            <div class="resources" aria-label="Upcoming releases">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v7h7M8 13h8m-8 4h6"/></svg>Paper<small>Coming soon</small></span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5-5 5.5 5 5.5m11-11 5 5.5-5 5.5M14.5 3 9.5 21"/></svg>Code<small>Coming soon</small></span>
+            </div>
+          </div>
+        </div>
+        <img class="hero-art" src="beacon.webp" fetchpriority="high" width="1536" height="1024" alt="Blue ink illustration of a lighthouse on a rocky coast with signal rings around its light.">
+      </div>
+    </section>
+
+    <section class="demo wash" id="demo" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <div class="eyebrow">Interactive demo</div>
+        <h2 id="demo-heading">Can you prove the wait is 8 seconds?</h2>
+        <p class="lead">A beacon waits for the last of three signals. North and East arrive at 8 seconds, South at 3. Which records does a reader need to verify the wait?</p>
+        <noscript>Enable JavaScript to try different citations. North alone proves the wait when no signal can arrive after 8 seconds. If South could take 9 seconds, you also need its recorded arrival.</noscript>
+        <div class="experiment" hidden>
+          <div class="controls">
+            <div role="group" class="segmented" aria-label="Change one possible arrival time for South">
+              <button data-option="1" aria-pressed="true">Original</button>
+              <button data-option="7" aria-pressed="false">Control <span>1 → 7 s</span></button>
+              <button data-option="9" aria-pressed="false">Active edit <span>1 → 9 s</span></button>
+            </div>
+            <button class="reset" id="reset" aria-label="Reset demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.5 10A8.5 8.5 0 1 1 5 17"/></svg>Reset
+            </button>
+          </div>
+          <div class="experiment-body">
+            <div class="signals">
+              <p id="instruction">Select the signals a reader can check.</p>
+              <div class="compact-result" aria-hidden="true"></div>
+              <div class="timeline" role="group" aria-label="Choose which records to cite">
+                <div class="axis" aria-hidden="true"><span>Cite</span><div id="ticks"></div></div>
+                <button data-bit="1" aria-pressed="true"><span class="record"><i></i>North</span><span class="track" aria-hidden="true"></span></button>
+                <button data-bit="2" aria-pressed="false"><span class="record"><i></i>East</span><span class="track" aria-hidden="true"></span></button>
+                <button data-bit="4" aria-pressed="false"><span class="record"><i></i>South</span><span class="track" aria-hidden="true"></span></button>
+              </div>
+              <div class="legend">
+                <span><i class="point observed"></i>Observed</span>
+                <span><i class="point"></i>Other possible time</span>
+                <span><i class="point edited"></i>Edited option</span>
+              </div>
+              <div class="methods" role="group" aria-label="Select citations using a method">
+                <span>Try a method</span>
+                <button data-method="trace" aria-pressed="false">Trace</button>
+                <button data-method="single" aria-pressed="false">Single</button>
+                <button data-method="certify" aria-pressed="false">Certify</button>
+              </div>
+            </div>
+            <div class="verdict">
+              <div aria-live="polite" aria-atomic="true">
+                <span class="small-label">Possible waits given your citations</span>
+                <div id="waits"></div>
+                <h3 id="status"></h3>
+                <p id="reason"></p>
+                <p id="check-count"></p>
+              </div>
+              <button class="text-action" id="solve"><span>Show a shortest proof</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M9 15c0-2-3-2.7-3-7a6 6 0 0 1 12 0c0 4.3-3 5-3 7z"/></svg>
+            <span id="hint"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contributions" id="contributions" aria-labelledby="contributions-heading">
+      <div class="wrap">
+        <div class="eyebrow">Contributions</div>
+        <h2 id="contributions-heading">When must the evidence change?</h2>
+        <p class="lead">Switching from North to East can be a perfectly valid choice. To tell when a change is necessary, we need to know <em>every</em> way to prove the answer.</p>
+        <div class="ideas">
+          <article>
+            <svg class="sketch" viewBox="0 0 112 58" aria-hidden="true">
+              <path d="M9 15h91M9 43h91" stroke="#9eafd3"/>
+              <path d="M50 15h41" stroke-dasharray="3 4"/>
+              <g fill="white"><circle cx="12" cy="15" r="5"/><circle cx="12" cy="43" r="5"/><circle cx="84" cy="15" r="5"/></g>
+              <g fill="currentColor"><circle cx="44" cy="15" r="5"/><circle cx="44" cy="43" r="5"/></g>
+              <path stroke="#ce5423" d="m98 36 7 7-7 7-7-7z" fill="#fff3ed"/>
+            </svg>
+            <h3>A controlled test</h3>
+            <p>RuleEvidenceBench changes one possible value that never occurred. The active edit makes every original proof insufficient or redundant. A control preserves every minimal proof. The rule, observations and answer stay fixed.</p>
+          </article>
+          <article>
+            <svg class="sketch" viewBox="0 0 112 58" aria-hidden="true">
+              <defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v4" stroke-width="2"/></pattern></defs>
+              <circle cx="37" cy="29" r="24"/><circle cx="69" cy="29" r="24"/>
+              <path d="M53 11.11a24 24 0 0 1 0 35.78 24 24 0 0 1 0-35.78Z" fill="url(#hatch)"/>
+              <circle cx="29" cy="29" r="3.5" fill="currentColor"/><circle cx="77" cy="29" r="3.5" fill="currentColor"/>
+            </svg>
+            <h3>A limit of single-record tests</h3>
+            <p>We prove that varying one record at a time finds exactly what all minimal proofs share. These records suffice if and only if the proof is unique. Move either 8-second arrival earlier and the other still fixes the wait. Move both and it can drop.</p>
+          </article>
+          <article>
+            <svg class="sketch" viewBox="0 0 112 58" aria-hidden="true">
+              <path d="M12 9h19l22 20h27M12 29h43M12 49h19l22-20"/>
+              <g fill="white"><circle cx="12" cy="9" r="5"/><circle cx="12" cy="29" r="5"/><circle cx="12" cy="49" r="5"/></g>
+              <circle cx="53" cy="29" r="4" fill="currentColor"/>
+              <circle cx="88" cy="29" r="15" fill="#eff4ff"/><path d="m81.5 29 4.5 4.5 8-9" stroke-width="2.3"/>
+            </svg>
+            <h3>Certify finds a shortest proof</h3>
+            <p>A language model translates the rule into an expression. Certify varies uncited values together and looks for combinations that change the result. It picks the fewest records that rule out every such counterexample for that expression.</p>
+          </article>
+        </div>
+        <details class="more">
+          <summary>How does Certify solve the beacon example?</summary>
+          <div>
+            <p>The rule takes the maximum arrival time. To bring it below 8 seconds, both North and East must change. Citing either one blocks every way to lower the result.</p>
+            <p>With the active edit, South alone could raise the wait to 9 seconds. Citing South at 3 seconds blocks that possibility. The two shortest proofs are <strong>North + South</strong> and <strong>East + South</strong>.</p>
+            <p>Certify seeks a shortest proof for the translated rule. The benchmark independently accepts any proof of the reference answer in which every cited record is necessary, even if a shorter proof exists.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="results wash" id="results" aria-labelledby="results-heading">
+      <div class="wrap">
+        <div class="eyebrow">Results</div>
+        <h2 id="results-heading">The gap appears when we check the evidence.</h2>
+        <p class="lead">Across eight models, Direct and Certify answered all three versions correctly in <strong>42.19%</strong> and <strong>42.45%</strong> of trials. Requiring minimal evidence brought those rates to <strong>0.26%</strong> and <strong>38.15%</strong>, a gap of 37.89 percentage points.</p>
+        <figure class="comparison" hidden>
+          <figcaption>
+            <div>
+              <h3>Accuracy across all three versions</h3>
+              <span id="sample"></span>
+            </div>
+            <div class="select">
+              <select id="model" aria-label="View results for a model"><option value="-1">All 8 models</option></select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </figcaption>
+          <div id="chart" aria-live="polite" aria-atomic="true"></div>
+          <p id="breakdown"></p>
+        </figure>
+        <p class="scope">Direct asks the model to calculate the answer and cite a minimal set of records. Each of the eight models faced 96 groups from 27 rule families. A trial passes only if the quantity and cutoff decision are correct on the original, control and active versions, with the indicated evidence standard on all three.</p>
+        <details class="more">
+          <summary>What if both methods already have the answer right?</summary>
+          <div><p>Both methods got every answer right on the same 170 trials. Direct supplied minimal evidence throughout in <strong>1 of 170</strong>. Certify did so in <strong>149 of 170</strong>. This comparison isolates the quality of the citations when the answers agree.</p></div>
+        </details>
+        <details class="more">
+          <summary>What happens when several proofs are valid?</summary>
+          <div><p>In a separate study of 64 matched pairs across eight models, the answer and shortest proof length stayed fixed. With a unique proof, testing one record at a time achieved 73.24% joint accuracy. With alternatives, it fell to 0.59%. Certify scored 73.44% and 73.05%, respectively, over 512 trials per condition.</p></div>
+        </details>
+        <details class="more">
+          <summary>How far do the results generalize?</summary>
+          <div>
+            <p>The 95% paired bootstrap interval for Certify’s joint accuracy gain over Direct spans 25.99 to 50.41 percentage points. We resampled rule families and kept the eight models fixed.</p>
+            <p>We selected tasks that allow both kinds of edit. These results do not estimate how often evidence changes in everyday documents. The controlled tasks allow every combination of the listed values. Real records may constrain each other, and the cost of checking combinations grows with the number of possibilities.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#overview"><img src="mark.svg" width="30" height="30" alt="">RuleEvidenceBench</a>
+    <span>Paper and code coming soon</span>
+    <a class="text-action" href="#overview">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

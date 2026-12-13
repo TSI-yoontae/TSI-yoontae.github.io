@@ -83,6 +83,12 @@ Oral selection is measured **among all submitted papers**. The [ICAIF 2026 accep
 
 SimStock's Oral presentation is confirmed by the [2023 conference agenda](https://ai-finance.org/wp-content/uploads/2023/11/icaif-23-agenda_updated-28nov2023.pdf). Its previous `Top 5%` claim had no supporting source. The attendee report's oral count conflicts with the official agenda, so no selection percentage is displayed for this paper. Unverified journal rates and rates attached to unnamed working-paper venues were removed; no rate is inferred from journal impact rankings or review duration. Sources were not found for the other journals or the unnamed ICLR workshop.
 
+## Author profile links
+
+For a verified Google Scholar profile, set the author's `href` on each matching paper in `js/data.js`. Keep author names, contribution symbols and affiliations as published. Check the paper title on the profile or cross-check the institution, coauthors and the researcher's own page. Leave a name unlinked when the identity is uncertain. The PI has a shared profile in `membersData`.
+
+The 2026-12-13 review added 18 profiles across 13 papers. The Scholar profile for [Inwoo Tae](https://scholar.google.com/citations?user=QcLeQXQAAAAJ&hl=en) lists HoTS under a different spacing of the author's name. For C6, the [OpenReview author list](https://openreview.net/forum?id=Lxb9SBRlG3) and [Yoon Kim's MIT page](https://people.csail.mit.edu/yoonkim/) identify the MIT researcher. The working paper profiles follow [Mihai Cucuringu's university page](https://www.math.ucla.edu/~mihai/) and [Dongwoo Lee's website](https://lee-jd.com/). The corrected [Ming Jin profile](https://scholar.google.com/citations?user=60rVqqcAAAAJ&hl=en) lists Time-MQA (C4).
+
 ## Author affiliations
 
 Checked on 2026-10-08. Each author can have an `affiliations` array in `js/data.js`. Store affiliations per paper, as recorded in its manuscript or publisher record, rather than assigning a person's present institution to every paper. The interface numbers institutions in first-author occurrence order, deduplicates shared institutions, and keeps those numbers stable when expanding the author list. Institutions are searchable in Publications. Existing author order, names, contribution markers, and corresponding-author markers are preserved.

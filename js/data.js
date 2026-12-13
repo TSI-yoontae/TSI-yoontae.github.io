@@ -62,7 +62,7 @@ window.TSI_Data.publications = [
         id: "[C17]",
         title: "HoTS: Homophily-Aware Temperature Scaling for Graph Neural Network Calibration",
         authors: [
-            { name: "In Woo Tae", affiliations: ["UNIST"] },
+            { name: "In Woo Tae", href: "https://scholar.google.com/citations?user=QcLeQXQAAAAJ&hl=en", affiliations: ["UNIST"] },
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] },
             { name: "Yongjae Lee†", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST", "LinqAlpha"] }
         ],
@@ -79,13 +79,13 @@ window.TSI_Data.publications = [
         title: "Evaluating LLMs in Finance Requires Explicit Bias Consideration", 
         authors: [ 
             { name: "Yaxuan Kong*", href: "https://scholar.google.com/citations?user=NWq7sGMAAAAJ&hl=en", affiliations: ["University of Oxford"] },
-            { name: "Hoyoung Lee*", affiliations: ["UNIST"] },
+            { name: "Hoyoung Lee*", href: "https://scholar.google.com/citations?user=12kx1B4AAAAJ&hl=en", affiliations: ["UNIST"] },
             { name: "Yoontae Hwang*", isHighlight: true, affiliations: ["Pusan National University"] },
-            { name: "Alejandro Lopez-Lira", affiliations: ["University of Florida"] },
-            { name: "Bradford Levy", affiliations: ["University of Chicago Booth School of Business"] },
-            { name: "Dhagash Mehta", affiliations: ["BlackRock"] },
+            { name: "Alejandro Lopez-Lira", href: "https://scholar.google.com/citations?user=Zw2m_aYAAAAJ&hl=en", affiliations: ["University of Florida"] },
+            { name: "Bradford Levy", href: "https://scholar.google.com/citations?user=6ozY3XQAAAAJ&hl=en", affiliations: ["University of Chicago Booth School of Business"] },
+            { name: "Dhagash Mehta", href: "https://scholar.google.com/citations?user=J7fyX_sAAAAJ&hl=en", affiliations: ["BlackRock"] },
             { name: "Qingsong Wen", href: "https://scholar.google.com/citations?user=vjPJvwYAAAAJ&hl=en", affiliations: ["Squirrel Ai Learning", "University of Oxford"] },
-            { name: "Chanyeol Choi", affiliations: ["LinqAlpha"] },
+            { name: "Chanyeol Choi", href: "https://scholar.google.com/citations?user=rZJmV78AAAAJ&hl=en", affiliations: ["LinqAlpha"] },
             { name: "Yongjae Lee†", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] },
             { name: "Stefan Zohren†", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en", affiliations: ["University of Oxford"] }
         ], 
@@ -113,10 +113,10 @@ window.TSI_Data.publications = [
         id: "[C14]",
         title: "The Division of Research: Information Access and Independent-Book Capacity in LLM Investment Teams",
         authors: [
-            { name: "Doohwi Cha", affiliations: ["Mirae Asset Securities"] },
-            { name: "Minjae Lee", affiliations: ["Independent Researcher"] },
-            { name: "Minsuk Sung", affiliations: ["Korea University"] },
-            { name: "Juyeong Lee", affiliations: ["EY Consulting"] },
+            { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
+            { name: "Minjae Lee", href: "https://scholar.google.com/citations?user=rkWGpNIAAAAJ&hl=en", affiliations: ["Independent Researcher"] },
+            { name: "Minsuk Sung", href: "https://scholar.google.com/citations?user=_tRU3aIAAAAJ&hl=en", affiliations: ["Korea University"] },
+            { name: "Juyeong Lee", href: "https://scholar.google.com/citations?user=ch1G8zUAAAAJ&hl=en", affiliations: ["EY Consulting"] },
             { name: "Seunghan Son", affiliations: ["Independent Researcher"] },
             { name: "Donghwa Seo", affiliations: ["DS Investment & Securities"] },
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] }
@@ -130,10 +130,10 @@ window.TSI_Data.publications = [
         id: "[C13]",
         title: "AlphaLeak: What ‘Blind’ LLM Trading Benchmarks Still See",
         authors: [
-            { name: "Minsuk Sung", affiliations: ["Korea University"] },
-            { name: "Doohwi Cha", affiliations: ["Mirae Asset Securities"] },
-            { name: "Juyeong Lee", affiliations: ["EY Consulting"] },
-            { name: "Minjae Lee", affiliations: ["Independent Researcher"] },
+            { name: "Minsuk Sung", href: "https://scholar.google.com/citations?user=_tRU3aIAAAAJ&hl=en", affiliations: ["Korea University"] },
+            { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
+            { name: "Juyeong Lee", href: "https://scholar.google.com/citations?user=ch1G8zUAAAAJ&hl=en", affiliations: ["EY Consulting"] },
+            { name: "Minjae Lee", href: "https://scholar.google.com/citations?user=rkWGpNIAAAAJ&hl=en", affiliations: ["Independent Researcher"] },
             { name: "Donghwa Seo", affiliations: ["DS Investment & Securities"] },
             { name: "Seunghan Son", affiliations: ["Independent Researcher"] },
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] }
@@ -162,13 +162,13 @@ window.TSI_Data.publications = [
         id: "[C11]",
         title: "CallRank: Isolating What Changed in Earnings-Call Q&A for Sector Ranking and Cost-Adjusted Alpha",
         authors: [
-            { name: "Doohwi Cha", affiliations: ["Mirae Asset Securities"] },
-            { name: "Minsuk Sung", affiliations: ["Korea University"] },
+            { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
+            { name: "Minsuk Sung", href: "https://scholar.google.com/citations?user=_tRU3aIAAAAJ&hl=en", affiliations: ["Korea University"] },
             { name: "Seunghan Son", affiliations: ["Independent Researcher"] },
-            { name: "Juyeong Lee", affiliations: ["EY Consulting"] },
+            { name: "Juyeong Lee", href: "https://scholar.google.com/citations?user=ch1G8zUAAAAJ&hl=en", affiliations: ["EY Consulting"] },
             { name: "Donghwa Seo", affiliations: ["DS Investment & Securities"] },
-            { name: "Minjae Lee", affiliations: ["Independent Researcher"] },
-            { name: "Hyeonjun Yeo", affiliations: ["Seoul National University"] },
+            { name: "Minjae Lee", href: "https://scholar.google.com/citations?user=rkWGpNIAAAAJ&hl=en", affiliations: ["Independent Researcher"] },
+            { name: "Hyeonjun Yeo", href: "https://scholar.google.com/citations?user=BxqAB8gAAAAJ&hl=en", affiliations: ["Seoul National University"] },
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] }
         ],
         venue: "ICAIF 2026 · Main Track",
@@ -181,12 +181,12 @@ window.TSI_Data.publications = [
         id: "[C10]",
         title: "Decision-Focused Learning of the Gerber Threshold",
         authors: [
-            { name: "Juyeong Lee", affiliations: ["EY Consulting"] },
+            { name: "Juyeong Lee", href: "https://scholar.google.com/citations?user=ch1G8zUAAAAJ&hl=en", affiliations: ["EY Consulting"] },
             { name: "Donghwa Seo", affiliations: ["DS Investment & Securities"] },
-            { name: "Minjae Lee", affiliations: ["Independent Researcher"] },
+            { name: "Minjae Lee", href: "https://scholar.google.com/citations?user=rkWGpNIAAAAJ&hl=en", affiliations: ["Independent Researcher"] },
             { name: "Seunghan Son", affiliations: ["Independent Researcher"] },
-            { name: "Minsuk Sung", affiliations: ["Korea University"] },
-            { name: "Doohwi Cha", affiliations: ["Mirae Asset Securities"] },
+            { name: "Minsuk Sung", href: "https://scholar.google.com/citations?user=_tRU3aIAAAAJ&hl=en", affiliations: ["Korea University"] },
+            { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] }
         ],
         venue: "ICAIF 2026 · Main Track",
@@ -200,10 +200,10 @@ window.TSI_Data.publications = [
         title: "SlipClock: A Conditional Displayed-Depth Cost Benchmark for Evaluating Financial AI Strategies in Crypto Futures",
         authors: [
             { name: "Seunghan Son", affiliations: ["Independent Researcher"] },
-            { name: "Doohwi Cha", affiliations: ["Mirae Asset Securities"] },
-            { name: "Minjae Lee", affiliations: ["Independent Researcher"] },
-            { name: "Juyeong Lee", affiliations: ["EY Consulting"] },
-            { name: "Minsuk Sung", affiliations: ["Korea University"] },
+            { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
+            { name: "Minjae Lee", href: "https://scholar.google.com/citations?user=rkWGpNIAAAAJ&hl=en", affiliations: ["Independent Researcher"] },
+            { name: "Juyeong Lee", href: "https://scholar.google.com/citations?user=ch1G8zUAAAAJ&hl=en", affiliations: ["EY Consulting"] },
+            { name: "Minsuk Sung", href: "https://scholar.google.com/citations?user=_tRU3aIAAAAJ&hl=en", affiliations: ["Korea University"] },
             { name: "Donghwa Seo", affiliations: ["DS Investment & Securities"] },
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] }
         ],
@@ -216,15 +216,15 @@ window.TSI_Data.publications = [
         id: "[C8]",
         title: "Metropolitan Housing Signals for Treasury Duration Risk Management",
         authors: [
-            { name: "Doohwi Cha", affiliations: ["Mirae Asset Securities"] },
-            { name: "Hyeonjun Yeo", affiliations: ["Seoul National University"] },
+            { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
+            { name: "Hyeonjun Yeo", href: "https://scholar.google.com/citations?user=BxqAB8gAAAAJ&hl=en", affiliations: ["Seoul National University"] },
             { name: "Gyuil Jung", affiliations: ["Mirae Asset Securities"] },
             { name: "Jeongkyoo You", affiliations: ["Mirae Asset Securities"] },
-            { name: "Minsuk Sung", affiliations: ["Korea University"] },
+            { name: "Minsuk Sung", href: "https://scholar.google.com/citations?user=_tRU3aIAAAAJ&hl=en", affiliations: ["Korea University"] },
             { name: "Donghwa Seo", affiliations: ["DS Investment & Securities"] },
-            { name: "Minjae Lee", affiliations: ["Independent Researcher"] },
+            { name: "Minjae Lee", href: "https://scholar.google.com/citations?user=rkWGpNIAAAAJ&hl=en", affiliations: ["Independent Researcher"] },
             { name: "Seunghan Son", affiliations: ["Independent Researcher"] },
-            { name: "Juyeong Lee", affiliations: ["EY Consulting"] },
+            { name: "Juyeong Lee", href: "https://scholar.google.com/citations?user=ch1G8zUAAAAJ&hl=en", affiliations: ["EY Consulting"] },
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] }
         ],
         venue: "ICAIF 2026 · Main Track",
@@ -236,8 +236,8 @@ window.TSI_Data.publications = [
         id: "[C7]",
         title: "Neural Estimation of Irreversibility in Real and Simulated Limit Order Book Paths",
         authors: [
-            { name: "Hyeonjun Yeo", affiliations: ["Seoul National University"] },
-            { name: "Doohwi Cha", affiliations: ["Mirae Asset Securities"] },
+            { name: "Hyeonjun Yeo", href: "https://scholar.google.com/citations?user=BxqAB8gAAAAJ&hl=en", affiliations: ["Seoul National University"] },
+            { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] }
         ],
         venue: "ICAIF 2026 · Main Track",
@@ -267,16 +267,16 @@ window.TSI_Data.publications = [
         id: "[C6]", 
         title: "Forecasting Future Language: Context Design for Mention Markets", 
         authors: [ 
-            { name: "Sumin Kim", affiliations: ["LinqAlpha"] },
-            { name: "Jihoon Kwon", affiliations: ["LinqAlpha"] },
-            { name: "Yoon Kim", affiliations: ["Massachusetts Institute of Technology"] },
+            { name: "Sumin Kim", href: "https://scholar.google.com/citations?user=9uRupMIAAAAJ&hl=en", affiliations: ["LinqAlpha"] },
+            { name: "Jihoon Kwon", href: "https://scholar.google.com/citations?user=AFBlcwsAAAAJ&hl=en", affiliations: ["LinqAlpha"] },
+            { name: "Yoon Kim", href: "https://scholar.google.com/citations?user=n_ts4eYAAAAJ&hl=en", affiliations: ["Massachusetts Institute of Technology"] },
             { name: "Ahn Wonbin", affiliations: ["LG AI Research"] },
-            { name: "Alejandro Lopez-Lira", affiliations: ["University of Florida"] },
+            { name: "Alejandro Lopez-Lira", href: "https://scholar.google.com/citations?user=Zw2m_aYAAAAJ&hl=en", affiliations: ["University of Florida"] },
             { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] },
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["Pusan National University"] },
             { name: "Jaewon Lee", affiliations: ["Seoul National University"] },
-            { name: "Raffi Khatchadourian", affiliations: ["IBM"] },
-            { name: "Chanyeol Choi", affiliations: ["LinqAlpha"] }
+            { name: "Raffi Khatchadourian", href: "https://scholar.google.com/citations?user=FYDRJEoAAAAJ&hl=en", affiliations: ["IBM"] },
+            { name: "Chanyeol Choi", href: "https://scholar.google.com/citations?user=rZJmV78AAAAJ&hl=en", affiliations: ["LinqAlpha"] }
         ], 
         venue: "ICLR 2026 · Workshop · Accepted; submitted to another venue",
         links: [ { text: "paper", href: "https://arxiv.org/pdf/2602.21229" } ], 
@@ -321,7 +321,7 @@ window.TSI_Data.publications = [
             { name: "Yoontae Hwang*", isHighlight: true, affiliations: ["Pusan National University"] },
             { name: "Marcus Kaiser", affiliations: ["Deutsche Bank AG"] },
             { name: "Chris Vryonides", affiliations: ["Deutsche Bank AG"] },
-            { name: "Roel Oomen", affiliations: ["Deutsche Bank AG"] },
+            { name: "Roel Oomen", href: "https://scholar.google.com/citations?user=t_HsNHMAAAAJ&hl=en", affiliations: ["Deutsche Bank AG"] },
             { name: "Stefan Zohren", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en", affiliations: ["University of Oxford"] }
         ], 
         venue: "ICAIF 2025 · Main Track",
@@ -344,7 +344,7 @@ window.TSI_Data.publications = [
             { name: "Wenjie Du", href: "https://scholar.google.com/citations?user=j9qvUg0AAAAJ&hl=en", affiliations: ["PyPOTS Research"] },
             { name: "Stefan Zohren", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en", affiliations: ["University of Oxford"] },
             { name: "Zhangyang Wang", href: "https://scholar.google.com/citations?user=pxFyKAIAAAAJ&hl=en", affiliations: ["University of Texas at Austin"] },
-            { name: "Ming Jin", href: "https://scholar.google.com/citations?user=I2xvKaIAAAAJ&hl=en", affiliations: ["Griffith University"] },
+            { name: "Ming Jin", href: "https://scholar.google.com/citations?user=60rVqqcAAAAJ&hl=en", affiliations: ["Griffith University"] },
             { name: "Qingsong Wen", href: "https://scholar.google.com/citations?user=vjPJvwYAAAAJ&hl=en", affiliations: ["University of Oxford", "Squirrel Ai Learning"] }
         ], 
         venue: "ACL 2025 · Main Track",
@@ -487,7 +487,7 @@ window.TSI_Data.workingPapers = [
         title: "Stop Loss Decisions",
         authors: [
             { name: "Yoontae Hwang", isHighlight: true },
-            { name: "Mihai Cucuringu" }
+            { name: "Mihai Cucuringu", href: "https://scholar.google.com/citations?user=GFvVRzwAAAAJ&hl=en" }
         ],
         venue: "Finance Journal, 2026.07",
         links: [ { text: "code", href: "https://github.com/TSI-yoontae/Counterfactual-First-Passage-Learning-for-Stop-Loss-Decisions" }, ],
@@ -508,7 +508,7 @@ window.TSI_Data.workingPapers = [
         title: "NavFormer: IGRF Forecasting in Moving Coordinate Frames", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["Pusan National University", "OAQ Co. Ltd.", "Arrakis Technologies Corp."] },
-            { name: "Dongwoo Lee", affiliations: ["KAIST"] },
+            { name: "Dongwoo Lee", href: "https://scholar.google.com/citations?user=Bo3kxuUAAAAJ&hl=en", affiliations: ["KAIST"] },
             { name: "Minseok Choi", affiliations: ["OAQ Co. Ltd.", "Arrakis Technologies Corp.", "KAIST"] },
             { name: "Yong Sup Ihn", affiliations: ["Agency for Defense Development"] },
             { name: "Daham Kim", href: "https://www.linkedin.com/in/daham-kim/", affiliations: ["OAQ Co. Ltd.", "Arrakis Technologies Corp."] },

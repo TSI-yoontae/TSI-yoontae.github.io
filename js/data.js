@@ -55,11 +55,7 @@ window.TSI_Data.venueMetrics = {
     },
     'icaif-2023': {
         acceptance: { rate: 100 * 79 / 200, year: 2023, source: 'https://note.com/japan_d2/n/n6e06bf3a07c2' },
-        oral: {
-            rate: 21.2, year: 2023,
-            source: 'https://www.linkedin.com/posts/yoontae_happy-to-share-that-our-recent-work-simstock-activity-7113022889796268032-fkag',
-            note: 'Oral rate reported by the first author',
-        },
+        oral: { rate: 7.2, year: 2023, note: 'Oral rate provided by TSI Lab' },
     },
     'expert-systems-with-applications': {
         acceptance: { rate: 11, reportedIn: 2026, source: 'https://manusights.com/blog/expert-systems-with-applications-submission-guide' },

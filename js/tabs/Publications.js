@@ -55,7 +55,10 @@ const PublicationVenue = ({ paper, showDetails = true, className = 'publication-
     return <>
         {venue && <p className={className}>{venue}
             {!showDetails && paper.presentation && <strong> · {paper.presentation}</strong>}
-            {acceptance && <span className="venue-rate"> · <strong title={acceptance.label} aria-label={acceptance.label}>{acceptance.inlineRate}</strong></span>}
+            {acceptance && <span className="venue-rate">
+                <span aria-hidden="true"> · </span>
+                <strong title={acceptance.label} aria-label={acceptance.label}>Acceptance Rate {acceptance.inlineRate}</strong>
+            </span>}
         </p>}
         {showDetails && details.length > 0 && <ul className="publication-metrics" aria-label="Venue statistics and presentation">
             {details.map(item => <li key={item.label} title={item.title}>

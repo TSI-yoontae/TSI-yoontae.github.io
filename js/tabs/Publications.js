@@ -37,11 +37,12 @@ const getPublicationMetrics = paper => {
     return items;
 };
 
-const PublicationVenue = ({ paper, className = 'publication-venue' }) => {
+const PublicationVenue = ({ paper, showDetails = true, className = 'publication-venue' }) => {
     const metrics = getPublicationMetrics(paper);
     return <>
-        {paper.venue && <p className={className}>{paper.venue}</p>}
-        {metrics.length > 0 && <ul className="publication-metrics" aria-label="Venue statistics and presentation">
+        {paper.venue && <p className={className}>{paper.venue}
+            {!showDetails && paper.presentation && <strong> · {paper.presentation}</strong>}</p>}
+        {showDetails && metrics.length > 0 && <ul className="publication-metrics" aria-label="Venue statistics and presentation">
             {metrics.map(item => <li key={item.label} title={item.title}>
                 {item.href ? <a href={item.href} title={item.title} target="_blank" rel="noopener noreferrer">{item.label}</a>
                     : item.emphasis ? <strong>{item.label}</strong> : item.label}
@@ -61,7 +62,7 @@ const PublicationAuthorName = ({ author, link = true }) => {
         : <span className={className}>{author.name}</span>;
 };
 
-const AuthorList = ({ authors }) => {
+const AuthorList = ({ authors, showDetails = true }) => {
     const [expanded, setExpanded] = React.useState(false);
     const visibleAuthors = expanded ? authors : authors.slice(0, 8);
     // Number the full author list so expanding it never changes existing markers.
@@ -74,7 +75,7 @@ const AuthorList = ({ authors }) => {
                     <React.Fragment key={author.name + index}>
                         <span className="author-name">
                             <PublicationAuthorName author={author} />
-                            {author.affiliations?.length > 0 && <sup className="author-affiliation-mark" title={author.affiliations.join('; ')} aria-label={'Affiliations: ' + author.affiliations.join('; ')}>
+                            {showDetails && author.affiliations?.length > 0 && <sup className="author-affiliation-mark" title={author.affiliations.join('; ')}>
                                 {author.affiliations.map(name => affiliations.indexOf(name) + 1).join(',')}
                             </sup>}
                         </span>
@@ -85,7 +86,7 @@ const AuthorList = ({ authors }) => {
                     {expanded ? 'Show less' : '+' + (authors.length - 8) + ' more'}
                 </button>}
             </div>
-            {affiliations.length > 0 && <ul className="author-affiliations" aria-label="Author affiliations">
+            {showDetails && affiliations.length > 0 && <ul className="author-affiliations" aria-label="Author affiliations">
                 {affiliations.map((name, index) => visibleAffiliations.has(name) && <li key={name}>
                     <sup>{index + 1}</sup><span>{name}</span>
                 </li>)}
@@ -97,15 +98,23 @@ const AuthorList = ({ authors }) => {
 const PublicationEntry = ({ paper }) => {
     const year = getPublicationYear(paper);
     const kind = getPublicationKind(paper.id);
+    const [showDetails, setShowDetails] = React.useState(false);
+    const hasDetails = paper.authors?.some(author => author.affiliations?.length) || getPublicationMetrics(paper).length;
+    const primary = paper.links?.find(link => ['ACM', 'arXiv', 'paper'].includes(link.text));
     return (
         <article className="publication-entry">
             <div className="publication-index"><span className="mono">{paper.id}</span><span>{year || 'In progress'}</span><span className="kind-label">{kind}</span></div>
             <div className="publication-body">
-                <h3>{paper.title}</h3>
-                {(paper.authors || []).length > 0 && <AuthorList authors={paper.authors} />}
-                <PublicationVenue paper={paper} />
+                <h3>{primary ? <a href={primary.href} target="_blank" rel="noopener noreferrer">{paper.title}</a> : paper.title}</h3>
+                {(paper.authors || []).length > 0 && <AuthorList authors={paper.authors} showDetails={showDetails} />}
+                <PublicationVenue paper={paper} showDetails={showDetails}/>
                 {paper.award && <p className="publication-award"><span aria-hidden="true">↗</span> {paper.award}</p>}
-                <ResourceLinks links={paper.links} />
+                <div className="archive-actions">
+                    {paper.links?.length > 0 && <ResourceLinks links={paper.links} />}
+                    {!!hasDetails && <button type="button" className="archive-details" aria-expanded={showDetails} onClick={()=>setShowDetails(v=>!v)}>
+                        {showDetails ? 'Hide details' : 'Details'}<span aria-hidden="true">{showDetails?'−':'+'}</span>
+                    </button>}
+                </div>
             </div>
         </article>
     );
@@ -113,11 +122,12 @@ const PublicationEntry = ({ paper }) => {
 
 const PublicationListSection = ({ title, description, papers }) => papers.length ? (
     <section className="content-section publication-section">
-        <SectionHeading title={title} description={description}><span className="count-label">{papers.length} papers</span></SectionHeading>
+        <SectionHeading title={title} description={description}><span className="count-label">{papers.length} {papers.length === 1 ? 'paper' : 'papers'}</span></SectionHeading>
         <div className="publication-list">{papers.map(paper => <PublicationEntry key={paper.id + paper.title} paper={paper} />)}</div>
     </section>
 ) : null;
 
+const archiveTypes = [['all', 'All'], ['publication', 'Publication'], ['conference', 'Conference'], ['journal', 'Journal'], ['working', 'Working Papers']];
 window.PublicationsTabContent = ({ initialQuery = '' }) => {
     const publications = window.TSI_Data.publications || [];
     const workingPapers = window.TSI_Data.workingPapers || [];
@@ -134,7 +144,8 @@ window.PublicationsTabContent = ({ initialQuery = '' }) => {
             ...(paper.topics || []), ...(paper.authors || []).flatMap(author => [author.name, ...(author.affiliations || [])])].join(' '));
         const matchesType = type === 'all' || type === paper.sourceType
             || (paper.sourceType === 'publication' && getPublicationKind(paper.id).toLowerCase() === type);
-        return matchesType && (year === 'all' || getPublicationYear(paper) === Number(year)) && haystack.includes(normalizePublicationText(query));
+        const keywords = normalizePublicationText(query).split(/\s+/).filter(Boolean);
+        return matchesType && (year === 'all' || getPublicationYear(paper) === Number(year)) && keywords.every(term => haystack.includes(term));
     });
     const reset = () => { setQuery(''); setType('all'); setYear('all'); };
     return (
@@ -147,13 +158,18 @@ window.PublicationsTabContent = ({ initialQuery = '' }) => {
                     <label className="search-field">
                         <span className="sr-only">Search publications</span>
                         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
-                        <input type="search" placeholder="Search title, author, institution, venue, or topic…" value={query} onChange={event => setQuery(event.target.value)} />
+                        <input type="search" placeholder="Search papers, authors, topics…" value={query} onChange={event => setQuery(event.target.value)} />
+                    </label>
+                    <label className="year-select archive-type">
+                        <span className="sr-only">Publication type</span>
+                        <select value={type} onChange={event=>setType(event.target.value)}>{archiveTypes.map(([value, label])=>
+                            <option key={value} value={value}>{value==='all'?'All types':label}</option>)}</select>
                     </label>
                     <label className="year-select"><span className="sr-only">Publication year</span><select value={year} onChange={event => setYear(event.target.value)}><option value="all">All years</option>{years.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
                     <button className="text-button" onClick={reset}>Reset</button>
                 </div>
                 <div className="filter-group" role="group" aria-label="Publication type">
-                    {[['all', 'All'], ['publication', 'Publication'], ['conference', 'Conference'], ['journal', 'Journal'], ['working', 'Working Papers']].map(([value, label]) =>
+                    {archiveTypes.map(([value, label]) =>
                         <FilterButton key={value} active={type === value} onClick={() => setType(value)}>{label}</FilterButton>)}
                 </div>
             </div>

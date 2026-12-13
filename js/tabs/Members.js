@@ -3,8 +3,54 @@ const MemberName = ({ member }) => <span className="roster-name">
     {member.englishName && <span className="roster-english" lang="en"> ({member.englishName})</span>}
 </span>;
 
+const ProfileHistory = ({ member }) => {
+    const sections = [
+        { id: 'positions', label: 'Positions', entries: member.positions || [] },
+        { id: 'awards', label: 'Awards', entries: [...(member.awards || [])].sort((a,b) => b.year - a.year) },
+    ].filter(group => group.entries.length);
+    const [current, setCurrent] = React.useState(0);
+    const tabRefs = React.useRef([]);
+    const tabPrefix = React.useId();
+    const switchTab = (event, index) => {
+        const count = sections.length;
+        const next = { ArrowRight: (index+1)%count, ArrowLeft: (index+count-1)%count, Home: 0, End: count-1 }[event.key];
+        if (!Number.isInteger(next)) return;
+        event.preventDefault();
+        setCurrent(next);
+        tabRefs.current[next].focus();
+    };
+    if (!sections.length) return null;
+    return <div className="profile-history">
+        <div className="lab-tabs" role="tablist" aria-label="Professional history">
+            {sections.map(({id, label, entries}, index) =>
+                <button key={id} type="button" ref={button => {tabRefs.current[index] = button;}}
+                    id={tabPrefix + id} role="tab" aria-selected={current === index}
+                    aria-controls={tabPrefix + id + '-panel'} tabIndex={current === index ? 0 : -1}
+                    onClick={() => setCurrent(index)} onKeyDown={event => switchTab(event,index)}>
+                    {label}<span aria-hidden="true">{entries.length}</span>
+                </button>)}
+        </div>
+        {sections.map(({id, entries}, index) =>
+            <div role="tabpanel" tabIndex={0} id={tabPrefix + id + '-panel'} key={id}
+                hidden={index !== current} aria-labelledby={tabPrefix + id}>
+                <ul className="history-entries">
+                    {entries.map(entry =>
+                        <li key={entry.organization + entry.title}>
+                            <div>
+                                <h3>{entry.title}</h3>
+                                {entry.href
+                                    ? <a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.organization} <ArrowIcon diagonal /></a>
+                                    : <p lang={/[가-힣]/.test(entry.organization) ? 'ko' : undefined}>{entry.organization}</p>}
+                            </div>
+                            <span>{entry.period || entry.year}</span>
+                        </li>)}
+                </ul>
+            </div>)}
+    </div>;
+};
+
 const PrincipalInvestigatorCard = ({ member }) => (
-    <article className="pi-profile">
+    <article className="pi-profile" data-record={member.englishName || member.name} tabIndex="-1">
         <div className="pi-portrait"><img src={member.image} alt={member.koreanName} width="360" height="440" /></div>
         <div className="pi-copy">
             <h2 lang="ko">{member.koreanName} <span className="pi-english" lang="en">({member.englishName})</span></h2>
@@ -14,12 +60,7 @@ const PrincipalInvestigatorCard = ({ member }) => (
                 ...(member.email ? [{ text: 'Email', href: 'mailto:' + member.email }] : []),
             ]} />
             <p className="pi-bio">{member.bio}</p>
-            {member.awards?.length > 0 && <section className="pi-positions" aria-labelledby="pi-positions-title">
-                <h3 id="pi-positions-title">Awards and positions</h3>
-                <ul className="awards-list">{[...member.awards].sort((a, b) => b.year - a.year).map(award =>
-                    <li key={award.title}><span className="mono">{award.year}</span><div><strong>{award.title}</strong><p>{award.organization}</p></div></li>
-                )}</ul>
-            </section>}
+            <ProfileHistory member={member}/>
         </div>
     </article>
 );
@@ -30,7 +71,7 @@ const StudentSection = ({ title, members }) => {
     if (!namedMembers.length) return null;
     return <section className="roster-section">
         <h2 lang="ko">{title} <span>{namedMembers.length}</span></h2>
-        <ul className="roster-students">{namedMembers.map(member => <li key={member.name}><MemberName member={member} /></li>)}</ul>
+        <ul className="roster-students">{namedMembers.map(member => <li key={member.name} tabIndex="-1" data-record={member.englishName || member.name}><MemberName member={member} /></li>)}</ul>
     </section>;
 };
 

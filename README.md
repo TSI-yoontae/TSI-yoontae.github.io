@@ -22,7 +22,10 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/tabs/ForStudents.js`: student section navigation, books, and research resources.
 - `js/tabs/Vacant.js`: admission policies and English/Korean profile copy.
 - `js/tabs/YearInReview.js`: annual views derived from the shared records.
-- `js/shared.js`, `js/main.js`, and `styles.css`: shared components, navigation, and responsive styling.
+- `js/tabs/Members.js` displays the PI's positions and awards using separate arrays in `js/data.js`.
+- `js/Search.js` and `search.css` implement site search. Press `/` to search and Escape to close.
+- `js/Signal.js` draws the illustrative time series on the home page. It does not represent market data.
+- `js/shared.js` and `js/main.js` contain shared components and navigation. The styles in `design.css` follow the base rules in `styles.css` and `concept-sections.css`. Font licenses are in `fonts/`.
 
 ## Annual review rules
 
@@ -86,8 +89,8 @@ Unverified affiliations stay absent rather than being inferred from another pape
 
 For Students contains the Reading list, Admissions, and Teaching. The legacy `#vacant` and `#teaching` URLs open the corresponding sections. The legacy `#research-explorer` URL opens Publications. Research-direction links can prefill publication searches with `#publications?q=Portfolio`. The responsive menu, filters, disclosures, and language controls support keyboard access. React is bundled locally.
 
-Members use Korean names followed by English names in parentheses. Students have a compact roster, alphabetized by Korean name within each program, without research-interest labels or portraits. The PI retains the existing portrait without a role caption, full visible biography, resource links, and an always-visible awards/positions list. Existing English spellings were restored from the previous site records; the six newly added members' spellings were approved by the owner on 2026-10-08. Page headings omit promotional subtitles.
+Members use Korean names followed by English names in parentheses. Students have a compact roster, alphabetized by Korean name within each program, without research-interest labels or portraits. The PI profile shows a portrait, biography and resource links. Its Positions and Awards tabs support keyboard navigation. Existing English spellings were restored from the previous site records. The six newly added members' spellings were approved by the owner on 2026-10-08. Page headings omit promotional subtitles.
 
-The home page links directly to the publication archive. Latest updates groups lab announcements into Publication, Funding, and News. Each tab shows the five newest entries, with a disclosure for older entries when available. Press coverage has its own `#news` route.
+The home page shows research areas with searchable keywords, selected publications and the latest updates. Announcements start with All and can be filtered by Publications, Funding or Lab news. Each tab shows the five newest entries, with a disclosure for older entries when available. Press coverage has its own `#news` route. The publication archive's Details buttons reveal affiliations and venue statistics.
 
 The repository retains the previous Explorer and Terminal source files and figure assets for reference. The Terminal used synthetic data for its Forecast, Allocate, and Order book simulations. Figure sources are listed in `figures/README.md`.

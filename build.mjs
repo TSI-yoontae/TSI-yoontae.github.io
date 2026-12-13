@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const files = ['js/data.js', 'js/shared.js', 'js/home-news.js', 'js/tabs/Home.js', 'js/tabs/Members.js',
+const files = ['js/data.js', 'js/shared.js', 'js/home-news.js', 'js/Signal.js', 'js/Search.js', 'js/tabs/Home.js', 'js/tabs/Members.js',
   'js/tabs/Publications.js', 'js/tabs/Teaching.js', 'js/tabs/Project.js',
   'js/tabs/ForStudents.js', 'js/tabs/Vacant.js', 'js/tabs/YearInReview.js', 'js/main.js'];
 const source = await Promise.all(files.map(file => readFile(path.join(root, file), 'utf8')));
@@ -24,8 +24,9 @@ await build({
   legalComments: 'inline',
 });
 let html = await readFile(path.join(root, 'index.html'), 'utf8');
-for (const asset of ['site.bundle.js', 'styles.css', 'design.css', 'concept-sections.css']) {
-  const bytes = await readFile(path.join(root, asset));
+for (const asset of ['site.bundle.js', 'styles.css', 'design.css', 'concept-sections.css', 'search.css', 'favicon.svg']) {
+  // Hash the LF form served by GitHub Pages, even on CRLF checkouts.
+  const bytes = (await readFile(path.join(root, asset), 'utf8')).replaceAll('\r\n', '\n');
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
   html = html.replace(new RegExp(asset.replaceAll('.', '\\.') + '(?:\\?v=[a-zA-Z0-9-]+)?', 'g'), asset + '?v=' + hash);
 }
@@ -34,7 +35,7 @@ console.log('Built site.bundle.js and updated asset versions in index.html.');
 
 if (process.argv.includes('--serve')) {
   const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-    '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
+    '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
   createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);

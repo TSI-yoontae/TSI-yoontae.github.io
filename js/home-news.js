@@ -84,11 +84,24 @@ window.TSI_Data.press = [
         research: { label: 'ICAIF 2026 papers', href: '#publications?q=ICAIF%202026' },
     },
     {
+        date: '2026-11-04',
+        outlet: '부산일보',
+        title: '부산대 황윤태 교수, 국제 금융 AI 학회에 논문 8편 ‘최다 채택’',
+        href: 'https://www.busan.com/view/busan/view.php?code=2026110410532480996',
+        research: { label: 'ICAIF 2026 papers', href: '#publications?q=ICAIF%202026' },
+    },
+    {
+        date: '2026-11-04',
+        outlet: '인더뉴스',
+        title: '부산대 황윤태 교수, 국제 금융 AI 학회 논문 8편 최다 채택',
+        href: 'https://www.inthenews.co.kr/news/article.html?no=93972',
+        research: { label: 'ICAIF 2026 papers', href: '#publications?q=ICAIF%202026' },
+    },
+    {
         date: '2026-07-30',
         outlet: '랑펀미디어',
         title: "주가 예측만으론 부족…부산대, '투자 결정' 잘하는 AI 개발",
         href: 'https://www.langfunmedia.com/articles/148885',
-        note: 'AI 생성 보도기사',
         research: { label: 'ICML 2026 papers', href: '#publications?q=ICML%202026' },
     },
 ];
@@ -101,11 +114,11 @@ const NewsDate = ({ date }) => (
 
 window.NewsTabContent = () => (
     <>
-        <PageIntro title="News coverage" />
+        <PageIntro title="Press coverage" />
         <ul className="press-list">
             {window.TSI_Data.press.map(article => (
                 <li key={article.href}>
-                    <article className="press-entry">
+                    <article className="press-entry" tabIndex="-1" data-record={article.title}>
                         <div className="press-meta">
                             <NewsDate date={article.date} />
                             <span lang="ko">{article.outlet}</span>

@@ -85,7 +85,7 @@ const ProjectEntry = ({ project, showStatus = false }) => {
     const [start, end] = project.period.split(' - ');
     const collaboration = project.title.match(/\s*\(with (.+)\)$/);
     const title = collaboration ? project.title.slice(0, collaboration.index) : project.title;
-    return <article className="project-entry">
+    return <article className="project-entry" tabIndex="-1" data-record={project.title}>
         <div className="project-timing">
             <p className="project-period"><span>{start}</span><span>— {end}</span></p>
             {showStatus && <span className={'project-status status-' + status.toLowerCase()}>{status}</span>}

@@ -70,24 +70,24 @@ const vacantProfileCopy = {
 };
 
 const VacantPreferredProfileSection = () => {
-    const [language, setLanguage] = React.useState('en');
+    const [language, setLanguage] = React.useState(() => navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en');
     const copy = vacantProfileCopy[language];
     return (
         <section className="content-section profile-section">
             <div className="section-heading">
-                <div><p className="eyebrow">Before you contact us</p><h2 lang={language}>{copy.title}</h2></div>
+                <div><p className="eyebrow" lang={language}>{language === 'ko' ? '지원 전 확인 사항' : 'Before you contact us'}</p><h2 lang={language}>{copy.title}</h2></div>
                 <div className="filter-group language-switcher" role="group" aria-label="Preferred Profile language">
                     {[['en', 'English'], ['ko', '한국어']].map(([value, label]) =>
                         <FilterButton key={value} active={language === value} onClick={() => setLanguage(value)} lang={value} aria-controls="preferred-profile-content">{label}</FilterButton>)}
                 </div>
             </div>
             <div id="preferred-profile-content" lang={language}>
-                <p className="profile-introduction">{copy.introduction}</p>
                 <div className="recruitment-status">
                     <p className="eyebrow">{language === 'ko' ? '모집 안내' : 'Recruitment update'}</p>
                     <h3>{copy.statusTitle}</h3><p>{copy.closedText}</p><p>{copy.exceptionText}</p><p>{copy.exceptionFundingText}</p>
                     <div className="status-tags"><span>{copy.doctoralStatus}</span><span>{copy.mastersStatus}</span><span>{copy.exceptionStatus}</span></div>
                 </div>
+                <p className="profile-introduction">{copy.introduction}</p>
                 <h3 className="policy-heading">{copy.policyTitle}</h3>
                 <div className="policy-list">{copy.policies.map((policy, index) =>
                     <article key={policy.id} className={'policy-item' + (index === 0 ? ' policy-essential' : '')}>
@@ -101,6 +101,7 @@ const VacantPreferredProfileSection = () => {
 
 const AdmissionsSection = () => (
     <>
+        <VacantPreferredProfileSection />
         <section className="philosophy-banner">
             <p className="eyebrow">Research philosophy</p>
             <blockquote>“Research is meaningful only when its insights leave the lab and change the world.”</blockquote>
@@ -110,13 +111,14 @@ const AdmissionsSection = () => (
                 ['Open and collaborative', 'Share ideas, code, and results when possible.'],
             ].map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}</div>
         </section>
-        <VacantPreferredProfileSection />
         <section className="content-section">
             <SectionHeading title="Target journals & conferences" />
             <div className="venue-list">{[
                 ['OR Journals', 'Management Science, Operations Research, European Journal of Operational Research, Annals of Operations Research, INFORMS Journal on Computing'],
-                ['Finance Journals', 'Quantitative Finance, Journal of Portfolio Management, Journal of Financial and Quantitative Analysis, Finance Research Letters, Journal of Banking and Finance'],
-                ['Other Journals', 'Neural Networks, Pattern Recognition, JMLR, TMLR, Nature Machine Intelligence, Machine Learning, International Journal of Forecasting'],
+                ['Finance & Forecasting', 'Quantitative Finance, Journal of Portfolio Management, Journal of Financial and Quantitative Analysis, Finance Research Letters, Journal of Banking and Finance, International Journal of Forecasting'],
+                ['Machine Learning', 'Journal of Machine Learning Research (JMLR), Transactions on Machine Learning Research (TMLR), Machine Learning, Neural Networks'],
+                ['AI & Vision', 'Nature Machine Intelligence, IEEE Transactions on Pattern Analysis and Machine Intelligence (IEEE TPAMI), Pattern Recognition'],
+                ['Scientific Computing', 'Nature Computational Science, SIAM Journal on Scientific Computing (SISC), SIAM Journal on Mathematics of Data Science (SIMODS)'],
                 ['Top Conferences', 'KDD, NeurIPS, ICLR, ICML, EMNLP, ACL, AAAI, AISTATS'],
             ].map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}</div>
             <p className="fine-print">When selecting publication venues, we prioritize academic prestige over quantitative rankings. This principle is especially crucial in AI, where numerical metrics such as JCR rankings do not always align with the most respected venues.</p>

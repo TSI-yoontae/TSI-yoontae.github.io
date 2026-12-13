@@ -1,0 +1,133 @@
+.search-toggle,
+.lab-search-bar button {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    color: var(--lab-ink);
+    background: transparent;
+}
+.search-toggle:hover,
+.lab-search-bar button:hover {
+    background: var(--tsi-surface);
+    color: var(--lab-link);
+}
+.search-toggle:focus-visible,
+.lab-search :is(a, button):focus-visible {
+    outline: 2px solid var(--lab-link);
+    outline-offset: -2px;
+}
+html:has(.lab-search[open]) { overflow: hidden; }
+.lab-search {
+    --search-gutter: 24px;
+    position: fixed;
+    inset: 0 0 auto;
+    width: min(640px, calc(100% - 32px));
+    max-width: none;
+    max-height: none;
+    margin: min(12vh, 108px) auto 0;
+    border: 1px solid var(--lab-rule);
+    border-radius: 12px;
+    padding: 0;
+    background: #fff;
+    color: var(--lab-ink);
+    font: 400 16px/1.5 var(--lab-sans);
+    text-align: left;
+    white-space: normal;
+    box-shadow: 0 24px 80px rgb(10 24 58 / 18%);
+    overflow: hidden;
+}
+.lab-search::backdrop { background: rgb(12 26 53 / 36%); }
+.lab-search-panel { display: flex; flex-direction: column; max-height: 76vh; max-height: 76dvh; }
+.lab-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    flex-shrink: 0;
+    padding: 0 calc(var(--search-gutter) - 10px) 0 var(--search-gutter);
+    border-bottom: 1px solid var(--lab-rule);
+    color: var(--lab-link);
+}
+.lab-search-bar:focus-within { border-color: var(--lab-link); }
+.lab-search-bar input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--lab-ink);
+    caret-color: var(--lab-link);
+    padding: 12px 0;
+    font-size: 18px;
+    letter-spacing: -.02em;
+}
+.lab-search-bar input::placeholder { color: var(--lab-muted); }
+.lab-search-results {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px calc(var(--search-gutter) / 2);
+}
+.lab-search-group + .lab-search-group {
+    border-top: 1px solid var(--lab-rule);
+    margin-top: 14px;
+    padding-top: 20px;
+}
+.lab-search-group h2 {
+    margin: 0 0 6px;
+    padding-inline: calc(var(--search-gutter) / 2);
+    font: 600 12px/1.6 var(--lab-sans);
+    text-transform: uppercase;
+    color: var(--lab-link);
+    letter-spacing: .08em;
+}
+.lab-search-group a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 45px;
+    padding: 10px calc(var(--search-gutter) / 2);
+    color: var(--lab-ink);
+    font: 500 15px/1.47 var(--lab-sans);
+    letter-spacing: -.015em;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+.lab-search-group a svg { color: var(--lab-muted); }
+.lab-search-group a:is(:hover, :focus-visible) {
+    text-decoration: none;
+    color: var(--lab-link);
+    background: var(--tsi-surface);
+}
+.lab-search-group a:is(:hover, :focus-visible) svg { color: currentColor; }
+.lab-search-group small {
+    display: block;
+    color: var(--lab-muted);
+    font: 400 13px/1.5 var(--lab-sans);
+    letter-spacing: 0;
+    margin-top: 3px;
+}
+.lab-search-more {
+    min-height: 44px;
+    padding: 4px calc(var(--search-gutter) / 2);
+    background: transparent;
+    color: var(--lab-link);
+    font: 500 14px/1.5 var(--lab-sans);
+}
+.lab-search-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lab-search-empty { text-align: center; padding: 26px 12px 8px; }
+.lab-search-empty h2 { font: 600 19px/1.4 var(--lab-sans); letter-spacing: -.03em; }
+.lab-search-empty p { margin: 6px 0; color: var(--lab-muted); font-size: 14px; }
+@media (max-width: 620px), (max-height: 550px) {
+    .lab-search { --search-gutter: 16px; width: min(640px, calc(100% - 20px)); margin-top: 10px; }
+    .lab-search-panel { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+    .lab-search-bar { gap: 9px; min-height: 58px; }
+    .lab-search-bar input { font-size: 16px; }
+    .lab-search-results { padding-block: 14px; }
+}

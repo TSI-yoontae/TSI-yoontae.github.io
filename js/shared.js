@@ -23,11 +23,12 @@ const SectionHeading = ({ title, description, children }) => (
     </div>
 );
 
+const resourceLabel = label => ({ paper: 'Paper', code: 'Code', 'seminar@UNIST': 'UNIST seminar', 'seminar@SKKU': 'SKKU seminar' })[label] || label;
 const ResourceLinks = ({ links = [] }) => (
     <div className="resource-links">
         {links.map((link, index) => (
             <a key={link.href + '-' + index} href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.text}<ArrowIcon diagonal />
+                {resourceLabel(link.text)}<ArrowIcon diagonal />
             </a>
         ))}
     </div>

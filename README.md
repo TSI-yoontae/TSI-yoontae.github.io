@@ -6,10 +6,17 @@ Public website for TSI Lab, Pusan National University: https://tsi-yoontae.githu
 
 1. Install Node.js, then run `npm ci`.
 2. Edit the source files listed below.
-3. Run `npm run build`. This creates the production bundle and updates the JavaScript and CSS cache versions in `index.html`.
-4. Commit the source changes **and** the generated `site.bundle.js` and `index.html`. GitHub Pages serves these files directly; it does not run the build.
+3. Run `npm run build`. This creates the production bundle, updates asset versions and writes the sharing metadata for `index.html` and `lab.html`.
+4. Commit the source changes **and** the generated `site.bundle.js`, `index.html` and `lab.html`. GitHub Pages serves these files directly.
 
 Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. After editing, run `npm run build` in another terminal and reload the preview.
+
+## Sharing the lab website
+
+- [English link preview](https://tsi-yoontae.github.io/) and [Korean link preview](https://tsi-yoontae.github.io/lab.html) serve the same site. The Korean entry also highlights a point along the homepage signal once for four seconds, respecting reduced-motion settings.
+- Edit the two sets of Open Graph and social card text in `build.mjs`. Each URL has its own static metadata and the main site remains canonical. Both use a 1200 × 600 PNG with a content hash in its URL. [Kakao's URL preview checklist](https://devtalk.kakao.com/t/scrap-url/116202) specifies a 2:1 image and JPEG or PNG. [Refresh a cached preview](https://developers.kakao.com/tool/debugger/sharing) after changing the metadata.
+- The [animated GIF](https://tsi-yoontae.github.io/share/tsi-lab-signal.gif) is for sending as a separate file. A normal page visit does not download the animation.
+- To regenerate the artwork, use Chrome and Node.js with `npm install --no-save playwright-core@1.66.0 sharp@0.35.6`. Run `node tools/render-share.cjs` followed by `npm run build`. The optional renderer uses the local fonts and calculates each frame of the waveform. Commit the new files in `share/` together with the generated HTML.
 
 ## Where content lives
 

@@ -1,11 +1,13 @@
 // Procedural identity graphic. All curves are illustrative, with no market data.
+let shareIntroPending = window.location.pathname.endsWith('/lab.html');
 const SignalField = () => {
     const ref = React.useRef(null);
+    const pulse = React.useRef(null);
     React.useEffect(() => {
         const canvas = ref.current;
         const c = canvas.getContext('2d');
         if (!c) return;
-        let last = 0;
+        let last = 0, intro;
         function draw() {
             const scale = Math.max(2, Math.min(3, window.devicePixelRatio || 1));
             const width = Math.round(canvas.getBoundingClientRect().width * scale);
@@ -83,11 +85,24 @@ const SignalField = () => {
                 c.fillStyle='#526987';c.textAlign='center';c.font=fontSize+'px Inter, Arial, sans-serif';
                 c.fillText('t'+k,x,baseline+fontSize+11);
             }
+            // Follow the real sampled curve once on the share entry. Percentages
+            // keep the marker aligned across resizes without repainting the canvas.
+            if (shareIntroPending && pulse.current?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                shareIntroPending = false;
+                const points = Array.from({length: 301}, (_, i) => {
+                    const x = 40 + 2*i;
+                    return {left: (x/680*100)+'%', top: (sample(x)/400*100)+'%', opacity: Math.min(i/22, (300-i)/22, 1)};
+                });
+                intro = pulse.current.animate(points, {duration: 4000, delay: 180, easing: 'linear'});
+            }
         }
         const ro = new ResizeObserver(draw);
         ro.observe(canvas); draw();
         document.fonts.ready.then(()=>{if (canvas.isConnected) {last=0;draw();}});
-        return () => ro.disconnect();
+        return () => { ro.disconnect(); intro?.cancel(); };
     }, []);
-    return <canvas className="signal-field" width="680" height="400" aria-hidden="true" ref={ref}/>;
+    return <>
+        <canvas className="signal-field" width="680" height="400" aria-hidden="true" ref={ref}/>
+        <span className="signal-pulse" aria-hidden="true" ref={pulse}/>
+    </>;
 };

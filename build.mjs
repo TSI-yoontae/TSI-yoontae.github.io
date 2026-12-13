@@ -30,8 +30,43 @@ for (const asset of ['site.bundle.js', 'styles.css', 'design.css', 'concept-sect
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
   html = html.replace(new RegExp(asset.replaceAll('.', '\\.') + '(?:\\?v=[a-zA-Z0-9-]+)?', 'g'), asset + '?v=' + hash);
 }
-await writeFile(path.join(root, 'index.html'), html);
-console.log('Built site.bundle.js and updated asset versions in index.html.');
+// Link preview crawlers read the HTTP response before React runs. The two
+// entry points share the app, assets and canonical URL, with localized cards.
+const home = 'https://tsi-yoontae.github.io/';
+const poster = 'share/tsi-lab-signal.png';
+const version = createHash('sha256').update(await readFile(path.join(root, poster))).digest('hex').slice(0, 12);
+const image = home + poster + '?v=' + version;
+const preview = /<!-- Share preview -->[\s\S]*?<!-- End share preview -->/;
+if (!preview.test(html)) throw new Error('Missing share preview block in index.html');
+const entries = [
+  {
+    file: 'index.html', locale: 'en_US', url: home,
+    title: 'TSI Lab | Pusan National University',
+    description: 'AI in Finance · Market Intelligence · AI Agents',
+    alt: 'Time Series Intelligence Lab at Pusan National University, with blue time series curves.',
+  },
+  {
+    file: 'lab.html', locale: 'ko_KR', url: home + 'lab.html',
+    title: '부산대학교 TSI Lab',
+    description: '금융 시계열을 분석하고 투자 의사결정을 돕는 AI를 연구합니다.',
+    alt: '부산대학교 Time Series Intelligence Lab 로고와 푸른 시계열 그래프',
+  },
+];
+const attr = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+for (const {file, locale, url, title, description, alt} of entries) {
+  const metadata = {
+    'og:type': 'website', 'og:site_name': 'TSI Lab', 'og:locale': locale, 'og:url': url,
+    'og:title': title, 'og:description': description,
+    'og:image': image, 'og:image:type': 'image/png', 'og:image:width': '1200', 'og:image:height': '600', 'og:image:alt': alt,
+    'twitter:card': 'summary_large_image', 'twitter:title': title, 'twitter:description': description,
+    'twitter:image': image, 'twitter:image:alt': alt,
+  };
+  const tags = Object.entries(metadata).map(([key, value]) =>
+    `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${attr(value)}">`);
+  const block = ['<!-- Share preview -->', `<link rel="canonical" href="${home}">`, ...tags, '<!-- End share preview -->'];
+  await writeFile(path.join(root, file), html.replace(preview, () => block.join('\n    ')));
+}
+console.log('Built site.bundle.js, index.html and lab.html.');
 
 if (process.argv.includes('--serve')) {
   const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',

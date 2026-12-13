@@ -95,6 +95,12 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
 .lab-action:hover svg,.team-link:hover svg,.lab-heading>a:hover svg{transform:translateX(3px)}
 .lab-visual{position:absolute;width:58%;right:-5.75%;top:50%;transform:translateY(-50%)}
 .signal-field{width:100%;height:auto;display:block}
+.signal-pulse{
+    position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-50%);
+    width:12px;height:12px;border-radius:50%;background:var(--lab-link);border:2px solid #fff;
+    box-shadow:0 0 0 7px #2969ff26,0 0 22px #236afc8c
+}
+@media(prefers-reduced-motion:reduce){.signal-pulse{display:none}}
 .topic-section,.paper-feature,.lab-feed{padding-block:52px 60px}
 .lab-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;margin-bottom:30px}
 .lab-heading h2,.student-notice h2{font-size:clamp(27px,2.22vw,32px);font-weight:610;letter-spacing:-.048em;line-height:1.2}

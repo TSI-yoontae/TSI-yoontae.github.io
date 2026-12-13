@@ -196,6 +196,24 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
 }
 .page-enter[data-page="year-in-review"] .review-year h2{font-weight:600}
 .student-nav{margin:0 0 25px}
+.teaching-engagements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px;border-radius:8px;background:var(--tsi-surface)}
+.teaching-engagement{padding:22px 24px}
+.teaching-engagement+.teaching-engagement{border-left:1px solid var(--lab-rule)}
+.engagement-meta,.teaching-engagement p{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;color:var(--lab-muted);font-size:14px;line-height:1.55}
+.engagement-meta{justify-content:space-between}
+.engagement-meta>span:first-child{color:var(--lab-link);font-weight:610}
+.teaching-engagement h2{font-size:19px;line-height:1.4;font-weight:560;letter-spacing:-.024em;margin:10px 0 8px;text-wrap:pretty}
+.engagement-duration{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--tsi-body);font-weight:540}
+@media(max-width:840px){
+    .teaching-engagements{grid-template-columns:1fr}
+    .teaching-engagement{padding:20px}
+    .teaching-engagement+.teaching-engagement{border:0;border-top:1px solid var(--lab-rule)}
+}
+@media(max-width:510px){
+    .teaching-engagement{padding:18px 16px}
+    .engagement-meta,.teaching-engagement p{font-size:13.5px;column-gap:10px}
+    .teaching-engagement h2{font-size:18px}
+}
 .student-section[data-student-section="admissions"] .philosophy-banner{margin-top:34px}
 .student-section[data-student-section="admissions"] .recruitment-status{margin-top:20px;padding:22px 24px;border-radius:0 7px 7px 0}
 .student-section[data-student-section="admissions"] .policy-heading{font-weight:610}

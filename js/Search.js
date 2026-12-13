@@ -40,6 +40,11 @@ const labSearchIndex = () => {
             title: project.title, href: '#project?focus=' + encodeURIComponent(project.title), note: project.titleEn || project.organization,
             keywords: [project.period, project.role, projectRolesEn[project.role], project.organization, project.organizationEn].join(' '),
         }))],
+        ['Teaching', teachingEngagements.map(entry => ({
+            title: entry.title, href: '#for-students?section=teaching&focus=' + entry.id,
+            note: [entry.category, entry.institution, entry.term, entry.duration].filter(Boolean).join(' · '),
+            keywords: [entry.role, entry.keywords].join(' '),
+        }))],
         ['Press coverage', press.map(item => ({ title: item.title, href: '#news?focus=' + encodeURIComponent(item.title), note: item.outlet, keywords: item.date }))],
     ].map(([name, items]) => ({
         name, items: items.map(item => ({ ...item, text: labSearchText([item.title, item.note, item.keywords].join(' ')) })),

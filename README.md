@@ -18,7 +18,7 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/tabs/Publications.js`: shared author, affiliation, and venue rendering for Publications and Year in Review.
 - `js/tabs/Project.js` supplies the project records shared by Projects and Year in Review. Use `titleEn` and `organizationEn` for English translations and `projectRolesEn` for role names. Translations are searchable.
 - `js/tabs/Home.js`: research directions and selected papers, including seminar links.
-- `js/tabs/Teaching.js`: courses and teaching materials.
+- `js/tabs/Teaching.js` keeps courses and PDF links in `labCourses`. Industry training and guest lectures belong in `teachingEngagements` and appear without a materials prompt. Keep each engagement ID stable for search links.
 - `js/tabs/ForStudents.js`: student section navigation, books, and research resources.
 - `js/tabs/Vacant.js`: admission policies and English/Korean profile copy.
 - `js/tabs/YearInReview.js`: annual views derived from the shared records.

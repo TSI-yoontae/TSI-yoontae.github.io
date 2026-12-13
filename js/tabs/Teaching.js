@@ -18,6 +18,51 @@ const labCourses = [
 
     ];
 
+// These are teaching engagements, not courses with a materials archive.
+const teachingEngagements = [
+    {
+        id: 'hint',
+        category: 'Industry Training',
+        title: 'HINT (HMG Incubation of New Talent)',
+        institution: 'Hyundai Motor Group',
+        role: 'Lecturer',
+        term: 'Fall 2026',
+        duration: '48 hours',
+        keywords: '현대자동차그룹 현대차 산업체 교육 48시간',
+    },
+    {
+        id: 'oxford',
+        category: 'Guest Lecturer',
+        title: 'Time Series Analysis and Signal Processing',
+        institution: 'University of Oxford',
+        term: 'Spring 2025',
+        keywords: '옥스퍼드 옥스포드 특강 초청 강의 시계열 분석 신호 처리',
+    },
+];
+
+const TeachingEngagements = () => (
+    <section className="teaching-engagements" aria-label="Industry training and guest lectures">
+        {teachingEngagements.map(entry => (
+            <article key={entry.id} className="teaching-engagement" data-record={entry.id} tabIndex="-1">
+                <div className="engagement-meta">
+                    <span>{entry.category}</span>
+                    <span>{entry.term}</span>
+                </div>
+                <h2>{entry.title}</h2>
+                <p>
+                    <span>{entry.role && entry.role + ', '}{entry.institution}</span>
+                    {entry.duration && <span className="engagement-duration">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.5 2"/>
+                        </svg>
+                        {entry.duration}
+                    </span>}
+                </p>
+            </article>
+        ))}
+    </section>
+);
+
 const TeachingSection = () => (
     <>
         <div className="course-grid">
@@ -32,6 +77,7 @@ const TeachingSection = () => (
                 </article>
             ))}
         </div>
+        <TeachingEngagements />
         <div className="inline-callout"><p>Looking for a starting point?</p><a className="text-link" href="#for-students">Explore the reading list <ArrowIcon /></a></div>
     </>
 );

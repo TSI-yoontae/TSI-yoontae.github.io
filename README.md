@@ -36,13 +36,14 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 
 ## Research area links
 
-The three home cards and the Publications selector share the IDs in `researchDirections` in `js/tabs/Home.js`. Set `researchAreas` on each record in `js/data.js` after reviewing the paper. Use multiple IDs for overlapping areas and an empty array for work outside the three areas. Assign these directly on the records because several submissions share the display ID `[S]`. All records remain in the unfiltered archive.
+The home cards and the Publications selector share the IDs in `researchDirections` in `js/tabs/Home.js`. Set `researchAreas` on each record in `js/data.js` after reviewing the paper. Use multiple IDs for overlapping areas and an empty array for work outside the listed areas. Assign these directly on the records because several submissions share the display ID `[S]`. All records remain in the unfiltered archive.
 
 | Area | Scope |
 | --- | --- |
 | [AI in Finance](https://tsi-yoontae.github.io/#publications?area=finance) | `finance` covers financial applications of ML, forecasting, evaluation and decision methods, including household finance, trading, risk and insurance. A general time series method alone is insufficient. |
 | [Market Intelligence](https://tsi-yoontae.github.io/#publications?area=market) | `market` covers market microstructure, including [order book dynamics](https://arxiv.org/abs/2610.16151), [execution costs](https://doi.org/10.1145/3858063.3858813) and [liquidity discovery](https://arxiv.org/abs/2605.21409). |
 | [AI Agents](https://tsi-yoontae.github.io/#publications?area=agents) | `agents` covers [agent teams](https://doi.org/10.1145/3858063.3858812) and [agent evaluation](https://arxiv.org/html/2602.14233v1#S3.SS5). Using language model embeddings alone does not imply agent research. |
+| [DL Methods & Applications](https://tsi-yoontae.github.io/#publications?area=dl) | `dl` covers graph and tabular learning, time series understanding, and scientific applications such as sensing and geomagnetic forecasting. |
 
 The area selector works alongside the existing title, author, type and year filters. Links using `?q=` still perform text searches. Check every updated record in its assigned areas and verify that Reset restores the full list.
 

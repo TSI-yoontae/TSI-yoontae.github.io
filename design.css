@@ -105,18 +105,19 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
 .lab-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;margin-bottom:30px}
 .lab-heading h2,.student-notice h2{font-size:clamp(27px,2.22vw,32px);font-weight:610;letter-spacing:-.048em;line-height:1.2}
 .lab-heading>a{font-size:14px;color:var(--lab-link);gap:8px}
-.area-columns{display:grid;grid-template-columns:1fr 1.1fr 1fr}
-.area-link{display:block;padding:1px clamp(28px,3vw,48px) 0;position:relative}
-.area-link:first-child{padding-left:0}
-.area-link:last-child{padding-right:0}
-.area-link+.area-link{border-left:1px solid var(--lab-rule)}
-.area-art{height:min(11.3vw,146px);color:#265fe1}
+.area-columns{--area-gap:clamp(34px,3.15vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);column-gap:var(--area-gap)}
+.area-link{position:relative;min-width:0}
+@supports (grid-template-rows:subgrid){
+    .area-link{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+}
+.area-link+.area-link::before{content:"";position:absolute;inset:0 auto 0 calc(var(--area-gap)/-2);border-left:1px solid var(--lab-rule)}
+.area-art{height:min(8.6vw,114px);color:#265fe1}
 .area-art svg{display:block;width:100%;height:100%}
-.area-link h3{font-weight:610;font-size:clamp(19px,1.55vw,22px);line-height:1.3;letter-spacing:-.038em;display:flex;align-items:center;gap:10px;margin:18px 0 9px}
+.area-link h3{font-weight:610;font-size:clamp(17.5px,1.5vw,20.5px);line-height:1.3;letter-spacing:-.038em;display:flex;align-items:center;gap:7px;margin:18px 0 9px}
 .area-link h3 svg{color:var(--lab-link);width:19px;height:19px}
 .area-link:hover h3 svg{transform:translateX(3px)}
-.area-link p{font-size:15.5px;line-height:1.62;color:var(--lab-muted);letter-spacing:-.009em;max-width:37ch;text-wrap:pretty}
-.area-keywords{grid-column:2;display:grid;align-content:start;gap:6px;margin-top:16px;color:#354966;font-size:14px;line-height:1.5;letter-spacing:-.01em}
+.area-link p{font-size:15px;line-height:1.58;color:var(--lab-muted);letter-spacing:-.009em;max-width:37ch;text-wrap:pretty}
+.area-keywords{display:grid;align-content:start;gap:6px;margin-top:16px;color:#354966;font-size:14px;line-height:1.5;letter-spacing:-.01em}
 .area-keywords li{display:flex;align-items:baseline;gap:10px}
 .area-keywords li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:#7095e2;transform:translateY(-2px)}
 .area-link.record-match{outline:2px solid var(--lab-link);outline-offset:6px}
@@ -255,7 +256,7 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
 .page-enter[data-page]:not([data-page="home"]) .publication-body .author-affiliations{margin-block:7px}
 .page-enter[data-page]:not([data-page="home"]) .filter-panel .search-row select{font:450 14px/1.3 var(--lab-sans);min-height:48px;color:var(--lab-ink);background:#fff}
 .page-enter[data-page="publications"] .filter-panel .archive-area select:has(option:checked:not([value=""])){color:var(--lab-link);border-color:var(--lab-link);font-weight:550}
-@media(max-width:860px){
+@media(max-width:920px){
    .page-enter[data-page="publications"] .filter-panel .search-row{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) auto;gap:10px}
    .page-enter[data-page="publications"] .search-row .search-field{grid-column:1/-1;gap:10px;padding-inline:11px}
    .page-enter[data-page="publications"] .filter-panel .search-row select{width:100%}
@@ -324,9 +325,15 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .site-header .main-nav{gap:1.95vw}
     .site-find{gap:10px}
     .intro-summary{max-width:24.9em}
-    .area-link{padding-inline:2.6vw}
     .paper-row{grid-template-columns:135px minmax(0,1fr) 140px;gap:16px}
     .end-row{gap:18px}
+}
+@media(min-width:741px) and (max-width:1099px){
+    .area-columns{grid-template-columns:repeat(2,minmax(0,1fr));--area-gap:56px}
+    .area-link:nth-child(odd)::before{display:none}
+    .area-link:nth-child(n+3){margin-top:38px}
+    .area-link h3{font-size:20px}
+    .area-art{height:min(16vw,144px)}
 }
 @media(max-width:1030px){
     .header-inner{gap:6px;min-height:70px}
@@ -347,7 +354,6 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .lab-action,.team-link{font-size:14px}
     .lab-action{gap:11px;padding:11px 17px;min-height:46px}
     .hero-inner{min-height:414px}
-    .area-link p{font-size:15px}
     .topic-section,.paper-feature,.lab-feed{padding-block:40px 47px}
     .lab-item{grid-template-columns:110px 130px minmax(0,1fr)}
     .paper-row{grid-template-columns:133px 1fr;gap:8px 20px;padding-block:20px}
@@ -391,7 +397,8 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .lab-visual{position:relative;top:auto;right:auto;transform:none;width:min(110%,490px);left:50%;transform:translateX(-50%);margin-top:15px}
     .topic-section,.paper-feature,.lab-feed{padding-block:32px 36px}
     .area-columns{display:block}
-    .area-link{display:grid;grid-template-columns:1fr min(34%,180px);gap:6px 14px;padding:22px 0}
+    .area-link{display:grid;grid-template-columns:1fr min(34%,180px);grid-template-rows:auto;gap:6px 14px;padding:22px 0}
+    .area-link+.area-link::before{display:none}
     .area-link:first-child{padding-top:8px}
     .area-link:last-child{padding-bottom:0}
     .area-link+.area-link{border:0;border-top:1px solid var(--line)}
@@ -435,6 +442,8 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .lab-credits{font-size:12px;gap:8px;flex-wrap:wrap}
 }
 @media(max-width:510px){
+    .area-link h3{grid-column:1/-1}
+    .area-art{grid-row:2}
     .paper-feature .lab-heading{align-items:flex-start;flex-direction:column;gap:4px}
     .paper-feature .lab-heading a{min-height:34px}
 }
@@ -442,8 +451,6 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .intro-actions{gap:14px}
     .lab-action,.team-link{font-size:13px;gap:6px}
     .lab-action{padding-inline:13px}
-    .area-link h3{grid-column:1/-1}
-    .area-art{grid-row:2}
     .lab-heading h2{font-size:23px}
     .lab-heading>a{font-size:12.5px}
     .lab-tabs,.student-nav{column-gap:13px}

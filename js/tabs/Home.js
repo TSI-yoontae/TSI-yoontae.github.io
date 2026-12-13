@@ -20,12 +20,17 @@ const researchDirections = [
         description: 'We build and evaluate AI agents that reason together and test scientific ideas.',
         keywords: ['Multi-Agent Coordination', 'AI for Scientific Discovery'],
     },
+    {
+        id: 'dl', label: 'DL Methods & Applications',
+        description: 'We develop deep learning methods for structured data and explore applications in scientific sensing and forecasting.',
+        keywords: ['Graph & Tabular Learning', 'Time Series Understanding', 'AI for Science'],
+    },
 ];
 const paperAreaLabels = paper => researchDirections
     .filter(area => paper.researchAreas?.includes(area.id))
     .map(area => area.label);
 
-// Illustrative paths, order depth and agent connections for the three home links.
+// Illustrative paths, order depth, agent connections and latent-space clusters.
 const AreaPoint = ({ x, y, r }) => <>
     <circle cx={x} cy={y} r={r + 3} fill="currentColor" opacity=".12"/>
     <circle cx={x} cy={y} r={r} fill="var(--lab-paper)" stroke="currentColor" strokeWidth="1.65"/>
@@ -77,13 +82,38 @@ const AgentsArt = () => <>
         <AreaPoint key={`${x}-${y}`} x={x} y={y} r={rows.length === 1 ? 8 : 5}/>))}
 </>;
 
-const AreaMark = ({id}) => <svg viewBox="0 0 372 168" width="372" height="168" aria-hidden="true">
-    <defs><pattern id={'area-dots-' + id} width="13" height="13" patternUnits="userSpaceOnUse">
-        <circle cx="3" cy="3" r=".85" fill="currentColor" opacity=".18"/>
-    </pattern></defs>
-    <rect x="4" y="3" width="364" height="157" fill={`url(#area-dots-${id})`}/>
-    {id === 'finance' ? <FinanceArt/> : id === 'market' ? <MarketArt/> : <AgentsArt/>}
-</svg>;
+const latentClusters = [
+    { x: 72, y: 94, angle: -30, rx: 65, ry: 38 },
+    { x: 186, y: 48, angle: 15, rx: 59, ry: 35 },
+    { x: 288, y: 106, angle: -20, rx: 71, ry: 44 },
+];
+const DeepLearningArt = () => <>
+    {latentClusters.map(({x,y,angle,rx,ry}, cluster) =>
+        <g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
+            <ellipse rx={rx} ry={ry} fill="currentColor" fillOpacity=".04" stroke="currentColor" strokeOpacity=".3"/>
+            <ellipse rx={rx*.7} ry={ry*.7} fill="currentColor" fillOpacity=".055" stroke="currentColor" strokeOpacity=".36"/>
+            {Array.from({length: 27}, (_, i) => {
+                // Deterministic positions keep the illustration stable across renders.
+                const theta = i * 2.4 + cluster;
+                const radius = .21 + i / 33 + .12 * Math.sin(i * 3.7 + cluster);
+                return <circle key={i} cx={Math.cos(theta) * rx * radius} cy={Math.sin(theta) * ry * radius}
+                    r={i % 3 === 0 ? 3.2 : 2.3} fill="currentColor" opacity={1 - .55 * radius}/>;
+            })}
+            <AreaPoint x={0} y={0} r={5.5}/>
+        </g>)}
+</>;
+
+const areaArtwork = { finance: FinanceArt, market: MarketArt, agents: AgentsArt, dl: DeepLearningArt };
+const AreaMark = ({id}) => {
+    const Artwork = areaArtwork[id];
+    return <svg viewBox="0 0 372 168" width="372" height="168" aria-hidden="true">
+        <defs><pattern id={'area-dots-' + id} width="13" height="13" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r=".85" fill="currentColor" opacity=".18"/>
+        </pattern></defs>
+        <rect x="4" y="3" width="364" height="157" fill={`url(#area-dots-${id})`}/>
+        <Artwork/>
+    </svg>;
+};
 
 const HomeIntro = () => <section className="intro-field" aria-labelledby="page-title">
     <div className="lab-width hero-inner">

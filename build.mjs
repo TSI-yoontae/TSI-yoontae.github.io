@@ -42,13 +42,13 @@ const entries = [
   {
     file: 'index.html', locale: 'en_US', url: home,
     title: 'TSI Lab | Pusan National University',
-    description: 'AI in Finance · Market Intelligence · AI Agents',
+    description: 'AI in Finance · Market Intelligence · AI Agents · DL Methods & Applications',
     alt: 'Time Series Intelligence Lab at Pusan National University, with blue time series curves.',
   },
   {
     file: 'lab.html', locale: 'ko_KR', url: home + 'lab.html',
     title: '부산대학교 TSI Lab',
-    description: '금융 시계열을 분석하고 투자 의사결정을 돕는 AI를 연구합니다.',
+    description: '금융 AI, 시장 분석, AI 에이전트, 딥러닝 방법론과 과학 응용을 연구합니다.',
     alt: '부산대학교 Time Series Intelligence Lab 로고와 푸른 시계열 그래프',
   },
 ];

@@ -60,7 +60,7 @@ window.TSI_Data.publications = [
     // Keep NeurIPS and ICML papers at the top of the archive.
     {
         id: "[C17]",
-        researchAreas: [],
+        researchAreas: ["dl"],
         title: "HoTS: Homophily-Aware Temperature Scaling for Graph Neural Network Calibration",
         authors: [
             { name: "In Woo Tae", href: "https://scholar.google.com/citations?user=QcLeQXQAAAAJ&hl=en", affiliations: ["UNIST"] },
@@ -297,7 +297,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[J7]", 
-        researchAreas: [],
+        researchAreas: ["dl"],
         title: "Portable Single-Beam Atomic Total-Field Magnetometer for Stand-off Magnetic Sensing", 
         authors: [ 
             { name: "Heonsik Lee", affiliations: ["OAQ Co. Ltd."] },
@@ -352,7 +352,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C4]", 
-        researchAreas: [],
+        researchAreas: ["dl"],
         title: "Time-MQA: Time Series Multi-Task Question Answering with Context Enhancement", 
         authors: [ 
             { name: "Yaxuan Kong*", href: "https://scholar.google.com/citations?user=NWq7sGMAAAAJ&hl=en", affiliations: ["University of Oxford"] },
@@ -374,7 +374,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C3]", 
-        researchAreas: [],
+        researchAreas: ["dl"],
         title: "Geodesic Flow Kernels for Semi-Supervised Learning on Mixed-Variable Tabular Dataset", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["University of Oxford"] },
@@ -391,7 +391,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C2]", 
-        researchAreas: [],
+        researchAreas: ["dl"],
         title: "CAFO: Feature-Centric Explanation on Time Series Classification", 
         authors: [ 
             { name: "Jaeho Kim", href: "https://sites.google.com/view/jaeho-kim", affiliations: ["UNIST"] },
@@ -532,7 +532,7 @@ window.TSI_Data.workingPapers = [
     { id: "[S]", researchAreas: ["finance"], title: "Temporal Representation Learning for Stock Similarities and Its Applications in Investment Management", authors: [ { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] }, { name: "Stefan Zohren", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en", affiliations: ["University of Oxford"] }, { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] }, ], venue: "Finance Journal, 2024.12", award: "Best Paper Award @the Korean Academic Society of Business Administration 2024", links: [ { text: "paper", href: "https://arxiv.org/abs/2407.13751" }, { text: "code", href: "https://github.com/Yoontae6719/SimStock-Representation-Model-for-Stock-Similarities" }, ], topics: ["Trading", "Portfolio Theory", "Deep Learning"] },
     { 
         id: "[S]", 
-        researchAreas: [],
+        researchAreas: ["dl"],
         title: "NavFormer: IGRF Forecasting in Moving Coordinate Frames", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["Pusan National University", "OAQ Co. Ltd.", "Arrakis Technologies Corp."] },

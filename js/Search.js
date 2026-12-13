@@ -1,4 +1,6 @@
 const labSearchText = text => text.normalize('NFKC').toLowerCase().replace(/[\s.\-–—]+/g, ' ').trim();
+// The presentation type "oral" must not match the last four letters of "temporal".
+const matchesSearchTerm = (text, word) => word === 'oral' ? /\boral\b/.test(text) : text.includes(word);
 
 const labSearchIndex = () => {
     const { publications, workingPapers, membersData, projects, press } = window.TSI_Data;
@@ -20,7 +22,8 @@ const labSearchIndex = () => {
             title: paper.title,
             href: '#publications?q=' + encodeURIComponent(working ? paper.title : paper.id),
             note: working ? 'Working paper' : paper.venue,
-            keywords: [paper.id, paper.venue, paper.presentation, paper.award, ...paperAreaLabels(paper), ...(paper.topics || []),
+            keywords: [paper.id, paper.venue, paper.presentation, paper.award, getPublicationMetrics(paper).find(item => item.inlineRate)?.inlineRate,
+                ...paperAreaLabels(paper), ...(paper.topics || []),
                 ...(paper.authors || []).flatMap(author => [author.name, ...(author.affiliations || [])])].join(' '),
         };
     });
@@ -89,7 +92,7 @@ const SiteSearch = ({ onOpen }) => {
     const search = labSearchText(query);
     const words = search.split(' ');
     const groups = search ? index.map(group => ({
-        name: group.name, items: group.items.filter(item => words.every(word => item.text.includes(word))),
+        name: group.name, items: group.items.filter(item => words.every(word => matchesSearchTerm(item.text, word))),
     })).filter(group => group.items.length) : [{ name: 'Quick links', items: index[0].items }];
     const count = groups.reduce((total, group) => total + group.items.length, 0);
     const openDialog = React.useCallback(() => {

@@ -48,9 +48,18 @@ window.TSI_Data.venueMetrics = {
     'kdd-2024': {
         conference: 'KDD',
         acceptance: { rate: 100 * 411 / 2046, year: 2024, source: 'https://dbjapan.dbsj.org/archives/list/dbjapan@dbsj.org/thread/WLM3OFAMFXYZDJZM2ZSEXMHAOUPHNAOH/' },
+        oral: {
+            allAccepted: true, year: 2024, source: 'https://www.kdd.org/kdd2024/research-track-papers/',
+            note: 'All 411 research papers received an oral presentation slot',
+        },
     },
     'icaif-2023': {
         acceptance: { rate: 100 * 79 / 200, year: 2023, source: 'https://note.com/japan_d2/n/n6e06bf3a07c2' },
+        oral: {
+            rate: 21.2, year: 2023,
+            source: 'https://www.linkedin.com/posts/yoontae_happy-to-share-that-our-recent-work-simstock-activity-7113022889796268032-fkag',
+            note: 'Oral rate reported by the first author',
+        },
     },
     'expert-systems-with-applications': {
         acceptance: { rate: 11, reportedIn: 2026, source: 'https://manusights.com/blog/expert-systems-with-applications-submission-guide' },
@@ -420,6 +429,7 @@ window.TSI_Data.publications = [
         ], 
         venue: "KDD 2024 · Research Track",
         metricsKey: 'kdd-2024',
+        presentation: 'Oral',
         award: "Best Poster Award, @UNIST AI Tech Workshop 2024", 
         links: [ 
             { text: "paper", href: "https://arxiv.org/abs/2406.01833" }, 

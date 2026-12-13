@@ -17,10 +17,25 @@ const getPublicationKind = (id = '') => {
 const getPublicationMetrics = paper => {
     const metrics = window.TSI_Data.venueMetrics?.[paper.metricsKey] || {};
     const ranking = window.TSI_Data.conferenceRankings?.[metrics.conference];
-    const metricYear = year => year + (year === getPublicationYear(paper) ? '' : ' reference');
     const items = [];
     if (ranking) items.push({ label: 'CORE ' + ranking.rank, href: ranking.source, title: 'CORE / ICORE conference ranking' });
-    if (metrics.acceptance) {
+    if (paper.presentation === 'Oral') {
+        // Only reuse a track rate when every paper in that track had an oral slot.
+        const oral = metrics.oral;
+        if (!oral || oral.year !== getPublicationYear(paper)) return items;
+        const { selected, submitted } = oral;
+        const hasCounts = Number.isInteger(selected) && submitted > 0 && selected >= 0 && selected <= submitted;
+        const rate = hasCounts ? 100 * selected / submitted
+            : oral.allAccepted ? metrics.acceptance?.rate : oral.rate;
+        if (Number.isFinite(rate)) {
+            const label = (oral.allAccepted ? 'Acceptance Rate ' : 'Oral Acceptance Rate ') + rate.toFixed(1) + '%';
+            items.push({ label, inlineRate: label, includesPresentation: !oral.allAccepted });
+            const note = hasCounts
+                ? selected + ' oral presentations / ' + submitted.toLocaleString('en-US') + ' submissions'
+                : oral.note;
+            if (note) items.push({ label: note, href: oral.source });
+        }
+    } else if (metrics.acceptance) {
         const { rate, approximate, average } = metrics.acceptance;
         const journal = getPublicationKind(paper.id) === 'Journal';
         const percentage = (Number.isInteger(rate) ? rate : rate.toFixed(1)) + '%';
@@ -29,17 +44,7 @@ const getPublicationMetrics = paper => {
             : journal ? 'Journal acceptance rate' : 'Acceptance rate';
         items.push({
             label: label + ' ' + percentage,
-            inlineRate: percentage,
-        });
-    }
-    if (paper.presentation) items.push({ label: paper.presentation, emphasis: true });
-    // Oral selectivity uses all submissions from the same year as its denominator.
-    // A prior year's share remains explicitly labeled as a reference.
-    if (paper.presentation === 'Oral' && metrics.oral) {
-        const { selected, submitted, year } = metrics.oral;
-        if (submitted > 0) items.push({
-            label: 'Oral selection rate ' + (100 * selected / submitted).toFixed(1) + '% (' + metricYear(year) + ')',
-            title: selected + ' oral presentations / ' + submitted.toLocaleString('en-US') + ' submissions in ' + year,
+            inlineRate: 'Acceptance Rate ' + percentage,
         });
     }
     return items;
@@ -54,16 +59,15 @@ const PublicationVenue = ({ paper, showDetails = true, className = 'publication-
         ? paper.venue?.replace(/ · 20\d{2}(?= · |$)/, '') : paper.venue;
     return <>
         {venue && <p className={className}>{venue}
-            {!showDetails && paper.presentation && <strong> · {paper.presentation}</strong>}
+            {paper.presentation && !acceptance?.includesPresentation && <strong> · {paper.presentation}</strong>}
             {acceptance && <span className="venue-rate">
                 <span aria-hidden="true"> · </span>
-                <strong title={acceptance.label} aria-label={acceptance.label}>Acceptance Rate {acceptance.inlineRate}</strong>
+                <strong title={acceptance.label} aria-label={acceptance.label}>{acceptance.inlineRate}</strong>
             </span>}
         </p>}
         {showDetails && details.length > 0 && <ul className="publication-metrics" aria-label="Venue statistics and presentation">
             {details.map(item => <li key={item.label} title={item.title}>
-                {item.href ? <a href={item.href} title={item.title} target="_blank" rel="noopener noreferrer">{item.label}</a>
-                    : item.emphasis ? <strong>{item.label}</strong> : item.label}
+                {item.href ? <a href={item.href} title={item.title} target="_blank" rel="noopener noreferrer">{item.label}</a> : item.label}
             </li>)}
         </ul>}
     </>;
@@ -198,11 +202,11 @@ window.PublicationsTabContent = ({ initialQuery = '', initialArea = '' }) => {
     const keywords = normalizePublicationText(query).split(/\s+/).filter(Boolean);
     const filtered = allPapers.filter(paper => {
         if (area && !paper.researchAreas?.includes(area)) return false;
-        const haystack = normalizePublicationText([paper.id, paper.title, paper.venue, paper.award, ...getPublicationMetrics(paper).map(item => item.label),
+        const haystack = normalizePublicationText([paper.id, paper.title, paper.venue, paper.presentation, paper.award, ...getPublicationMetrics(paper).map(item => item.label),
             ...paperAreaLabels(paper), ...(paper.topics || []), ...(paper.authors || []).flatMap(author => [author.name, ...(author.affiliations || [])])].join(' '));
         const matchesType = type === 'all' || type === paper.sourceType
             || (paper.sourceType === 'publication' && getPublicationKind(paper.id).toLowerCase() === type);
-        return matchesType && (year === 'all' || getPublicationYear(paper) === Number(year)) && keywords.every(term => haystack.includes(term));
+        return matchesType && (year === 'all' || getPublicationYear(paper) === Number(year)) && keywords.every(term => matchesSearchTerm(haystack, term));
     });
     // Keep area links shareable without remounting the archive or losing focus.
     const changeArea = (value, search = query) => {

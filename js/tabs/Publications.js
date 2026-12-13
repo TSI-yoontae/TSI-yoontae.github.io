@@ -95,6 +95,37 @@ const AuthorList = ({ authors, showDetails = true }) => {
     );
 };
 
+// Match the venue before the first separator. Edition-specific artwork takes
+// precedence over a recurring conference's undated logo.
+const publicationIcons = {
+    NeurIPS: 'venues/neurips.svg',
+    ICML: 'venues/icml.svg',
+    ICLR: 'venues/iclr.svg',
+    'ICAIF 2026': 'venues/icaif-2026.svg',
+    'ICAIF 2025': 'venues/icaif-2025.webp',
+    'ICAIF 2023': 'venues/icaif-2023.webp',
+    'ACL 2025': 'venues/acl-2025.png',
+    'AAAI 2025': 'venues/aaai-2025.svg',
+    'KDD 2024': 'venues/kdd-2024.jpg',
+    'Expert Systems with Applications': 'venues/eswa.jpg',
+    'Journal of Applied Physics': 'venues/jap.webp',
+    'The Journal of Portfolio Management': 'venues/jpm.webp',
+    'Finance Research Letters (FRL)': 'venues/frl.jpg',
+    'Annals of Operations Research (ANOR)': 'venues/anor.png',
+    'Quantitative Finance (QF)': 'venues/qf.jpg',
+    'Journal of Money & Finance (KMFA)': 'venues/jmf.webp',
+};
+
+const PublicationIcon = ({ venue, kind }) => {
+    if (!venue || (kind !== 'Conference' && kind !== 'Journal')) return null;
+    const name = venue.split('·')[0].trim();
+    const src = publicationIcons[name] || publicationIcons[name.replace(/ 20\d{2}$/, '')];
+    if (!src) return null;
+    // The full venue and track are already announced in the paper body.
+    return <img className={kind === 'Journal' ? 'venue-cover' : 'venue-logo'}
+        data-venue={name} src={src} alt="" title={name} decoding="async" />;
+};
+
 const PublicationEntry = ({ paper }) => {
     const year = getPublicationYear(paper);
     const kind = getPublicationKind(paper.id);
@@ -103,7 +134,12 @@ const PublicationEntry = ({ paper }) => {
     const primary = paper.links?.find(link => ['ACM', 'arXiv', 'paper'].includes(link.text));
     return (
         <article className="publication-entry">
-            <div className="publication-index"><span className="mono">{paper.id}</span><span>{year || 'In progress'}</span><span className="kind-label">{kind}</span></div>
+            <div className="publication-index">
+                <span className="mono">{paper.id}</span>
+                <span>{year || 'In progress'}</span>
+                <span className="kind-label">{kind}</span>
+                <PublicationIcon venue={paper.venue} kind={kind} />
+            </div>
             <div className="publication-body">
                 <h3>{primary ? <a href={primary.href} target="_blank" rel="noopener noreferrer">{paper.title}</a> : paper.title}</h3>
                 {(paper.authors || []).length > 0 && <AuthorList authors={paper.authors} showDetails={showDetails} />}

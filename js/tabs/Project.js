@@ -4,11 +4,14 @@ const projectRolesEn = {
     '참여연구원': 'Participating Researcher',
 };
 
-const projectFunders = {
+const projectInstitutions = {
     krx: { name: '한국거래소 (KRX)', logo: 'funders/krx.gif', url: 'https://www.krx.co.kr/', banner: true },
     pnu: { name: '부산대학교 (PNU)', logo: 'funders/pnu.png', url: 'https://www.pusan.ac.kr/' },
     nrf: { name: '한국연구재단 (NRF)', logo: 'funders/nrf.svg', url: 'https://www.nrf.re.kr/' },
     kmfa: { name: '한국금융학회 (KMFA)', logo: 'funders/kmfa.png', url: 'https://kmfa.or.kr/' },
+    nus: { name: 'National University of Singapore (NUS)', logo: 'funders/nus.jpg', url: 'https://nus.edu.sg/', lang: 'en', padded: true },
+    bk21: { name: 'BK21 FOUR', logo: 'funders/bk21.png', url: 'https://bk21four.nrf.re.kr/', lang: 'en' },
+    msit: { name: '과학기술정보통신부 (MSIT)', logo: 'funders/msit.svg', url: 'https://www.msit.go.kr/' },
 };
 
 window.TSI_Data.projects = [
@@ -19,7 +22,7 @@ window.TSI_Data.projects = [
         role: '연구책임자',
         organization: '한국거래소 (KRX)',
         organizationEn: 'Korea Exchange',
-        funder: projectFunders.krx,
+        institutions: [projectInstitutions.krx],
         funding: '5,000,000 KRW',
         period: '2026.11.10 - 2027.11.05',
     },
@@ -30,7 +33,7 @@ window.TSI_Data.projects = [
         role: '연구책임자',
         organization: 'Pusan National University (국립대육성사업)',
         organizationEn: 'National University Development Project',
-        funder: projectFunders.pnu,
+        institutions: [projectInstitutions.pnu],
         funding: '20,000,000 KRW',
         period: '2026.10 - Present',
     },
@@ -40,7 +43,7 @@ window.TSI_Data.projects = [
         year: 2026,
         role: '연구책임자',
         organization: 'National Research Foundation of Korea (NRF)',
-        funder: projectFunders.nrf,
+        institutions: [projectInstitutions.nrf],
         funding: '600,000,000 KRW',
         fundingMaximum: true,
         fundingYears: 3,
@@ -53,7 +56,7 @@ window.TSI_Data.projects = [
         role: '연구책임자',
         organization: '한국금융학회',
         organizationEn: 'Korea Money and Finance Association',
-        funder: projectFunders.kmfa,
+        institutions: [projectInstitutions.kmfa],
         funding: '10,000,000 KRW',
         period: '2026.09 - Present',
     },
@@ -63,7 +66,7 @@ window.TSI_Data.projects = [
         year: 2026,
         role: '참여연구원(세부책임)',
         organization: 'National Research Foundation of Korea (NRF)',
-        funder: projectFunders.nrf,
+        institutions: [projectInstitutions.nus, projectInstitutions.nrf],
         period: '2026.09 - Present',
     },
     {
@@ -73,6 +76,7 @@ window.TSI_Data.projects = [
         role: '참여연구원',
         organization: '4단계 BK21 사업',
         organizationEn: 'BK21 FOUR',
+        institutions: [projectInstitutions.bk21],
         period: '2025.11 - Present',
     },
     {
@@ -82,13 +86,15 @@ window.TSI_Data.projects = [
         role: '참여연구원',
         organization: '과학기술정보통신부 데이터사이언스융합인재양성',
         organizationEn: 'Ministry of Science and ICT (MSIT), Interdisciplinary Data Science Training Program',
+        institutions: [projectInstitutions.msit],
+        keywords: 'K-DS KDS 과기부',
         period: '2025.09 - Present',
     },
     {
         title: 'Sejong Science Fellowship (Overseas Track)',
         year: 2024,
         organization: 'National Research Foundation of Korea (NRF)',
-        funder: projectFunders.nrf,
+        institutions: [projectInstitutions.nrf],
         funding: '70,000,000 KRW',
         period: '2024.09.01 - 2025.08.31',
     },
@@ -96,7 +102,7 @@ window.TSI_Data.projects = [
         title: 'Ph.D. Fellowship',
         year: 2022,
         organization: 'National Research Foundation of Korea (NRF)',
-        funder: projectFunders.nrf,
+        institutions: [projectInstitutions.nrf],
         funding: '40,000,000 KRW',
         period: '2022.06.01 - 2024.05.31',
     },
@@ -121,7 +127,7 @@ const ProjectMeta = ({ label, translation, className }) => (
 
 const ProjectEntry = ({ project, showStatus = false }) => {
     const status = getProjectStatus(project);
-    const { funder } = project;
+    const { institutions = [] } = project;
     const [start, end] = project.period.split(' - ');
     const collaboration = project.title.match(/\s*\(with (.+)\)$/);
     const title = collaboration ? project.title.slice(0, collaboration.index) : project.title;
@@ -137,12 +143,17 @@ const ProjectEntry = ({ project, showStatus = false }) => {
             <ProjectMeta className="project-organization" label={project.organization} translation={project.organizationEn} />
             {project.role && <ProjectMeta className="project-role" label={project.role} translation={projectRolesEn[project.role]} />}
         </div>
-        {project.funding && <div className="project-funding">
-            <div className="project-amount"><span className="project-currency">KRW</span><strong>{project.funding.replace(' KRW', '')}</strong></div>
-            {project.fundingMaximum && <span className="project-funding-note">Maximum{project.fundingYears ? ' · ' + project.fundingYears + ' years' : ''}</span>}
-            {funder && <a className="project-funder" href={funder.url} target="_blank" rel="noopener noreferrer">
-                <img className={funder.banner ? 'funder-banner' : undefined} src={funder.logo} lang="ko" alt={funder.name} />
-            </a>}
+        {(project.funding || institutions.length > 0) && <div className="project-funding">
+            {project.funding && <>
+                <div className="project-amount"><span className="project-currency">KRW</span><strong>{project.funding.replace(' KRW', '')}</strong></div>
+                {project.fundingMaximum && <span className="project-funding-note">Maximum{project.fundingYears ? ' · ' + project.fundingYears + ' years' : ''}</span>}
+            </>}
+            {institutions.length > 0 && <div className="project-logos">
+                {institutions.map(org => <a key={org.url} className="project-funder" href={org.url} target="_blank" rel="noopener noreferrer">
+                    <img className={org.banner ? 'funder-banner' : org.padded ? 'funder-padded' : undefined}
+                        src={org.logo} lang={org.lang || 'ko'} alt={org.name} />
+                </a>)}
+            </div>}
         </div>}
     </article>;
 };
@@ -159,7 +170,7 @@ window.ProjectTabContent = () => {
                     <FilterButton key={item} active={item === status} onClick={() => setStatus(item)}>{item}</FilterButton>)}</div>
                 <p className="count-label" role="status">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'}</p>
             </div>
-            <div className="project-column-headings" aria-hidden="true"><span>Period</span><span>Research project</span><span>Funding</span></div>
+            <div className="project-column-headings" aria-hidden="true"><span>Period</span><span>Research project</span><span>Funding &amp; partners</span></div>
             <div className="project-list">{filtered.map(project => <ProjectEntry key={project.title} project={project} showStatus />)}</div>
             {!filtered.length && <EmptyState>No projects are listed in this category.</EmptyState>}
         </>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="58" viewBox="0 0 144 58">
+  <title>AAAI 2025 proceedings</title>
+  <g fill="none" stroke="#2252ab" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="M4 13q12-3 22 5v31Q16 41 4 44z" fill="#edf3fd"/>
+    <path d="M26 18q10-8 22-5v31q-12-3-22 5z" fill="#fff"/>
+    <path d="M34 24l7-2m-7 11 7-2M11 22l7 2m-7 7 7 2"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="bold">
+    <text x="58" y="31" font-size="36" fill="#163461">AAAI</text>
+    <text x="60" y="52" font-size="19" letter-spacing="7" fill="#2252ab">2025</text>
+  </g>
+</svg>

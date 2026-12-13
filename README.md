@@ -16,7 +16,7 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/data.js`: publications, working papers, and member information.
 - `js/home-news.js`: lab announcements and external news coverage.
 - `js/tabs/Publications.js`: shared author, affiliation, and venue rendering for Publications and Year in Review.
-- `js/tabs/Project.js` supplies the project records shared by Projects and Year in Review. Use `titleEn` and `organizationEn` for English translations and `projectRolesEn` for role names. Set `funder` to the corresponding entry in `projectFunders` to display a linked logo below a listed amount. Translations and funder names are searchable.
+- `js/tabs/Project.js` supplies the project records shared by Projects and Year in Review. Use `titleEn` and `organizationEn` for English translations and `projectRolesEn` for role names. List the corresponding entries from `projectInstitutions` in the `institutions` array. Linked logos can appear with or without an amount. Translations, institution names and optional `keywords` are searchable.
 - `js/tabs/Home.js`: research directions and selected papers, including seminar links.
 - `js/tabs/Teaching.js` keeps courses and PDF links in `labCourses`. Industry training and guest lectures belong in `teachingEngagements` and appear without a materials prompt. Keep each engagement ID stable for search links.
 - `js/tabs/ForStudents.js`: student section navigation, books, and research resources.
@@ -27,14 +27,27 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/Signal.js` draws the illustrative time series on the home page. It does not represent market data.
 - `js/shared.js` and `js/main.js` contain shared components and navigation. The styles in `design.css` follow the base rules in `styles.css` and `concept-sections.css`. Font licenses are in `fonts/`.
 
-## Funding logos
+## Funding and partner logos
 
-The files in `funders/` are unmodified assets from the institutions. Each logo links to the institution's homepage. Use `banner: true` for a source image that already includes its own margins.
+The files in `funders/` are local copies of the institutions' artwork. Each logo links to its institution or program. The Global Data Leader Training Program lists NUS as a collaborator and NRF as the funder. Only show a currency label when the amount is known.
 
 - [Korea Exchange](https://info.krx.co.kr/contents/KRX/01/01050000/KRX01050000.jsp?pageCount=1) · [Korean web link banner](https://info.krx.co.kr/contents/KRX/01/01050000/KRX01050000_06.gif)
 - [Pusan National University](https://www.pusan.ac.kr/kor/CMS/Contents/Contents.do?mCode=MN154) · `signature04.png` from the [PNG set](https://www.pusan.ac.kr/kor/ajx_json/UploadMgr/downloadRun.do?qcode=Q29tbW9uRmlsZSwzODgzNTIsWQ==)
 - [National Research Foundation of Korea](https://www.nrf.re.kr/) · [header logo](https://www.nrf.re.kr/resources/img/common/header/logo.svg)
 - [Korea Money and Finance Association](https://kmfa.or.kr/) · [header logo](https://kmfa.or.kr/pub/assets/img/logo.png)
+- [National University of Singapore](https://nus.edu.sg/) · [horizontal signature](https://www.comp.nus.edu.sg/~gilbert/nus_logo.jpeg)
+- [BK21 FOUR](https://bk21four.nrf.re.kr/) · [program logo](https://bk21four.nrf.re.kr/image/logo.png)
+- [Ministry of Science and ICT](https://www.msit.go.kr/) · [Korean signature](https://www.msit.go.kr/images/user/sub/dm_mi_horizontal_kr_big.svg)
+
+## Publication icons
+
+Save web-sized artwork in `venues/`. The `publicationIcons` map in `js/tabs/Publications.js` matches the portion of a venue before the first middle dot. It first looks for the specific edition and then tries the undated name. The paper body supplies the accessible venue text. Working papers and unrecognized venues have no icon.
+
+- Conference marks come from [NeurIPS](https://neurips.cc/media/Press/NeurIPS_logo.svg), [ICML](https://icml.cc/media/Press/ICML-logo.svg), [ICLR](https://iclr.cc/static/core/img/ICLR-logo.svg), [ACL 2025](https://2025.aclweb.org/assets/images/logos/acl-logo.png) and [KDD 2024](https://kdd.org/kdd2024/wp-content/uploads/2024/01/kdd24-logo-small.jpeg). The KDD image places the wordmark on the right.
+- ICAIF has separate artwork for [2026](https://icaif2026.org/img/logo.svg), [2025](https://icaif25.org/wp-content/uploads/2025/10/cropped-logo.png) and [2023](https://ai-finance.org/wp-content/uploads/2023/08/49f54-crop-0-0-803-707-0-icaif-2023-logo-initial-3.png).
+- The [AAAI 2025 proceedings](https://aaai.org/proceeding/aaai-39-2025/) use a custom book icon with the conference name and year. See the [AAAI logo policy](https://aaai.org/about-aaai/aaai-logos/).
+- Journal covers identify the periodical. The specific issue can differ from the issue containing the paper. The publisher thumbnails are [Expert Systems with Applications](https://secure-ecsd.elsevier.com/covers/80/Tango2/medium/09574174.jpg), [Finance Research Letters](https://secure-ecsd.elsevier.com/covers/80/Tango2/medium/15446123.jpg), [Annals of Operations Research](https://media.springernature.com/w200/springer-static/cover-hires/journal/10479) and [Quantitative Finance](https://www.tandfonline.com/action/showCoverImage?journalCode=rquf20).
+- Issue covers are from [Journal of Applied Physics 139(23)](https://pubs.aip.org/aip/jap/issue/139/23), [The Journal of Portfolio Management 52(2)](https://www.pm-research.com/content/iijpormgmt/52/2.cover.gif) and [Journal of Money & Finance 33(3)](https://kiss.kstudy.com/images/img_front/3279_29587_33_3.jpg).
 
 ## Annual review rules
 

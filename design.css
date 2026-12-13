@@ -236,6 +236,14 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
 .page-enter[data-page]:not([data-page="home"]) .archive-actions .resource-links a{font-size:14px;min-height:36px}
 .page-enter[data-page]:not([data-page="home"]) .publication-body .publication-venue{margin-top:6px}
 .page-enter[data-page]:not([data-page="home"]) .publication-index .kind-label{font-size:12px}
+.publication-index .venue-logo{width:74px;height:39px;object-fit:contain;object-position:left center;margin-top:5px}
+.publication-index .venue-logo[data-venue="KDD 2024"]{width:69px;height:38px;object-fit:cover;object-position:right center}
+.publication-index .venue-cover{width:auto;height:54px;max-width:44px;object-fit:contain;margin-top:6px;box-shadow:0 0 0 1px #14244114,0 2px 4px #14244112}
+@media(max-width:540px){
+    .publication-index .venue-logo{width:61px;height:30px;margin-top:0;object-position:right center}
+    .publication-index .venue-logo[data-venue="KDD 2024"]{width:54px;height:30px}
+    .publication-index .venue-cover{height:36px;margin-top:0}
+}
 .page-enter[data-page]:not([data-page="home"]) .publication-body .author-affiliations{margin-block:7px}
 .page-enter[data-page]:not([data-page="home"]) .filter-panel .search-row select{font:450 14px/1.3 var(--lab-sans);min-height:48px;color:var(--lab-ink);background:#fff}
 @media(max-width:640px){
@@ -274,17 +282,22 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 11px;color:var(--tsi-body);margin-top:5px
 }
 .project-body :is(.project-organization,.project-role) .project-translation{min-width:0}
+.project-funding{min-width:0}
+.project-logos{display:flex;flex-direction:column;gap:8px;max-width:100%}
+.project-logos:not(:first-child){margin-top:8px}
 .project-funder{
-    display:grid;place-items:center;width:143px;height:45px;margin-top:8px;position:relative;
+    display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:143px;height:45px;min-width:0;position:relative;
     background:var(--lab-paper);border-radius:5px;overflow:hidden
 }
 .project-funder::after{content:"";position:absolute;inset:0;border:1px solid #e6ebf2;border-radius:inherit}
 .project-funder:hover::after{border-color:var(--lab-link-rule)}
-.project-funder img{width:117px;height:35px;object-fit:contain}
+.project-funder img{width:82%;height:35px;object-fit:contain}
 /* The KRX link banner includes its own clear space. */
 .project-funder .funder-banner{width:100%;height:100%}
+.project-funder .funder-padded{height:100%;position:absolute;object-fit:cover}
 @media(max-width:760px){
-    .project-funder{margin-top:4px}
+    .project-logos{flex-direction:row}
+    .project-logos:not(:first-child){margin-top:4px}
 }
 @media(max-width:560px){
     .project-body .project-title-en{font-size:13.5px;margin-bottom:10px}

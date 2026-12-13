@@ -2,8 +2,8 @@ window.TSI_Data = {};
 
 window.TSI_Data.reviewStartYear = 2025;
  
-// Verified venue statistics. Reference years are displayed separately from paper years.
-// Sources, denominators, and unavailable metrics are documented in README.md.
+// Year refers to the measurement period. reportedIn dates a source without a cohort year.
+// Journal rates describe the venue. Only the paper's own year drives the archive filters.
 window.TSI_Data.conferenceRankings = {
     NeurIPS: { rank: 'A*', source: 'https://portal.core.edu.au/conf-ranks/?search=NeurIPS&by=all&source=all&sort=atitle&page=1' },
     ICML: { rank: 'A*', source: 'https://portal.core.edu.au/conf-ranks/?search=ICML&by=all&source=all&sort=atitle&page=1' },
@@ -14,7 +14,7 @@ window.TSI_Data.conferenceRankings = {
 window.TSI_Data.venueMetrics = {
     'neurips-2026': {
         conference: 'NeurIPS',
-        acceptance: { rate: 24.52, year: 2025, source: 'https://blog.neurips.cc/2025/09/30/reflections-on-the-2025-review-process-from-the-program-committee-chairs/' },
+        acceptance: { rate: 100 * 7899 / 30709, year: 2026, source: 'https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/' },
     },
     'icml-2026-position': {
         conference: 'ICML',
@@ -25,7 +25,8 @@ window.TSI_Data.venueMetrics = {
         acceptance: { rate: 100 * 6552 / 24661, year: 2026, source: 'https://media.icml.cc/Conferences/ICML2026/ICML2026_Fact_Sheet.pdf' },
     },
     'icaif-2026': {
-        acceptance: { rate: 22, approximate: true, year: 2026, source: 'https://icaif2026.org/index.html' },
+        // The final main-conference list and oral selections use the same submission pool.
+        acceptance: { rate: 100 * 215 / 1019, year: 2026, source: 'https://icaif2026.org/accepted-papers/' },
         oral: {
             selected: 52, submitted: 1019, year: 2026,
             source: 'https://icaif2026.org/accepted-papers/',
@@ -51,8 +52,23 @@ window.TSI_Data.venueMetrics = {
     'icaif-2023': {
         acceptance: { rate: 100 * 79 / 200, year: 2023, source: 'https://note.com/japan_d2/n/n6e06bf3a07c2' },
     },
+    'expert-systems-with-applications': {
+        acceptance: { rate: 11, reportedIn: 2026, source: 'https://manusights.com/blog/expert-systems-with-applications-submission-guide' },
+    },
+    'journal-of-portfolio-management': {
+        acceptance: { rate: 11, reportedIn: 2024, source: 'https://www.linkedin.com/posts/sebastien-page_a-client-just-asked-me-to-advise-their-research-activity-7188894682649645059-ogN4' },
+    },
+    'finance-research-letters': {
+        acceptance: { rate: 28, reportedIn: 2024, source: 'https://doi.org/10.1016/j.jbankfin.2024.107093' },
+    },
+    'annals-of-operations-research': {
+        acceptance: { rate: 16, approximate: true, reportedIn: 2023, source: 'https://www.linkedin.com/posts/asil-oztekin-ph-d-82b32210_annals-of-operations-research-activity-7048723099080388609-yu7h' },
+    },
     'quantitative-finance': {
         acceptance: { rate: 23, year: 2025, source: 'https://www.tandfonline.com/action/journalInformation?journalCode=rquf20&show=instructions' },
+    },
+    'journal-of-money-and-finance': {
+        acceptance: { rate: 53, average: true, period: '2022–2025', source: 'https://www.kmfa.or.kr/finance/paper_submission_guide.php' },
     },
 };
 
@@ -67,7 +83,7 @@ window.TSI_Data.publications = [
             { name: "Yoontae Hwang†", isHighlight: true, affiliations: ["Pusan National University"] },
             { name: "Yongjae Lee†", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST", "LinqAlpha"] }
         ],
-        venue: "NeurIPS 2026 · Main Track · Accepted",
+        venue: "NeurIPS 2026 · Main Track",
         metricsKey: 'neurips-2026',
         links: [
             { text: "paper", href: "https://openreview.net/forum?id=woxrGUwgJ3" },
@@ -267,7 +283,8 @@ window.TSI_Data.publications = [
             { name: "Stefan Zohren", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en", affiliations: ["University of Oxford"] },
             { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST", "LinqAlpha"] }
         ],
-        venue: "Expert Systems with Applications · 2026 · Accepted",
+        venue: "Expert Systems with Applications · 2026",
+        metricsKey: 'expert-systems-with-applications',
         award: "Rising Scholar Award @the Korean Academic Society of Business Administration 2025",
         links: [
             { text: "paper", href: "https://www.sciencedirect.com/science/article/pii/S0957417426032938" },
@@ -291,7 +308,7 @@ window.TSI_Data.publications = [
             { name: "Raffi Khatchadourian", href: "https://scholar.google.com/citations?user=FYDRJEoAAAAJ&hl=en", affiliations: ["IBM"] },
             { name: "Chanyeol Choi", href: "https://scholar.google.com/citations?user=rZJmV78AAAAJ&hl=en", affiliations: ["LinqAlpha"] }
         ], 
-        venue: "ICLR 2026 · Workshop · Accepted; submitted to another venue",
+        venue: "ICLR 2026 · Workshop · Submitted to another venue",
         links: [ { text: "paper", href: "https://arxiv.org/pdf/2602.21229" } ], 
         topics: ["Natural Language Processing", "Finance"] 
     },
@@ -325,6 +342,7 @@ window.TSI_Data.publications = [
             { name: "Frank J Fabozzi", href: "https://scholar.google.com/citations?user=tqXS4IMAAAAJ&hl=en", affiliations: ["Johns Hopkins University"] }
         ], 
         venue: "The Journal of Portfolio Management · 2025",
+        metricsKey: 'journal-of-portfolio-management',
         links: [{ text: "paper", href: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5593850" }], 
         topics: ["Portfolio Theory", "Deep Learning", "Survey"] 
     },
@@ -409,6 +427,22 @@ window.TSI_Data.publications = [
         ], 
         topics: ["Time-Series Analysis", "Deep Learning"] 
     },
+    {
+        id: "[J5]",
+        researchAreas: ["finance"],
+        title: "Heterogeneous Trading Behaviors of Individual Investors",
+        authors: [
+            { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] },
+            { name: "Junpyo Park", href: "https://www.notion.so/unist-felab/Junpyo-Park-187b74eaaae847a98175664018bebea8", affiliations: ["UNIST"] },
+            { name: "Jang Ho Kim", href: "https://scholar.google.co.kr/citations?hl=ko&authuser=1&user=uTiqWBMAAAAJ", affiliations: ["Korea University"] },
+            { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] },
+            { name: "Frank J Fabozzi", href: "https://scholar.google.com/citations?user=tqXS4IMAAAAJ&hl=en", affiliations: ["Johns Hopkins University"] }
+        ],
+        venue: "Finance Research Letters (FRL) · 2024",
+        metricsKey: 'finance-research-letters',
+        links: [{ text: "paper", href: "https://www.sciencedirect.com/science/article/abs/pii/S1544612324005117" }],
+        topics: ["Trading", "Deep Learning"]
+    },
     { 
         id: "[C1]", 
         researchAreas: ["finance"],
@@ -432,21 +466,6 @@ window.TSI_Data.publications = [
         topics: ["Trading", "Deep Learning"] 
     },
     { 
-        id: "[J5]", 
-        researchAreas: ["finance"],
-        title: "Heterogeneous Trading Behaviors of Individual Investors", 
-        authors: [ 
-            { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] },
-            { name: "Junpyo Park", href: "https://www.notion.so/unist-felab/Junpyo-Park-187b74eaaae847a98175664018bebea8", affiliations: ["UNIST"] },
-            { name: "Jang Ho Kim", href: "https://scholar.google.co.kr/citations?hl=ko&authuser=1&user=uTiqWBMAAAAJ", affiliations: ["Korea University"] },
-            { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] },
-            { name: "Frank J Fabozzi", href: "https://scholar.google.com/citations?user=tqXS4IMAAAAJ&hl=en", affiliations: ["Johns Hopkins University"] }
-        ], 
-        venue: "Finance Research Letters (FRL) · 2023",
-        links: [{ text: "paper", href: "https://www.sciencedirect.com/science/article/abs/pii/S1544612324005117" }], 
-        topics: ["Trading", "Deep Learning"] 
-    },
-    { 
         id: "[J4]", 
         researchAreas: ["finance"],
         title: "Identifying household finance heterogeneity via deep clustering", 
@@ -456,6 +475,7 @@ window.TSI_Data.publications = [
             { name: "Frank J Fabozzi", href: "https://scholar.google.com/citations?user=tqXS4IMAAAAJ&hl=en", affiliations: ["EDHEC Business School"] }
         ], 
         venue: "Annals of Operations Research (ANOR) · 2023",
+        metricsKey: 'annals-of-operations-research',
         links: [{ text: "paper", href: "https://link.springer.com/article/10.1007/s10479-022-04900-3" }], 
         topics: ["Household Finance", "Deep Learning"] 
     },
@@ -488,6 +508,7 @@ window.TSI_Data.publications = [
             { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] }
         ], 
         venue: "Finance Research Letters (FRL) · 2023",
+        metricsKey: 'finance-research-letters',
         links: [ 
             { text: "paper", href: "https://www.sciencedirect.com/science/article/abs/pii/S1544612323006578" }, 
             { text: "code", href: "https://github.com/Yoontae6719/Stop-loss-adjusted-labels" } 
@@ -500,6 +521,7 @@ window.TSI_Data.publications = [
         title: "A Study on the Estimation of Apartment Price Index: Focused on the Machine Learning Algorithm", 
         authors: [{ name: "Yoontae Hwang", isHighlight: true, affiliations: ["Sangmyung University"] }],
         venue: "Journal of Money & Finance (KMFA) · 2019 · South Korea",
+        metricsKey: 'journal-of-money-and-finance',
         links: [{ text: "paper", href: "https://kiss.kstudy.com/Detail/Ar?key=3707638" }], 
         topics: ["Household Finance", "Time-Series Analysis", "Deep Learning"] 
     }

@@ -21,8 +21,16 @@ const getPublicationMetrics = paper => {
     const items = [];
     if (ranking) items.push({ label: 'CORE ' + ranking.rank, href: ranking.source, title: 'CORE / ICORE conference ranking' });
     if (metrics.acceptance) {
-        const { rate, year, approximate } = metrics.acceptance;
-        items.push({ label: 'Acceptance rate ' + (approximate ? '~' + rate : rate.toFixed(1)) + '% (' + metricYear(year) + ')' });
+        const { rate, approximate, average } = metrics.acceptance;
+        const journal = getPublicationKind(paper.id) === 'Journal';
+        const percentage = (Number.isInteger(rate) ? rate : rate.toFixed(1)) + '%';
+        const label = approximate ? 'Approximate journal acceptance rate'
+            : average ? 'Average journal acceptance rate'
+            : journal ? 'Journal acceptance rate' : 'Acceptance rate';
+        items.push({
+            label: label + ' ' + percentage,
+            inlineRate: percentage,
+        });
     }
     if (paper.presentation) items.push({ label: paper.presentation, emphasis: true });
     // Oral selectivity uses all submissions from the same year as its denominator.
@@ -39,11 +47,18 @@ const getPublicationMetrics = paper => {
 
 const PublicationVenue = ({ paper, showDetails = true, className = 'publication-venue' }) => {
     const metrics = getPublicationMetrics(paper);
+    const acceptance = metrics.find(item => item.inlineRate);
+    const details = metrics.filter(item => !item.inlineRate);
+    // Keep the paper year in the index, separate from a journal-wide rate.
+    const venue = getPublicationKind(paper.id) === 'Journal'
+        ? paper.venue?.replace(/ · 20\d{2}(?= · |$)/, '') : paper.venue;
     return <>
-        {paper.venue && <p className={className}>{paper.venue}
-            {!showDetails && paper.presentation && <strong> · {paper.presentation}</strong>}</p>}
-        {showDetails && metrics.length > 0 && <ul className="publication-metrics" aria-label="Venue statistics and presentation">
-            {metrics.map(item => <li key={item.label} title={item.title}>
+        {venue && <p className={className}>{venue}
+            {!showDetails && paper.presentation && <strong> · {paper.presentation}</strong>}
+            {acceptance && <span className="venue-rate"> · <strong title={acceptance.label} aria-label={acceptance.label}>{acceptance.inlineRate}</strong></span>}
+        </p>}
+        {showDetails && details.length > 0 && <ul className="publication-metrics" aria-label="Venue statistics and presentation">
+            {details.map(item => <li key={item.label} title={item.title}>
                 {item.href ? <a href={item.href} title={item.title} target="_blank" rel="noopener noreferrer">{item.label}</a>
                     : item.emphasis ? <strong>{item.label}</strong> : item.label}
             </li>)}
@@ -130,7 +145,7 @@ const PublicationEntry = ({ paper }) => {
     const year = getPublicationYear(paper);
     const kind = getPublicationKind(paper.id);
     const [showDetails, setShowDetails] = React.useState(false);
-    const hasDetails = paper.authors?.some(author => author.affiliations?.length) || getPublicationMetrics(paper).length;
+    const hasDetails = paper.authors?.some(author => author.affiliations?.length) || getPublicationMetrics(paper).some(item => !item.inlineRate);
     const primary = paper.links?.find(link => ['ACM', 'arXiv', 'paper'].includes(link.text));
     return (
         <article className="publication-entry">
@@ -226,8 +241,15 @@ window.PublicationsTabContent = ({ initialQuery = '', initialArea = '' }) => {
                         <FilterButton key={value} active={type === value} onClick={() => setType(value)}>{label}</FilterButton>)}
                 </div>
             </div>
-            <div className="results-meta"><p role="status">Showing <strong>{filtered.length}</strong> of {allPapers.length} papers</p><p>* Equal contribution &nbsp; † Corresponding author</p></div>
-            <PublicationListSection title="Published & accepted" papers={filtered.filter(paper => paper.sourceType === 'publication')} />
+            <div className="results-meta">
+                <p role="status">Showing <strong>{filtered.length}</strong> of {allPapers.length} papers</p>
+                <p className="author-key">
+                    <span><b>*</b> Equal contribution</span>
+                    <span><b>†</b> Corresponding author</span>
+                </p>
+            </div>
+            <PublicationListSection title={type === 'journal' ? 'Journal articles' : type === 'conference' ? 'Conference papers' : 'Conferences & journals'}
+                papers={filtered.filter(paper => paper.sourceType === 'publication')} />
             <PublicationListSection title="Working papers" papers={filtered.filter(paper => paper.sourceType === 'working')} />
             {!filtered.length && <EmptyState><h2>No papers found.</h2><p>Try another keyword, year, or publication type.</p><button className="button button-dark" onClick={reset}>Clear filters <ArrowIcon /></button></EmptyState>}
         </>

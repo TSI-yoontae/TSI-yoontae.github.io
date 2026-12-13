@@ -93,8 +93,9 @@ const AuthorList = ({ authors, showDetails = true }) => {
                             {showDetails && author.affiliations?.length > 0 && <sup className="author-affiliation-mark" title={author.affiliations.join('; ')}>
                                 {author.affiliations.map(name => affiliations.indexOf(name) + 1).join(',')}
                             </sup>}
+                            {index < visibleAuthors.length - 1 && ','}
                         </span>
-                        {index < visibleAuthors.length - 1 && ', '}
+                        {index < visibleAuthors.length - 1 && ' '}
                     </React.Fragment>
                 ))}
                 {authors.length > 8 && <button className="inline-button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>

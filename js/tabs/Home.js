@@ -6,21 +6,24 @@ const selectedHomePapers = [
 ];
 const researchDirections = [
     {
-        id: 'finance', label: 'AI in Finance', query: 'Portfolio',
+        id: 'finance', label: 'AI in Finance',
         description: 'We study how financial forecasts can improve investment decisions.',
         keywords: ['Time Series Analysis', 'Portfolio Optimization', 'Decision Focused Learning'],
     },
     {
-        id: 'market', label: 'Market Intelligence', query: 'Limit Order Book',
+        id: 'market', label: 'Market Intelligence',
         description: 'We study how order flow and liquidity shape short-term price movements.',
         keywords: ['Limit Order Book', 'Financial World Models', 'System 3'],
     },
     {
-        id: 'agents', label: 'AI Agents', query: 'LLM',
+        id: 'agents', label: 'AI Agents',
         description: 'We build and evaluate AI agents that reason together and test scientific ideas.',
         keywords: ['Multi-Agent Coordination', 'AI for Scientific Discovery'],
     },
 ];
+const paperAreaLabels = paper => researchDirections
+    .filter(area => paper.researchAreas?.includes(area.id))
+    .map(area => area.label);
 
 // Illustrative paths, order depth and agent connections for the three home links.
 const AreaPoint = ({ x, y, r }) => <>
@@ -102,7 +105,7 @@ const LabHeading = ({title, children}) => <div className="lab-heading"><h2>{titl
 const HomeResearchTopics = () => <section className="lab-width topic-section">
     <LabHeading title="Research areas"><a href="#project">View projects <ArrowIcon /></a></LabHeading>
     <div className="area-columns">{researchDirections.map(topic =>
-        <a className="area-link" href={'#publications?q=' + encodeURIComponent(topic.query)} key={topic.id} data-record={topic.id}>
+        <a className="area-link" href={'#publications?area=' + topic.id} key={topic.id} data-record={topic.id}>
             <div className="area-art"><AreaMark id={topic.id}/></div>
             <h3>{topic.label} <ArrowIcon /></h3>
             <p>{topic.description}</p>

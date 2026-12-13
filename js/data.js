@@ -60,6 +60,7 @@ window.TSI_Data.publications = [
     // Keep NeurIPS and ICML papers at the top of the archive.
     {
         id: "[C17]",
+        researchAreas: [],
         title: "HoTS: Homophily-Aware Temperature Scaling for Graph Neural Network Calibration",
         authors: [
             { name: "In Woo Tae", href: "https://scholar.google.com/citations?user=QcLeQXQAAAAJ&hl=en", affiliations: ["UNIST"] },
@@ -76,6 +77,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C16]",
+        researchAreas: ["finance", "agents"],
         title: "Evaluating LLMs in Finance Requires Explicit Bias Consideration", 
         authors: [ 
             { name: "Yaxuan Kong*", href: "https://scholar.google.com/citations?user=NWq7sGMAAAAJ&hl=en", affiliations: ["University of Oxford"] },
@@ -96,6 +98,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C15]",
+        researchAreas: ["finance"],
         title: "Signature-informed Transformer for Asset Allocation", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["Pusan National University"] },
@@ -111,6 +114,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[C14]",
+        researchAreas: ["finance", "agents"],
         title: "The Division of Research: Information Access and Independent-Book Capacity in LLM Investment Teams",
         authors: [
             { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
@@ -128,6 +132,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[C13]",
+        researchAreas: ["finance"],
         title: "AlphaLeak: What ‘Blind’ LLM Trading Benchmarks Still See",
         authors: [
             { name: "Minsuk Sung", href: "https://scholar.google.com/citations?user=_tRU3aIAAAAJ&hl=en", affiliations: ["Korea University"] },
@@ -146,6 +151,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[C12]",
+        researchAreas: ["finance"],
         title: "Semantic Credibility: Cold-Start Priors for Novel Insurance Claim Codes with LLM Embeddings",
         authors: [
             { name: "Yejin Kim", href: "https://scholar.google.com/citations?user=RT2PhEsAAAAJ&hl=ko", affiliations: ["Meritz Fire & Marine Insurance"] },
@@ -160,6 +166,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[C11]",
+        researchAreas: ["finance"],
         title: "CallRank: Isolating What Changed in Earnings-Call Q&A for Sector Ranking and Cost-Adjusted Alpha",
         authors: [
             { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
@@ -179,6 +186,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[C10]",
+        researchAreas: ["finance"],
         title: "Decision-Focused Learning of the Gerber Threshold",
         authors: [
             { name: "Juyeong Lee", href: "https://scholar.google.com/citations?user=ch1G8zUAAAAJ&hl=en", affiliations: ["EY Consulting"] },
@@ -197,6 +205,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[C9]",
+        researchAreas: ["finance", "market"],
         title: "SlipClock: A Conditional Displayed-Depth Cost Benchmark for Evaluating Financial AI Strategies in Crypto Futures",
         authors: [
             { name: "Seunghan Son", affiliations: ["Independent Researcher"] },
@@ -214,6 +223,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[C8]",
+        researchAreas: ["finance"],
         title: "Metropolitan Housing Signals for Treasury Duration Risk Management",
         authors: [
             { name: "Doohwi Cha", href: "https://scholar.google.com/citations?user=HombRr0AAAAJ&hl=en", affiliations: ["Mirae Asset Securities"] },
@@ -234,6 +244,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[C7]",
+        researchAreas: ["finance", "market"],
         title: "Neural Estimation of Irreversibility in Real and Simulated Limit Order Book Paths",
         authors: [
             { name: "Hyeonjun Yeo", href: "https://scholar.google.com/citations?user=BxqAB8gAAAAJ&hl=en", affiliations: ["Seoul National University"] },
@@ -248,6 +259,7 @@ window.TSI_Data.publications = [
     },
     {
         id: "[J8]",
+        researchAreas: ["finance"],
         title: "Decision-informed Neural Networks with Large Language Model Integration for Portfolio Optimization",
         authors: [
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["Pusan National University"] },
@@ -265,6 +277,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C6]", 
+        researchAreas: ["finance"],
         title: "Forecasting Future Language: Context Design for Mention Markets", 
         authors: [ 
             { name: "Sumin Kim", href: "https://scholar.google.com/citations?user=9uRupMIAAAAJ&hl=en", affiliations: ["LinqAlpha"] },
@@ -284,6 +297,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[J7]", 
+        researchAreas: [],
         title: "Portable Single-Beam Atomic Total-Field Magnetometer for Stand-off Magnetic Sensing", 
         authors: [ 
             { name: "Heonsik Lee", affiliations: ["OAQ Co. Ltd."] },
@@ -298,6 +312,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[J6]", 
+        researchAreas: ["finance"],
         title: "Deep Learning in Asset Management: Architectures, Applications, and Challenges", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["Pusan National University"] },
@@ -315,6 +330,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C5]", 
+        researchAreas: ["finance"],
         title: "Fusing Narrative Semantics for Financial Volatility Forecasting", 
         authors: [ 
             { name: "Yaxuan Kong*", href: "https://scholar.google.com/citations?user=NWq7sGMAAAAJ&hl=en", affiliations: ["University of Oxford"] },
@@ -336,6 +352,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C4]", 
+        researchAreas: [],
         title: "Time-MQA: Time Series Multi-Task Question Answering with Context Enhancement", 
         authors: [ 
             { name: "Yaxuan Kong*", href: "https://scholar.google.com/citations?user=NWq7sGMAAAAJ&hl=en", affiliations: ["University of Oxford"] },
@@ -357,6 +374,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C3]", 
+        researchAreas: [],
         title: "Geodesic Flow Kernels for Semi-Supervised Learning on Mixed-Variable Tabular Dataset", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["University of Oxford"] },
@@ -373,6 +391,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C2]", 
+        researchAreas: [],
         title: "CAFO: Feature-Centric Explanation on Time Series Classification", 
         authors: [ 
             { name: "Jaeho Kim", href: "https://sites.google.com/view/jaeho-kim", affiliations: ["UNIST"] },
@@ -392,6 +411,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[C1]", 
+        researchAreas: ["finance"],
         title: "SimStock : Representation Model for Stock Similarities", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] },
@@ -413,6 +433,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[J5]", 
+        researchAreas: ["finance"],
         title: "Heterogeneous Trading Behaviors of Individual Investors", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] },
@@ -427,6 +448,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[J4]", 
+        researchAreas: ["finance"],
         title: "Identifying household finance heterogeneity via deep clustering", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] },
@@ -439,6 +461,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[J3]", 
+        researchAreas: ["finance"],
         title: "Household Financial Health: A Machine Learning Approach for Data-Driven Diagnosis and Prescription", 
         authors: [ 
             { name: "Kyeongbin Kim*", href: "https://www.linkedin.com/in/kimkyle95/", affiliations: ["UNIST"] },
@@ -456,6 +479,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[J2]", 
+        researchAreas: ["finance"],
         title: "Stop-loss adjusted labels for machine learning-based trading of risky assets", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] },
@@ -472,6 +496,7 @@ window.TSI_Data.publications = [
     },
     { 
         id: "[J1]", 
+        researchAreas: ["finance"],
         title: "A Study on the Estimation of Apartment Price Index: Focused on the Machine Learning Algorithm", 
         authors: [{ name: "Yoontae Hwang", isHighlight: true, affiliations: ["Sangmyung University"] }],
         venue: "Journal of Money & Finance (KMFA) · 2019 · South Korea",
@@ -484,6 +509,7 @@ window.TSI_Data.workingPapers = [
 
     {
         id: "[W]",
+        researchAreas: ["finance"],
         title: "Stop Loss Decisions",
         authors: [
             { name: "Yoontae Hwang", isHighlight: true },
@@ -494,6 +520,7 @@ window.TSI_Data.workingPapers = [
     },
     { 
         id: "[S]", 
+        researchAreas: ["finance", "market"],
         title: "Portfolio Preference Elicitation in Institutional Crossing Markets", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["Pusan National University"] }
@@ -502,9 +529,10 @@ window.TSI_Data.workingPapers = [
         links: [ { text: "paper", href: "https://arxiv.org/abs/2605.21409" }, { text: "code", href: "https://github.com/TSI-yoontae/Portfolio-Preference-Elicitation-in-Institutional-Crossing-Markets" }, ],
         topics: ["Portfolio Theory", "Optimization"] 
     },
-    { id: "[S]", title: "Temporal Representation Learning for Stock Similarities and Its Applications in Investment Management", authors: [ { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] }, { name: "Stefan Zohren", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en", affiliations: ["University of Oxford"] }, { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] }, ], venue: "Finance Journal, 2024.12", award: "Best Paper Award @the Korean Academic Society of Business Administration 2024", links: [ { text: "paper", href: "https://arxiv.org/abs/2407.13751" }, { text: "code", href: "https://github.com/Yoontae6719/SimStock-Representation-Model-for-Stock-Similarities" }, ], topics: ["Trading", "Portfolio Theory", "Deep Learning"] },
+    { id: "[S]", researchAreas: ["finance"], title: "Temporal Representation Learning for Stock Similarities and Its Applications in Investment Management", authors: [ { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] }, { name: "Stefan Zohren", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en", affiliations: ["University of Oxford"] }, { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] }, ], venue: "Finance Journal, 2024.12", award: "Best Paper Award @the Korean Academic Society of Business Administration 2024", links: [ { text: "paper", href: "https://arxiv.org/abs/2407.13751" }, { text: "code", href: "https://github.com/Yoontae6719/SimStock-Representation-Model-for-Stock-Similarities" }, ], topics: ["Trading", "Portfolio Theory", "Deep Learning"] },
     { 
         id: "[S]", 
+        researchAreas: [],
         title: "NavFormer: IGRF Forecasting in Moving Coordinate Frames", 
         authors: [ 
             { name: "Yoontae Hwang", isHighlight: true, affiliations: ["Pusan National University", "OAQ Co. Ltd.", "Arrakis Technologies Corp."] },

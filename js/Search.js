@@ -20,7 +20,7 @@ const labSearchIndex = () => {
             title: paper.title,
             href: '#publications?q=' + encodeURIComponent(working ? paper.title : paper.id),
             note: working ? 'Working paper' : paper.venue,
-            keywords: [paper.id, paper.venue, paper.presentation, paper.award, ...(paper.topics || []),
+            keywords: [paper.id, paper.venue, paper.presentation, paper.award, ...paperAreaLabels(paper), ...(paper.topics || []),
                 ...(paper.authors || []).flatMap(author => [author.name, ...(author.affiliations || [])])].join(' '),
         };
     });

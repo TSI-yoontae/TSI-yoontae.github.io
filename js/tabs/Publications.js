@@ -164,7 +164,7 @@ const PublicationListSection = ({ title, description, papers }) => papers.length
 ) : null;
 
 const archiveTypes = [['all', 'All'], ['publication', 'Publication'], ['conference', 'Conference'], ['journal', 'Journal'], ['working', 'Working Papers']];
-window.PublicationsTabContent = ({ initialQuery = '' }) => {
+window.PublicationsTabContent = ({ initialQuery = '', initialArea = '' }) => {
     const publications = window.TSI_Data.publications || [];
     const workingPapers = window.TSI_Data.workingPapers || [];
     const allPapers = React.useMemo(() => [
@@ -172,18 +172,28 @@ window.PublicationsTabContent = ({ initialQuery = '' }) => {
         ...workingPapers.map(paper => ({ ...paper, sourceType: 'working' })),
     ], [publications, workingPapers]);
     const [query, setQuery] = React.useState(initialQuery);
+    const [area, setArea] = React.useState(() => researchDirections.some(item => item.id === initialArea) ? initialArea : '');
     const [type, setType] = React.useState('all');
     const [year, setYear] = React.useState('all');
     const years = [...new Set(allPapers.map(getPublicationYear))].filter(Boolean).sort((a, b) => b - a);
+    const keywords = normalizePublicationText(query).split(/\s+/).filter(Boolean);
     const filtered = allPapers.filter(paper => {
+        if (area && !paper.researchAreas?.includes(area)) return false;
         const haystack = normalizePublicationText([paper.id, paper.title, paper.venue, paper.award, ...getPublicationMetrics(paper).map(item => item.label),
-            ...(paper.topics || []), ...(paper.authors || []).flatMap(author => [author.name, ...(author.affiliations || [])])].join(' '));
+            ...paperAreaLabels(paper), ...(paper.topics || []), ...(paper.authors || []).flatMap(author => [author.name, ...(author.affiliations || [])])].join(' '));
         const matchesType = type === 'all' || type === paper.sourceType
             || (paper.sourceType === 'publication' && getPublicationKind(paper.id).toLowerCase() === type);
-        const keywords = normalizePublicationText(query).split(/\s+/).filter(Boolean);
         return matchesType && (year === 'all' || getPublicationYear(paper) === Number(year)) && keywords.every(term => haystack.includes(term));
     });
-    const reset = () => { setQuery(''); setType('all'); setYear('all'); };
+    // Keep area links shareable without remounting the archive or losing focus.
+    const changeArea = (value, search = query) => {
+        setArea(value);
+        const params = new URLSearchParams();
+        if (value) params.set('area', value);
+        if (search) params.set('q', search);
+        window.history.replaceState(null, '', '#publications' + (params.toString() ? '?' + params : ''));
+    };
+    const reset = () => { changeArea('', ''); setQuery(''); setType('all'); setYear('all'); };
     return (
         <>
             <PageIntro title="Publications">
@@ -195,6 +205,13 @@ window.PublicationsTabContent = ({ initialQuery = '' }) => {
                         <span className="sr-only">Search publications</span>
                         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
                         <input type="search" placeholder="Search papers, authors, topics…" value={query} onChange={event => setQuery(event.target.value)} />
+                    </label>
+                    <label className="year-select archive-area">
+                        <span className="sr-only">Research area</span>
+                        <select value={area} onChange={event => changeArea(event.target.value)}>
+                            <option value="">All research areas</option>
+                            {researchDirections.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+                        </select>
                     </label>
                     <label className="year-select archive-type">
                         <span className="sr-only">Publication type</span>

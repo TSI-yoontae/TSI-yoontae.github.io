@@ -15,6 +15,7 @@ const readLocation = () => {
     return {
         tab: navigation.some(([id]) => id === route) ? route : 'home',
         query: params.get('q') || '',
+        area: params.get('area') || '',
         focus: params.get('focus') || '',
         studentSection: legacySection || params.get('section'),
     };
@@ -119,7 +120,7 @@ const App = () => {
     const content = {
         home: <window.HomeTabContent />,
         members: <window.MembersTabContent />,
-        publications: <window.PublicationsTabContent key={location.query} initialQuery={location.query} />,
+        publications: <window.PublicationsTabContent initialQuery={location.query} initialArea={location.area} />,
         project: <window.ProjectTabContent key={location.focus} />,
         news: <window.NewsTabContent />,
         'for-students': <window.ForStudentsTabContent section={location.studentSection} />,

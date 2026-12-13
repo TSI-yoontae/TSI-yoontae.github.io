@@ -34,6 +34,18 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/Signal.js` draws the illustrative time series on the home page. It does not represent market data.
 - `js/shared.js` and `js/main.js` contain shared components and navigation. The styles in `design.css` follow the base rules in `styles.css` and `concept-sections.css`. Font licenses are in `fonts/`.
 
+## Research area links
+
+The three home cards and the Publications selector share the IDs in `researchDirections` in `js/tabs/Home.js`. Set `researchAreas` on each record in `js/data.js` after reviewing the paper. Use multiple IDs for overlapping areas and an empty array for work outside the three areas. Assign these directly on the records because several submissions share the display ID `[S]`. All records remain in the unfiltered archive.
+
+| Area | Scope |
+| --- | --- |
+| [AI in Finance](https://tsi-yoontae.github.io/#publications?area=finance) | `finance` covers financial applications of ML, forecasting, evaluation and decision methods, including household finance, trading, risk and insurance. A general time series method alone is insufficient. |
+| [Market Intelligence](https://tsi-yoontae.github.io/#publications?area=market) | `market` covers market microstructure, including [order book dynamics](https://arxiv.org/abs/2610.16151), [execution costs](https://doi.org/10.1145/3858063.3858813) and [liquidity discovery](https://arxiv.org/abs/2605.21409). |
+| [AI Agents](https://tsi-yoontae.github.io/#publications?area=agents) | `agents` covers [agent teams](https://doi.org/10.1145/3858063.3858812) and [agent evaluation](https://arxiv.org/html/2602.14233v1#S3.SS5). Using language model embeddings alone does not imply agent research. |
+
+The area selector works alongside the existing title, author, type and year filters. Links using `?q=` still perform text searches. Check every updated record in its assigned areas and verify that Reset restores the full list.
+
 ## Funding and partner logos
 
 The files in `funders/` are local copies of the institutions' artwork. Each logo links to its institution or program. The Global Data Leader Training Program lists NUS as a collaborator and NRF as the funder. Only show a currency label when the amount is known.

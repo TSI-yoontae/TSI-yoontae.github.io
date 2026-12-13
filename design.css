@@ -110,8 +110,8 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
 .area-link:first-child{padding-left:0}
 .area-link:last-child{padding-right:0}
 .area-link+.area-link{border-left:1px solid var(--lab-rule)}
-.area-art{height:46px;display:flex;align-items:center;color:var(--lab-link);margin-left:-2px}
-.area-art svg{width:49px;height:auto}
+.area-art{height:min(11.3vw,146px);color:#265fe1}
+.area-art svg{display:block;width:100%;height:100%}
 .area-link h3{font-weight:610;font-size:clamp(19px,1.55vw,22px);line-height:1.3;letter-spacing:-.038em;display:flex;align-items:center;gap:10px;margin:18px 0 9px}
 .area-link h3 svg{color:var(--lab-link);width:19px;height:19px}
 .area-link:hover h3 svg{transform:translateX(3px)}
@@ -130,6 +130,8 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
 .paper-row:last-child{padding-bottom:0}
 .paper-label{font:500 14px/1.5 var(--lab-mono);letter-spacing:-.025em;color:#53617a}
 .paper-label span{font-family:var(--lab-sans);color:var(--lab-link);font-weight:640;font-size:15px;margin-right:2px}
+.paper-label .venue-logo{width:78px;height:36px;object-fit:contain;object-position:left center;margin-top:7px}
+.paper-label .venue-cover{width:auto;height:45px;margin-top:7px;box-shadow:0 0 0 1px #14244114,0 2px 4px #14244112}
 .paper-center{min-width:0;max-width:750px}
 .paper-center h3{font-size:19px;font-weight:570;line-height:1.4;letter-spacing:-.028em;text-wrap:pretty}
 .paper-center a:hover,.lab-item h3 a:hover{color:var(--lab-link);text-decoration-thickness:1px}
@@ -359,7 +361,6 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .area-link p{font-size:14px}
     .area-keywords{font-size:13px;gap:5px}
     .area-keywords li{gap:7px}
-    .area-art svg{width:42px}
     .area-link h3 svg{width:16px}
     .lab-heading{margin-bottom:22px}
     .lab-item{grid-template-columns:max-content 1fr;gap:7px 17px}
@@ -385,15 +386,14 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .lab-visual{position:relative;top:auto;right:auto;transform:none;width:min(110%,490px);left:50%;transform:translateX(-50%);margin-top:15px}
     .topic-section,.paper-feature,.lab-feed{padding-block:32px 36px}
     .area-columns{display:block}
-    .area-link{display:grid;grid-template-columns:50px 1fr;gap:6px 18px;padding:22px 0}
+    .area-link{display:grid;grid-template-columns:1fr min(34%,180px);gap:6px 14px;padding:22px 0}
     .area-link:first-child{padding-top:8px}
     .area-link:last-child{padding-bottom:0}
     .area-link+.area-link{border:0;border-top:1px solid var(--line)}
-    .area-art{grid-row:1/3;align-self:start;height:40px;margin-top:2px}
-    .area-art svg{width:45px}
+    .area-art{grid-area:1/2/3/3;align-self:center;height:auto;aspect-ratio:372/168}
     .area-link h3{margin:0;font-size:19px;gap:8px}
     .area-link p{max-width:44ch;font-size:14.5px;line-height:1.55}
-    .area-keywords{font-size:13.5px;gap:4px;margin-top:5px}
+    .area-keywords{grid-column:1/-1;font-size:13.5px;gap:4px;margin-top:5px}
     .area-keywords li{gap:8px}
     .lab-heading,.paper-feature .lab-heading,.lab-feed .lab-heading{margin-bottom:14px;gap:6px 12px}
     .lab-heading h2{font-size:25px}
@@ -401,6 +401,9 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .lab-heading>a svg{width:16px}
     .paper-row{display:block;padding-block:21px}
     .paper-label,.paper-label span{font-size:13.5px}
+    .paper-label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .paper-label .venue-logo{width:63px;height:29px;margin:0;object-position:right center}
+    .paper-label .venue-cover{height:36px;margin:0}
     .paper-center h3{font-size:17.5px;line-height:1.4;margin-top:7px}
     .paper-names{font-size:13.5px}
     .paper-row .resource-links{margin-top:6px;gap:0 17px}
@@ -434,8 +437,8 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     .intro-actions{gap:14px}
     .lab-action,.team-link{font-size:13px;gap:6px}
     .lab-action{padding-inline:13px}
-    .area-link{grid-template-columns:40px 1fr;column-gap:14px}
-    .area-art svg{width:38px}
+    .area-link h3{grid-column:1/-1}
+    .area-art{grid-row:2}
     .lab-heading h2{font-size:23px}
     .lab-heading>a{font-size:12.5px}
     .lab-tabs,.student-nav{column-gap:13px}

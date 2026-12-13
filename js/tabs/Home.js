@@ -22,19 +22,64 @@ const researchDirections = [
     },
 ];
 
-const AreaMark = ({id}) => <svg viewBox="0 0 60 50" width="60" height="50" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    {id==='finance' ? <>
-        <path fill="#e5efff" stroke="none" d="M3 36 14 23 24 29 38 13 45 18 55 6 55 43H3Z"/>
-        <path d="M4 36 14 23 24 29 38 13 45 18 55 6M47 6H55V14" strokeWidth="2.1"/>
-        {[5,10,15,20,25,30,35,40,45,50,55].map((x,i)=><path key={x} d={'M'+x+' 43V'+[42,38,31,34,36,30,25,21,26,21,16][i]} opacity={.34+.04*i} strokeWidth="2"/>)}
-    </> : id==='market' ? <>
-        {[0,1,2].map(i=><path key={i} transform={'translate(0 '+(10*i)+')'} d="M3 14 29 2 55 14 29 26Z" fill={['#eef5ff','#dbeaff','#cbdfff'][i]} strokeWidth="1.65" />).reverse()}
-        <path opacity=".57" d="M12 18 38 6M21 22 47 10M12 10 38 22M21 6 47 18" strokeWidth="1.2"/>
-    </> : <>
-        <path d="M9 14 29 5 50 14 48 37 26 44 7 35ZM9 14 48 37 29 5 26 44 50 14 7 35Z" opacity=".72"/>
-        {[[9,14],[29,5],[50,14],[48,37],[26,44],[7,35]].map(([x,y],i)=><circle key={x} cx={x} cy={y} r="3.8" fill={i%2===0?'#e1edff':'#fff'}/>)}
-        <circle cx="28" cy="25" r="5.4" fill="currentColor" stroke="white" strokeWidth="1.75"/>
-    </>}
+// Illustrative paths, order depth and agent connections for the three home links.
+const AreaPoint = ({ x, y, r }) => <>
+    <circle cx={x} cy={y} r={r + 3} fill="currentColor" opacity=".12"/>
+    <circle cx={x} cy={y} r={r} fill="var(--lab-paper)" stroke="currentColor" strokeWidth="1.65"/>
+</>;
+
+const FinanceArt = () => <>
+    {Array.from({ length: 32 }, (_, i) => {
+        const k = (i - 16) / 16;
+        const group = Math.floor(i / 11);
+        const d = `M5 ${122+k*20} C52 ${100+k*14} 51 ${37-k*28} 108 ${79+k*11}
+            S178 ${113-k*26} 213 ${73-k*19} S270 ${13+k*11} 303 ${45+k*32}
+            S340 ${60+group*30} 367 ${20+group*52}`;
+        return <path key={i} d={d} fill="none" stroke="currentColor" strokeWidth={k === 0 ? 2 : 1}
+            opacity={k === 0 ? 1 : .18 + Math.abs(k) * .18}/>;
+    })}
+    <AreaPoint x={108} y={79} r={3.4}/><AreaPoint x={213} y={73} r={3.4}/>
+    {[20,72,124].map(y => <AreaPoint key={y} x={367} y={y} r={3}/>)}
+</>;
+
+const BookDepth = ({ path, x, y, mirror }) => <g transform={mirror ? 'translate(372 0) scale(-1 1)' : undefined}>
+    {Array.from({ length: 12 }, (_, i) => <path key={i} d={path} fill="none" stroke="currentColor"
+        strokeWidth="1.15" opacity={.14 + i * .011} transform={`translate(${i*.36} ${i*3.8}) scale(1 ${1-i*.023})`}/>)}
+    <path d={path + ' V150 H10Z'} fill="currentColor" opacity=".095"/>
+    <path d={path} stroke="currentColor" strokeWidth="2.25" fill="none"/>
+    <AreaPoint x={x} y={y} r={3.6}/>
+</g>;
+
+const MarketArt = () => <>
+    <BookDepth x={69} y={68} path="M10 21H25V30H36V32H50V55H63V57H69V68H88V71H103V99H117V102H132V116H140V118H157V134H176V145"/>
+    <BookDepth x={91} y={82} mirror path="M10 12H35V22H51V47H67V52H75V59H91V82H100V85H116V92H122V113H144V119H151V128H160V141H176V145"/>
+    <line x1="186" x2="186" y1="10" y2="150" stroke="currentColor" opacity=".47" strokeDasharray="4 4"/>
+    <AreaPoint x={186} y={145} r={4}/>
+</>;
+
+const agentColumns = [
+    [17, [81]], [96, [27,81,136]], [194, [13,58,110,150]], [275, [42,120]], [354, [81]],
+];
+const AgentsArt = () => <>
+    {agentColumns.slice(0,-1).map(([x, rows], i) => {
+        const [nextX, nextRows] = agentColumns[i+1];
+        const mid = (x + nextX) / 2;
+        return rows.map((y,j) => nextRows.map((nextY,k) => {
+            const emphasized = j === k || nextRows.length === 1;
+            return <path key={`${x}-${j}-${k}`} d={`M${x} ${y} C${mid} ${y} ${mid} ${nextY} ${nextX} ${nextY}`}
+                fill="none" stroke="currentColor" strokeWidth={emphasized ? 1.8 : 1.12} opacity={emphasized ? .84 : .27}/>;
+        }));
+    })}
+    {agentColumns.map(([x, rows]) => rows.map(y =>
+        <AreaPoint key={`${x}-${y}`} x={x} y={y} r={rows.length === 1 ? 8 : 5}/>))}
+</>;
+
+const AreaMark = ({id}) => <svg viewBox="0 0 372 168" width="372" height="168" aria-hidden="true">
+    <defs><pattern id={'area-dots-' + id} width="13" height="13" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="3" r=".85" fill="currentColor" opacity=".18"/>
+    </pattern></defs>
+    <rect x="4" y="3" width="364" height="157" fill={`url(#area-dots-${id})`}/>
+    {id === 'finance' ? <FinanceArt/> : id === 'market' ? <MarketArt/> : <AgentsArt/>}
 </svg>;
 
 const HomeIntro = () => <section className="intro-field" aria-labelledby="page-title">
@@ -76,7 +121,10 @@ const SelectedPapersSection = () => {
         <div className="lab-width">
             <LabHeading title="Selected publications"><a href="#publications">All publications <ArrowIcon /></a></LabHeading>
             <div className="paper-rows">{papers.map(paper => <article key={paper.id} className="paper-row">
-                <div className="paper-label"><span>{paper.selection.venue}</span> {paper.selection.year}</div>
+                <div className="paper-label">
+                    <div><span>{paper.selection.venue}</span> {paper.selection.year}</div>
+                    <PublicationIcon venue={paper.venue} kind={getPublicationKind(paper.id)} />
+                </div>
                 <div className="paper-center"><h3><a href={paper.links[0].href} target="_blank" rel="noopener noreferrer">{paper.title}</a></h3>
                     <p className="paper-names">{paper.authors.map((author, index) => (
                         <React.Fragment key={author.name + index}>

@@ -16,7 +16,7 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/data.js`: publications, working papers, and member information.
 - `js/home-news.js`: lab announcements and external news coverage.
 - `js/tabs/Publications.js`: shared author, affiliation, and venue rendering for Publications and Year in Review.
-- `js/tabs/Project.js` supplies the project records shared by Projects and Year in Review. Use `titleEn` and `organizationEn` for English translations and `projectRolesEn` for role names. Translations are searchable.
+- `js/tabs/Project.js` supplies the project records shared by Projects and Year in Review. Use `titleEn` and `organizationEn` for English translations and `projectRolesEn` for role names. Set `funder` to the corresponding entry in `projectFunders` to display a linked logo below a listed amount. Translations and funder names are searchable.
 - `js/tabs/Home.js`: research directions and selected papers, including seminar links.
 - `js/tabs/Teaching.js` keeps courses and PDF links in `labCourses`. Industry training and guest lectures belong in `teachingEngagements` and appear without a materials prompt. Keep each engagement ID stable for search links.
 - `js/tabs/ForStudents.js`: student section navigation, books, and research resources.
@@ -26,6 +26,15 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/Search.js` and `search.css` implement site search. Press `/` to search and Escape to close.
 - `js/Signal.js` draws the illustrative time series on the home page. It does not represent market data.
 - `js/shared.js` and `js/main.js` contain shared components and navigation. The styles in `design.css` follow the base rules in `styles.css` and `concept-sections.css`. Font licenses are in `fonts/`.
+
+## Funding logos
+
+The files in `funders/` are unmodified assets from the institutions. Each logo links to the institution's homepage. Use `banner: true` for a source image that already includes its own margins.
+
+- [Korea Exchange](https://info.krx.co.kr/contents/KRX/01/01050000/KRX01050000.jsp?pageCount=1) · [Korean web link banner](https://info.krx.co.kr/contents/KRX/01/01050000/KRX01050000_06.gif)
+- [Pusan National University](https://www.pusan.ac.kr/kor/CMS/Contents/Contents.do?mCode=MN154) · `signature04.png` from the [PNG set](https://www.pusan.ac.kr/kor/ajx_json/UploadMgr/downloadRun.do?qcode=Q29tbW9uRmlsZSwzODgzNTIsWQ==)
+- [National Research Foundation of Korea](https://www.nrf.re.kr/) · [header logo](https://www.nrf.re.kr/resources/img/common/header/logo.svg)
+- [Korea Money and Finance Association](https://kmfa.or.kr/) · [header logo](https://kmfa.or.kr/pub/assets/img/logo.png)
 
 ## Annual review rules
 

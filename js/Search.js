@@ -38,7 +38,7 @@ const labSearchIndex = () => {
         ['Papers', papers],
         ['Projects', projects.map(project => ({
             title: project.title, href: '#project?focus=' + encodeURIComponent(project.title), note: project.titleEn || project.organization,
-            keywords: [project.period, project.role, projectRolesEn[project.role], project.organization, project.organizationEn].join(' '),
+            keywords: [project.period, project.role, projectRolesEn[project.role], project.organization, project.organizationEn, project.funder?.name].join(' '),
         }))],
         ['Teaching', teachingEngagements.map(entry => ({
             title: entry.title, href: '#for-students?section=teaching&focus=' + entry.id,

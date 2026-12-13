@@ -274,6 +274,18 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
     display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 11px;color:var(--tsi-body);margin-top:5px
 }
 .project-body :is(.project-organization,.project-role) .project-translation{min-width:0}
+.project-funder{
+    display:grid;place-items:center;width:143px;height:45px;margin-top:8px;position:relative;
+    background:var(--lab-paper);border-radius:5px;overflow:hidden
+}
+.project-funder::after{content:"";position:absolute;inset:0;border:1px solid #e6ebf2;border-radius:inherit}
+.project-funder:hover::after{border-color:var(--lab-link-rule)}
+.project-funder img{width:117px;height:35px;object-fit:contain}
+/* The KRX link banner includes its own clear space. */
+.project-funder .funder-banner{width:100%;height:100%}
+@media(max-width:760px){
+    .project-funder{margin-top:4px}
+}
 @media(max-width:560px){
     .project-body .project-title-en{font-size:13.5px;margin-bottom:10px}
     .page-enter[data-page]:not([data-page="home"]) .project-body :is(.project-organization,.project-role){gap:1px 8px}

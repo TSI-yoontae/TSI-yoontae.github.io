@@ -4,6 +4,13 @@ const projectRolesEn = {
     '참여연구원': 'Participating Researcher',
 };
 
+const projectFunders = {
+    krx: { name: '한국거래소 (KRX)', logo: 'funders/krx.gif', url: 'https://www.krx.co.kr/', banner: true },
+    pnu: { name: '부산대학교 (PNU)', logo: 'funders/pnu.png', url: 'https://www.pusan.ac.kr/' },
+    nrf: { name: '한국연구재단 (NRF)', logo: 'funders/nrf.svg', url: 'https://www.nrf.re.kr/' },
+    kmfa: { name: '한국금융학회 (KMFA)', logo: 'funders/kmfa.png', url: 'https://kmfa.or.kr/' },
+};
+
 window.TSI_Data.projects = [
     {
         title: '주식시장의 순환적 가격반응과 정보효율성에 관한 연구',
@@ -12,6 +19,7 @@ window.TSI_Data.projects = [
         role: '연구책임자',
         organization: '한국거래소 (KRX)',
         organizationEn: 'Korea Exchange',
+        funder: projectFunders.krx,
         funding: '5,000,000 KRW',
         period: '2026.11.10 - 2027.11.05',
     },
@@ -22,6 +30,7 @@ window.TSI_Data.projects = [
         role: '연구책임자',
         organization: 'Pusan National University (국립대육성사업)',
         organizationEn: 'National University Development Project',
+        funder: projectFunders.pnu,
         funding: '20,000,000 KRW',
         period: '2026.10 - Present',
     },
@@ -31,6 +40,7 @@ window.TSI_Data.projects = [
         year: 2026,
         role: '연구책임자',
         organization: 'National Research Foundation of Korea (NRF)',
+        funder: projectFunders.nrf,
         funding: '600,000,000 KRW',
         fundingMaximum: true,
         fundingYears: 3,
@@ -43,6 +53,7 @@ window.TSI_Data.projects = [
         role: '연구책임자',
         organization: '한국금융학회',
         organizationEn: 'Korea Money and Finance Association',
+        funder: projectFunders.kmfa,
         funding: '10,000,000 KRW',
         period: '2026.09 - Present',
     },
@@ -52,6 +63,7 @@ window.TSI_Data.projects = [
         year: 2026,
         role: '참여연구원(세부책임)',
         organization: 'National Research Foundation of Korea (NRF)',
+        funder: projectFunders.nrf,
         period: '2026.09 - Present',
     },
     {
@@ -76,6 +88,7 @@ window.TSI_Data.projects = [
         title: 'Sejong Science Fellowship (Overseas Track)',
         year: 2024,
         organization: 'National Research Foundation of Korea (NRF)',
+        funder: projectFunders.nrf,
         funding: '70,000,000 KRW',
         period: '2024.09.01 - 2025.08.31',
     },
@@ -83,6 +96,7 @@ window.TSI_Data.projects = [
         title: 'Ph.D. Fellowship',
         year: 2022,
         organization: 'National Research Foundation of Korea (NRF)',
+        funder: projectFunders.nrf,
         funding: '40,000,000 KRW',
         period: '2022.06.01 - 2024.05.31',
     },
@@ -107,6 +121,7 @@ const ProjectMeta = ({ label, translation, className }) => (
 
 const ProjectEntry = ({ project, showStatus = false }) => {
     const status = getProjectStatus(project);
+    const { funder } = project;
     const [start, end] = project.period.split(' - ');
     const collaboration = project.title.match(/\s*\(with (.+)\)$/);
     const title = collaboration ? project.title.slice(0, collaboration.index) : project.title;
@@ -125,6 +140,9 @@ const ProjectEntry = ({ project, showStatus = false }) => {
         {project.funding && <div className="project-funding">
             <div className="project-amount"><span className="project-currency">KRW</span><strong>{project.funding.replace(' KRW', '')}</strong></div>
             {project.fundingMaximum && <span className="project-funding-note">Maximum{project.fundingYears ? ' · ' + project.fundingYears + ' years' : ''}</span>}
+            {funder && <a className="project-funder" href={funder.url} target="_blank" rel="noopener noreferrer">
+                <img className={funder.banner ? 'funder-banner' : undefined} src={funder.logo} lang="ko" alt={funder.name} />
+            </a>}
         </div>}
     </article>;
 };

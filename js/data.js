@@ -483,16 +483,6 @@ window.TSI_Data.publications = [
 window.TSI_Data.workingPapers = [
 
     {
-        id: "[S]",
-        title: "Trading Time Effect",
-        authors: [
-            { name: "Yoontae Hwang", isHighlight: true },
-            { name: "Jae Gyeong Choi" }
-        ],
-        venue: "Finance Journal, 2026.05",
-        links: [ { text: "code", href: "https://github.com/TSI-yoontae/Trading-Time-and-the-Allocation-of-Global-Information" }, ],
-    },
-    {
         id: "[W]",
         title: "Stop Loss Decisions",
         authors: [
@@ -501,25 +491,6 @@ window.TSI_Data.workingPapers = [
         ],
         venue: "Finance Journal, 2026.07",
         links: [ { text: "code", href: "https://github.com/TSI-yoontae/Counterfactual-First-Passage-Learning-for-Stop-Loss-Decisions" }, ],
-    },
-    {
-        id: "[W]",
-        title: "Signature-V2",
-        authors: [
-            { name: "Yoontae Hwang", isHighlight: true },
-            { name: "Stefan Zohren", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en" }
-        ],
-        venue: "Top AI Conference",
-        links: []
-    },
-    {
-        id: "[W]",
-        title: "Denoising Predictive Closure",
-        authors: [
-            { name: "Yoontae Hwang", isHighlight: true }
-        ],
-        venue: "Top AI Conference",
-        links: []
     },
     { 
         id: "[S]", 
@@ -532,8 +503,6 @@ window.TSI_Data.workingPapers = [
         topics: ["Portfolio Theory", "Optimization"] 
     },
     { id: "[S]", title: "Temporal Representation Learning for Stock Similarities and Its Applications in Investment Management", authors: [ { name: "Yoontae Hwang", isHighlight: true, affiliations: ["UNIST"] }, { name: "Stefan Zohren", href: "https://scholar.google.co.uk/citations?user=mtNQD-8AAAAJ&hl=en", affiliations: ["University of Oxford"] }, { name: "Yongjae Lee", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] }, ], venue: "Finance Journal, 2024.12", award: "Best Paper Award @the Korean Academic Society of Business Administration 2024", links: [ { text: "paper", href: "https://arxiv.org/abs/2407.13751" }, { text: "code", href: "https://github.com/Yoontae6719/SimStock-Representation-Model-for-Stock-Similarities" }, ], topics: ["Trading", "Portfolio Theory", "Deep Learning"] },
-    { id: "[S]", title: "LLM-Enhanced Black-Litterman Portfolio Optimization", authors: [ { name: "Youngbin Lee*", href: "https://scholar.google.com/citations?user=iPgVqcEAAAAJ&hl=ko", affiliations: ["Elice", "AI Quant Lab, MODULABS"] }, { name: "Yejin Kim*", href: "https://scholar.google.com/citations?user=RT2PhEsAAAAJ&hl=ko", affiliations: ["Meritz Fire & Marine Insurance", "AI Quant Lab, MODULABS"] }, { name: "Juhyeong Kim", affiliations: ["Mirae Asset Global Investments", "AI Quant Lab, MODULABS"] }, { name: "Suin Kim", affiliations: ["Elice"] }, { name: "Yoontae Hwang†", isHighlight: true },  { name: "Yongjae Lee†", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] } ], venue: "Finance Journal, 2024.12", links: [ { text: "paper", href: "https://arxiv.org/abs/2504.14345" }, { text: "code", href: "https://github.com/youngandbin/LLM-BLM" }, ], topics: ["Trading", "Portfolio Theory", "Deep Learning"] },
-    { id: "[W]", title: "Decision by Supervised Learning", authors: [ { name: "Juhyeong Kim", affiliations: ["Mirae Asset Global Investments", "AI Quant Lab, MODULABS"] }, { name: "Sungyoon Cho" }, { name: "Youngbin Lee", affiliations: ["Elice", "AI Quant Lab, MODULABS"] }, { name: "Yejin Kim", affiliations: ["Meritz Fire & Marine Insurance", "AI Quant Lab, MODULABS"] }, { name: "Yongmin Choi" },   { name: "Yoontae Hwang†", isHighlight: true },  { name: "Yongjae Lee†", href: "https://scholar.google.co.kr/citations?user=dAMXPRcAAAAJ&hl=ko", affiliations: ["UNIST"] } ], venue: "Finance Journal, 2026.02", links: [ { text: "paper", href: "https://arxiv.org/abs/2503.13544" }, { text: "code", href: "https://github.com/DSLwDE/DSLwDE" }, ], topics: ["Trading", "Portfolio Theory", "Deep Learning"] },
     { 
         id: "[S]", 
         title: "NavFormer: IGRF Forecasting in Moving Coordinate Frames", 
@@ -568,7 +537,7 @@ window.TSI_Data.membersData = [
             { title: "Assistant Professor (Tenure Track)", organization: "Pusan National University", period: "2026.09 – Present" },
             { title: "Committee Member", organization: "부산시 정보화위원회", period: "2026.12 – Present" },
             { title: "Advisor (Industry Position)", organization: "FinHorizons Foundation", period: "2026.10 – Present", href: "https://finhorizons.org/about" },
-            { title: "Advisor (Industry Position)", organization: "OAQ", period: "Until 2026.02" },
+            { title: "Advisor (Industry Position)", organization: "OAQ", period: "Until 2026.02", href: "https://www.oaqcorp.com/ko.html" },
         ],
         awards: [
             { title: "Rising Scholar Award", year: 2025, organization: "Korean Academic Society of Business Administration" },

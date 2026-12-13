@@ -16,7 +16,7 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/data.js`: publications, working papers, and member information.
 - `js/home-news.js`: lab announcements and external news coverage.
 - `js/tabs/Publications.js`: shared author, affiliation, and venue rendering for Publications and Year in Review.
-- `js/tabs/Project.js`: funding/project records and project display.
+- `js/tabs/Project.js` supplies the project records shared by Projects and Year in Review. Use `titleEn` and `organizationEn` for English translations and `projectRolesEn` for role names. Translations are searchable.
 - `js/tabs/Home.js`: research directions and selected papers, including seminar links.
 - `js/tabs/Teaching.js`: courses and teaching materials.
 - `js/tabs/ForStudents.js`: student section navigation, books, and research resources.
@@ -81,9 +81,9 @@ Institution names are shortened consistently where appropriate (UNIST, KAIST); d
 | J2 · Stop-loss adjusted labels | [Published paper](https://www.sciencedirect.com/science/article/abs/pii/S1544612323006578), supplied by the site owner. |
 | J1 · Apartment Price Index | [Published paper](https://doi.org/10.21023/JMF.33.3.3), first-page author footnote in the journal issue: Sangmyung University. |
 
-Working-paper sources: [Portfolio Preference Elicitation](https://arxiv.org/pdf/2605.21409v1), [Temporal Representation Learning v1](https://arxiv.org/pdf/2407.13751v1), [LLM-Enhanced Black-Litterman v2](https://arxiv.org/pdf/2504.14345v2), [Decision by Supervised Learning v7](https://arxiv.org/pdf/2503.13544v7), and [NavFormer v2](https://arxiv.org/pdf/2601.18800v2). For NavFormer, retain all verified joint institutions for each existing website author.
+The working papers with public manuscripts are [Portfolio Preference Elicitation](https://arxiv.org/pdf/2605.21409v1), [Temporal Representation Learning v1](https://arxiv.org/pdf/2407.13751v1), and [NavFormer v2](https://arxiv.org/pdf/2601.18800v2). For NavFormer, retain all verified joint institutions for each existing website author.
 
-Unverified affiliations stay absent rather than being inferred from another paper: the four working papers without public manuscripts; Yoontae Hwang in LLM-Enhanced Black-Litterman and Decision by Supervised Learning (not on those public preprint author lists); and Sungyoon Cho / Yongmin Choi in Decision by Supervised Learning (the preprint spells the former Sungyoon Choi and gives only a location for the latter). The owner has been asked for the current manuscript affiliations. Do not automatically replace the website's author roster with a preprint roster.
+Leave unverified affiliations blank for Stop Loss Decisions. Do not infer affiliations from other papers or automatically replace the website's author roster with a preprint roster.
 
 ## Interface
 

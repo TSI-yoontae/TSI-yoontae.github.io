@@ -1,22 +1,33 @@
+const projectRolesEn = {
+    '연구책임자': 'Principal Investigator',
+    '참여연구원(세부책임)': 'Participating Researcher (Subproject Lead)',
+    '참여연구원': 'Participating Researcher',
+};
+
 window.TSI_Data.projects = [
     {
         title: '주식시장의 순환적 가격반응과 정보효율성에 관한 연구',
+        titleEn: 'Cyclical Price Responses and Informational Efficiency in Stock Markets',
         year: 2026,
         role: '연구책임자',
         organization: '한국거래소 (KRX)',
+        organizationEn: 'Korea Exchange',
         funding: '5,000,000 KRW',
         period: '2026.11.10 - 2027.11.05',
     },
     {
         title: '2026학년도 신진교수 지원사업',
+        titleEn: 'Research Support for Early-Career Faculty, 2026 Academic Year',
         year: 2026,
         role: '연구책임자',
         organization: 'Pusan National University (국립대육성사업)',
+        organizationEn: 'National University Development Project',
         funding: '20,000,000 KRW',
         period: '2026.10 - Present',
     },
     {
         title: 'Limit Order Book (LOB)을 위한 파운데이션모델 개발 (with University of Oxford)',
+        titleEn: 'Developing a Foundation Model for Limit Order Books',
         year: 2026,
         role: '연구책임자',
         organization: 'National Research Foundation of Korea (NRF)',
@@ -27,14 +38,17 @@ window.TSI_Data.projects = [
     },
     {
         title: '기업 공시자료의 한계가치에 관한 연구',
+        titleEn: 'The Marginal Value of Corporate Disclosures',
         year: 2026,
         role: '연구책임자',
         organization: '한국금융학회',
+        organizationEn: 'Korea Money and Finance Association',
         funding: '10,000,000 KRW',
         period: '2026.09 - Present',
     },
     {
         title: '글로벌데이터리더양성사업 (with National University of Singapore)',
+        titleEn: 'Global Data Leader Training Program',
         year: 2026,
         role: '참여연구원(세부책임)',
         organization: 'National Research Foundation of Korea (NRF)',
@@ -42,20 +56,24 @@ window.TSI_Data.projects = [
     },
     {
         title: 'GLOW-AI 혁신인재양성 교육연구단',
+        titleEn: 'GLOW-AI Education and Research Group for Innovative Talent Development',
         year: 2025,
         role: '참여연구원',
         organization: '4단계 BK21 사업',
+        organizationEn: 'BK21 FOUR',
         period: '2025.11 - Present',
     },
     {
         title: '지역산업 혁신을 위한 지역 수요 중심 데이터사이언스 융합인재 양성사업',
+        titleEn: 'Interdisciplinary Data Science Training to Meet Regional Needs and Promote Industrial Innovation',
         year: 2025,
         role: '참여연구원',
         organization: '과학기술정보통신부 데이터사이언스융합인재양성',
+        organizationEn: 'Ministry of Science and ICT (MSIT), Interdisciplinary Data Science Training Program',
         period: '2025.09 - Present',
     },
     {
-        title: 'Sejong Science Fellowship (Oversea Track)',
+        title: 'Sejong Science Fellowship (Overseas Track)',
         year: 2024,
         organization: 'National Research Foundation of Korea (NRF)',
         funding: '70,000,000 KRW',
@@ -80,6 +98,13 @@ const getProjectStatus = (project, now = new Date()) => {
     return 'Ongoing';
 };
 
+const ProjectMeta = ({ label, translation, className }) => (
+    <p className={className}>
+        <span lang={/^[가-힣]/.test(label) ? 'ko' : undefined}>{label}</span>
+        {translation && <span className="project-translation" lang="en">{translation}</span>}
+    </p>
+);
+
 const ProjectEntry = ({ project, showStatus = false }) => {
     const status = getProjectStatus(project);
     const [start, end] = project.period.split(' - ');
@@ -92,9 +117,10 @@ const ProjectEntry = ({ project, showStatus = false }) => {
         </div>
         <div className="project-body">
             <h3 lang={/[가-힣]/.test(title) ? 'ko' : undefined}>{title}</h3>
+            {project.titleEn && <p className="project-title-en project-translation" lang="en">{project.titleEn}</p>}
             {collaboration && <p className="project-collaboration">with {collaboration[1]}</p>}
-            <p className="project-organization" lang={/^[가-힣]/.test(project.organization) ? 'ko' : undefined}>{project.organization}</p>
-            {project.role && <p className="project-role" lang="ko">{project.role}</p>}
+            <ProjectMeta className="project-organization" label={project.organization} translation={project.organizationEn} />
+            {project.role && <ProjectMeta className="project-role" label={project.role} translation={projectRolesEn[project.role]} />}
         </div>
         {project.funding && <div className="project-funding">
             <div className="project-amount"><span className="project-currency">KRW</span><strong>{project.funding.replace(' KRW', '')}</strong></div>

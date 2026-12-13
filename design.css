@@ -250,6 +250,16 @@ body{font:400 1rem/1.6 var(--lab-sans);background:var(--lab-paper);color:var(--l
 }
 .site-main .roster-students [data-record].record-match{padding-inline:12px}
 .site-main .project-entry.record-match,.site-main .press-entry.record-match{padding-inline:14px}
+.project-body .project-translation{color:#626974;font-weight:400;font-size:13px;line-height:1.55;letter-spacing:0;overflow-wrap:anywhere}
+.project-body .project-title-en{font-size:14px;margin:3px 0 11px;text-wrap:pretty}
+.page-enter[data-page]:not([data-page="home"]) .project-body :is(.project-organization,.project-role){
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 11px;color:var(--tsi-body);margin-top:5px
+}
+.project-body :is(.project-organization,.project-role) .project-translation{min-width:0}
+@media(max-width:560px){
+    .project-body .project-title-en{font-size:13.5px;margin-bottom:10px}
+    .page-enter[data-page]:not([data-page="home"]) .project-body :is(.project-organization,.project-role){gap:1px 8px}
+}
 
 @media(max-width:1170px){
     :root{--lab-gutter:5.5vw}

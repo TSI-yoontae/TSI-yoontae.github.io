@@ -37,8 +37,8 @@ const labSearchIndex = () => {
         }))],
         ['Papers', papers],
         ['Projects', projects.map(project => ({
-            title: project.title, href: '#project?focus=' + encodeURIComponent(project.title), note: project.organization,
-            keywords: [project.period, project.role, project.organization.includes('KRX') ? 'Korea Exchange' : ''].join(' '),
+            title: project.title, href: '#project?focus=' + encodeURIComponent(project.title), note: project.titleEn || project.organization,
+            keywords: [project.period, project.role, projectRolesEn[project.role], project.organization, project.organizationEn].join(' '),
         }))],
         ['Press coverage', press.map(item => ({ title: item.title, href: '#news?focus=' + encodeURIComponent(item.title), note: item.outlet, keywords: item.date }))],
     ].map(([name, items]) => ({

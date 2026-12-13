@@ -116,10 +116,10 @@ const AdmissionsSection = () => (
             <div className="venue-list">{[
                 ['OR Journals', 'Management Science, Operations Research, European Journal of Operational Research, Annals of Operations Research, INFORMS Journal on Computing'],
                 ['Finance & Forecasting', 'Quantitative Finance, Journal of Portfolio Management, Journal of Financial and Quantitative Analysis, Finance Research Letters, Journal of Banking and Finance, International Journal of Forecasting'],
-                ['Machine Learning', 'Journal of Machine Learning Research (JMLR), Transactions on Machine Learning Research (TMLR), Machine Learning, Neural Networks'],
-                ['AI & Vision', 'Nature Machine Intelligence, IEEE Transactions on Pattern Analysis and Machine Intelligence (IEEE TPAMI), Pattern Recognition'],
+                ['ML/DL', 'Journal of Machine Learning Research (JMLR), Transactions on Machine Learning Research (TMLR), Machine Learning, Neural Networks, Nature Machine Intelligence, IEEE Transactions on Pattern Analysis and Machine Intelligence (IEEE TPAMI), Pattern Recognition'],
                 ['Scientific Computing', 'Nature Computational Science, SIAM Journal on Scientific Computing (SISC), SIAM Journal on Mathematics of Data Science (SIMODS)'],
-                ['Top Conferences', 'KDD, NeurIPS, ICLR, ICML, EMNLP, ACL, AAAI, AISTATS'],
+                ['Top Conferences', 'KDD, NeurIPS, ICLR, ICML, EMNLP, ACL, AAAI, AISTATS, UAI'],
+                ['AI in Finance', 'ACM International Conference on AI in Finance (ICAIF)'],
             ].map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}</div>
             <p className="fine-print">When selecting publication venues, we prioritize academic prestige over quantitative rankings. This principle is especially crucial in AI, where numerical metrics such as JCR rankings do not always align with the most respected venues.</p>
         </section>

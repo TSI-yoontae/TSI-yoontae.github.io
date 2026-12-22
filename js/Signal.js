@@ -28,22 +28,16 @@ const SignalField = () => {
                 c.beginPath(); c.arc(x,y,r,0,Math.PI*2);
                 c.fillStyle = color; c.fill();
             };
-            const ramp = (x,l,h) => Math.max(0,Math.min(1,(x-l)/(h-l)));
-            const envelope = x => Math.min(ramp(x,0,91),ramp(x,680,565));
             const palette = getComputedStyle(canvas);
-            const mint = palette.getPropertyValue('--lab-mint').trim();
+            const copper = palette.getPropertyValue('--lab-copper').trim();
+            const ivory = palette.getPropertyValue('--lab-paper').trim();
             const navy = palette.getPropertyValue('--tsi-navy').trim();
             const label = palette.getPropertyValue('--tsi-on-dark-muted').trim();
-            const grid = a => 'rgba(171,206,226,'+a+')';
-            for(let x=54; x<670; x+=48) {
-                for(let y=44; y<=baseline-6; y+=48) {
-                    const a = envelope(x);
-                    if(((x-54)/48 + (y-44)/48)%3 === 0) {
-                        line(x-2.7,y,x+2.7,y,grid(.43*a),.8);
-                        line(x,y-2.7,x,y+2.7,grid(.43*a),.8);
-                    } else dot(x,y,.85,grid(.23*a));
-                }
+            c.globalAlpha = .21;
+            for (let x=54; x<670; x+=48) {
+                for (let y=44; y<=baseline-20; y+=48) dot(x,y,1.05,ivory);
             }
+            c.globalAlpha = 1;
             const sin = Math.sin;
             const bump = (x,point,s) => Math.exp(-(((x-point)/s)**2));
             function yAt(x,z) {
@@ -57,38 +51,33 @@ const SignalField = () => {
                 return (19 + .92*(base - hill1 - hill2 + dip - hill3 + local)) * height/400;
             }
             // Keep the lines distinct on small displays.
-            const n = Math.max(25, Math.min(51, Math.round(rect.height / 6)));
+            const n = Math.max(17, Math.min(35, Math.round(rect.height / 7)));
+            const mesh = c.createLinearGradient(0,0,680,0);
+            mesh.addColorStop(0, 'transparent'); mesh.addColorStop(.12, ivory);
+            mesh.addColorStop(.88, ivory); mesh.addColorStop(1, 'transparent');
             for(let i=0; i<=n; i++){
                 const z=i/n;
-                const g=c.createLinearGradient(0,0,680,0);
-                const a=.43+.47*z;
-                for (const [stop,v] of [[0,0],[.11,.57],[.24,.83],[.49,1],[.78,.96],[.94,.58],[1,0]]) {
-                    g.addColorStop(stop,'rgba('+Math.round(94-36*z)+','+Math.round(224+14*z)+','+Math.round(210-16*z)+','+a*v+')');
-                }
                 c.beginPath();
-                for(let x=0;x<=680;x+=1.6) c.lineTo(x,yAt(x,z));
-                c.strokeStyle=g; c.lineWidth=i%7===0?1.55:1.08; c.stroke();
+                for(let x=12;x<=668;x+=1.6) c.lineTo(x,yAt(x,z));
+                c.globalAlpha=.20+.29*z;
+                c.strokeStyle=mesh; c.lineWidth=i%6===0?1.18:.88; c.stroke();
             }
-            for(let x=15;x<668;x+=6) {
-                for(let i=0; i<=n; i+=3) {
-                    const z=i/n;
-                    dot(x,yAt(x,z),.74,grid(envelope(x)*(.42+.25*z)));
-                }
-            }
+            c.globalAlpha=1;
             // A sampled trace sits in front of the ensemble.
             const sample = x => yAt(x,.60) - 6*sin(.075*x)*height/400;
             c.beginPath();
             for(let x=24;x<=653;x++) c.lineTo(x,sample(x));
-            const trace=c.createLinearGradient(24,0,653,0);
-            for(const [t,a] of [[0,0],[.15,.75],[.28,.95],[.82,.95],[1,0]])trace.addColorStop(t,'rgba(151,255,226,'+a+')');
-            c.strokeStyle='rgba(80,229,196,.14)'; c.lineWidth=10; c.stroke();
-            c.strokeStyle=trace; c.lineWidth=2.6; c.stroke();
-            for(let x=30; x<650;x+=8)line(x,baseline,x,baseline+((x-30)%48===0?6:3),grid(.44*envelope(x)),.9);
+            c.strokeStyle=navy; c.lineWidth=4.8; c.stroke();
+            c.strokeStyle=copper; c.lineWidth=2.8; c.stroke();
+            c.globalAlpha=.44;
+            line(24,baseline,653,baseline,ivory,1);
+            c.globalAlpha=1;
             for(const [x,k] of [[150,'₀'],[278,'₁'],[406,'₂'],[534,'₃']]){
                 const y=sample(x);
                 c.setLineDash([3,4]);
-                line(x,y,x,baseline,grid(.62),.9);c.setLineDash([]);
-                dot(x,y,12,'rgba(80,229,196,.22)');dot(x,y,7,navy);dot(x,y,4.8,mint);
+                c.globalAlpha=.63; line(x,y,x,baseline,ivory,1); c.globalAlpha=1;
+                c.setLineDash([]);
+                dot(x,y,7,navy); dot(x,y,5.8,copper);
                 c.fillStyle=label; c.textAlign='center'; c.font=fontSize+'px Inter, Arial, sans-serif';
                 c.fillText('t'+k,x,baseline+fontSize+11);
             }

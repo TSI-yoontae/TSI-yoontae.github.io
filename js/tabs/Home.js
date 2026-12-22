@@ -32,8 +32,8 @@ const paperAreaLabels = paper => researchDirections
 
 // Illustrative paths, order depth, agent connections and latent-space clusters.
 const AreaPoint = ({ x, y, r }) => <>
-    <circle cx={x} cy={y} r={r + 3} fill="var(--lab-link)" opacity=".12"/>
-    <circle cx={x} cy={y} r={r} fill="var(--lab-mint)" stroke="var(--lab-ink)" strokeWidth="1.7"/>
+    <circle cx={x} cy={y} r={r + 3} fill="var(--lab-copper)" opacity=".13"/>
+    <circle cx={x} cy={y} r={r} fill="var(--lab-copper)" stroke="var(--lab-ink)" strokeWidth="1.7"/>
 </>;
 
 const FinanceArt = () => <>
@@ -53,7 +53,7 @@ const FinanceArt = () => <>
 const BookDepth = ({ path, x, y, mirror }) => <g transform={mirror ? 'translate(372 0) scale(-1 1)' : undefined}>
     {Array.from({ length: 12 }, (_, i) => <path key={i} d={path} fill="none" stroke="currentColor"
         strokeWidth="1.15" opacity={.14 + i * .011} transform={`translate(${i*.36} ${i*3.8}) scale(1 ${1-i*.023})`}/>)}
-    <path d={path + ' V150 H10Z'} fill="currentColor" opacity=".15"/>
+    <path d={path + ' V150 H10Z'} fill="currentColor" opacity=".19"/>
     <path d={path} stroke="var(--lab-ink)" strokeWidth="2.5" fill="none"/>
     <AreaPoint x={x} y={y} r={3.6}/>
 </g>;
@@ -75,7 +75,7 @@ const AgentsArt = () => <>
         return rows.map((y,j) => nextRows.map((nextY,k) => {
             const emphasized = j === k || nextRows.length === 1;
             return <path key={`${x}-${j}-${k}`} d={`M${x} ${y} C${mid} ${y} ${mid} ${nextY} ${nextX} ${nextY}`}
-                fill="none" stroke={emphasized ? "var(--lab-ink)" : "currentColor"} strokeWidth={emphasized ? 2 : 1.12} opacity={emphasized ? .84 : .27}/>;
+                fill="none" stroke="var(--lab-ink)" strokeWidth={emphasized ? 2 : 1.12} opacity={emphasized ? .84 : .27}/>;
         }));
     })}
     {agentColumns.map(([x, rows]) => rows.map(y =>
@@ -90,14 +90,14 @@ const latentClusters = [
 const DeepLearningArt = () => <>
     {latentClusters.map(({x,y,angle,rx,ry}, cluster) =>
         <g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
-            <ellipse rx={rx} ry={ry} fill="currentColor" fillOpacity=".075" stroke="currentColor" strokeOpacity=".3"/>
-            <ellipse rx={rx*.7} ry={ry*.7} fill="currentColor" fillOpacity=".08" stroke="currentColor" strokeOpacity=".36"/>
+            <ellipse rx={rx} ry={ry} fill="currentColor" fillOpacity=".06" stroke="var(--lab-ink)" strokeOpacity=".3"/>
+            <ellipse rx={rx*.7} ry={ry*.7} fill="currentColor" fillOpacity=".08" stroke="var(--lab-ink)" strokeOpacity=".36"/>
             {Array.from({length: 27}, (_, i) => {
                 // Deterministic positions keep the illustration stable across renders.
                 const theta = i * 2.4 + cluster;
                 const radius = .21 + i / 33 + .12 * Math.sin(i * 3.7 + cluster);
                 return <circle key={i} cx={Math.cos(theta) * rx * radius} cy={Math.sin(theta) * ry * radius}
-                    r={i % 3 === 0 ? 3.2 : 2.3} fill={i % 3 === 0 ? "var(--lab-ink)" : "currentColor"} opacity={1 - .55 * radius}/>;
+                    r={i % 3 === 0 ? 3.2 : 2.3} fill={i % 3 === 0 ? "currentColor" : "var(--lab-ink)"} opacity={1 - .55 * radius}/>;
             })}
             <AreaPoint x={0} y={0} r={5.5}/>
         </g>)}
@@ -108,7 +108,7 @@ const AreaMark = ({id}) => {
     const Artwork = areaArtwork[id];
     return <svg viewBox="0 0 372 168" width="372" height="168" aria-hidden="true">
         <defs><pattern id={'area-dots-' + id} width="13" height="13" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r=".85" fill="currentColor" opacity=".18"/>
+            <circle cx="3" cy="3" r=".85" fill="var(--lab-ink)" opacity=".13"/>
         </pattern></defs>
         <rect x="4" y="3" width="364" height="157" fill={`url(#area-dots-${id})`}/>
         <Artwork/>

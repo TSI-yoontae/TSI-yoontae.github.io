@@ -12,7 +12,7 @@
     background: transparent;
 }
 .search-toggle { color: var(--tsi-on-dark); }
-.search-toggle:hover { color: var(--lab-mint); background: var(--tsi-on-dark-hover); }
+.search-toggle:hover { color: var(--lab-copper); background: var(--tsi-on-dark-hover); }
 .lab-search-bar button:hover {
     background: var(--tsi-surface);
     color: var(--lab-link);
@@ -34,15 +34,15 @@ html:has(.lab-search[open]) { overflow: hidden; }
     border: 1px solid var(--lab-rule);
     border-radius: 12px;
     padding: 0;
-    background: #fff;
+    background: var(--lab-paper);
     color: var(--lab-ink);
     font: 400 16px/1.5 var(--lab-sans);
     text-align: left;
     white-space: normal;
-    box-shadow: 0 24px 80px rgb(10 24 58 / 18%);
+    box-shadow: 0 24px 80px rgb(0 33 71 / 18%);
     overflow: hidden;
 }
-.lab-search::backdrop { background: rgb(12 26 53 / 36%); }
+.lab-search::backdrop { background: rgb(0 33 71 / 36%); }
 .lab-search-panel { display: flex; flex-direction: column; max-height: 76vh; max-height: 76dvh; }
 .lab-search-bar {
     display: flex;

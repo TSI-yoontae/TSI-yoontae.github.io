@@ -12,11 +12,9 @@ function drawCard(phase) {
   const k=canvas.width/1200;
   c.setTransform(k,0,0,k,0,0);
   const tau=2*Math.PI, t=phase*tau, {sin,cos,exp}=Math;
-  const text = '#ffffff';
-  const accent = '#50e5c4';
-  const low = '#c1d2e0';
-  const rgba=(rgb,a)=>'rgba('+rgb.join(',')+','+a+')';
-  const mix=(a,b,x)=>a.map((v,i)=>Math.round(v+(b[i]-v)*x));
+  const oxford = '#002147';
+  const copper = '#ce955b';
+  const ivory = opacity=>'rgba(250,248,243,'+opacity+')';
   const gauss=(x,mean,sigma)=>exp(-(((x-mean)/sigma)**2));
   const line=(x,y,u,v,color,w=1)=>{
     c.strokeStyle=color; c.lineWidth=w; c.beginPath(); c.moveTo(x,y);c.lineTo(u,v); c.stroke();
@@ -24,19 +22,15 @@ function drawCard(phase) {
   const dot=(x,y,r,color)=>{
     c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill();
   };
-  const bg=c.createLinearGradient(0,0,0,600);
-  const stops=['#0b243e','#102b46','#123650'];
-  stops.forEach((col,i)=>bg.addColorStop(i*.5,col));
-  c.fillStyle=bg;c.fillRect(0,0,1200,600);
-  const grid=[171,206,226];
+  c.fillStyle=oxford;c.fillRect(0,0,1200,600);
   c.lineCap='round';
   for(let x=0;x<=1200;x+=40) for(let y=20;y<615;y+=40) {
     const s=(.10+.90*(1-gauss(x,600,360)*gauss(y,200,200)))*
        (x>=305&&x<=895&&y>50&&y<360 ? .25 : 1);
     if ((x-40)%160===0 && (y-60)%120===0) {
-      const col=rgba(grid,.35*s);
+      const col=ivory(.25*s);
       line(x-4,y,x+4,y,col,1.3);line(x,y-4,x,y+4,col,1.3);
-    }else dot(x,y,1.2,rgba(grid,.23*s));
+    }else dot(x,y,1.2,ivory(.16*s));
   }
   // The rear samples move in phase with the foreground. All paths loop at 2π.
   const wave=(x,z)=>{
@@ -54,36 +48,26 @@ function drawCard(phase) {
     for(let x=-3;x<=1203;x+=2)c.lineTo(x,wave(x,z));
     c.stroke();
   };
-  const slate=[117,192,218],mint=[80,229,196];
   const n=37;
   for(let i=n;i>=0;i--){
     const z=i/n;
-    const grad=c.createLinearGradient(0,0,1200,0);
-    for(let x=0;x<=1200;x+=100){
-      const v=.5+.5*cos(x/132+z*3);
-      const col=mix(slate,mint,v*.93);
-      grad.addColorStop(x/1200,rgba(col,(.68-.42*z)*(i%6===0?1:.83)));
-    }
-    trace(z,i%6===0?2.35:1.55,grad);
+    trace(z,i%6===0?1.95:1.35,ivory((.52-.33*z)*(i%6===0?1:.82)));
+  }
+  for(let x=0;x<1200;x+=12) {
+    for(let j=0;j<=n;j+=4)dot(x,wave(x,j/n),1.25,ivory(.45-j*.008));
   }
   const z=.245;
-  const bright='#99ffe4';
-  trace(z,3,bright);
-  for(let x=0;x<1200;x+=12) {
-    for(let j=0;j<38;j+=4)dot(x,wave(x,j/n),1.3,rgba([191,248,234],.6-j*.01));
-  }
+  trace(z,7,oxford);
+  trace(z,3.6,copper);
   const runner=phase*1360-80;
   for(const x of [120,356,600,844,1080]){
     const y=wave(x,z), p=gauss(runner,x,95);
-    c.setLineDash([5,7]);line(x,y+10,x,610,rgba(grid,.8),1.5);c.setLineDash([]);
-    dot(x,y,18+13*p,rgba(mint,.22+.18*p));
-    dot(x,y,9+p*3,'#102b46');dot(x,y,6+p*2,bright);
+    c.setLineDash([5,7]);line(x,y+10,x,610,ivory(.62),1.5);c.setLineDash([]);
+    dot(x,y,11+p*3,oxford);dot(x,y,8+p*2,copper);
   }
   if(runner>-60&&runner<1260){
     const y=wave(runner,z);
-    const light=c.createRadialGradient(runner,y,0,runner,y,49);
-    light.addColorStop(0,rgba(mint,.94));light.addColorStop(1,rgba(mint,0));
-    dot(runner,y,49,light);dot(runner,y,7,'#fff');
+    dot(runner,y,12,oxford);dot(runner,y,9,copper);dot(runner,y,6,ivory(1));
   }
   const font=(size,weight,spacing)=>{
     c.font=weight+' '+size+'px Inter,Arial,sans-serif';c.letterSpacing=spacing+'px';c.textAlign='center';
@@ -97,13 +81,13 @@ function drawCard(phase) {
     const markWidth=size*1.1, gap=size*.23;
     const left=(1200-markWidth-gap-advance)/2;
     c.save(); c.translate(left,y-size*.86);c.scale(markWidth/43,markWidth/43);
-    c.strokeStyle=accent;c.lineWidth=3.4;c.lineCap='round';
+    c.strokeStyle=copper;c.lineWidth=3.4;c.lineCap='round';
     c.stroke(new Path2D('M3 21v5m6-12v16m6-23v22m6-19v13m6-8v15m6-21v16m6-21v12'));c.restore();
-    c.fillStyle=text;c.textAlign='left';c.fillText('TSI Lab',left+markWidth+gap,y);
+    c.fillStyle=ivory(1);c.textAlign='left';c.fillText('TSI Lab',left+markWidth+gap,y);
   }
   wordmark(188,124);
-  label('Time Series Intelligence Lab',264,44,575,-1.5,text);
-  label('Pusan National University',324,35,490,-.85,low);
+  label('Time Series Intelligence Lab',264,44,575,-1.5,ivory(1));
+  label('Pusan National University',324,35,490,-.85,ivory(.8));
   return canvas.toDataURL('image/png').split(',')[1];
 }
 
@@ -139,7 +123,7 @@ function drawCard(phase) {
     }
     const gif=path.join(dir,'tsi-lab-signal.gif');
     await sharp(pixels,{raw:{width,height:height*frames,channels:3,pageHeight:height}})
-      .gif({loop:0,delay:Array(frames).fill(50),colours:128,dither:0,effort:5,interFrameMaxError:9,interPaletteMaxError:180})
+      .gif({loop:0,delay:Array(frames).fill(50),colours:64,dither:0,effort:5,interFrameMaxError:9,interPaletteMaxError:180})
       .toFile(gif);
     console.log('Animation',fs.statSync(gif).size);
   }finally{await browser.close()}

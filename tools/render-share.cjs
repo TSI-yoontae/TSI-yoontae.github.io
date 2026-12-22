@@ -12,9 +12,9 @@ function drawCard(phase) {
   const k=canvas.width/1200;
   c.setTransform(k,0,0,k,0,0);
   const tau=2*Math.PI, t=phase*tau, {sin,cos,exp}=Math;
-  const text = '#fcfdff';
-  const accent = '#77b5ff';
-  const low = '#b7cef7';
+  const text = '#ffffff';
+  const accent = '#50e5c4';
+  const low = '#c1d2e0';
   const rgba=(rgb,a)=>'rgba('+rgb.join(',')+','+a+')';
   const mix=(a,b,x)=>a.map((v,i)=>Math.round(v+(b[i]-v)*x));
   const gauss=(x,mean,sigma)=>exp(-(((x-mean)/sigma)**2));
@@ -25,10 +25,10 @@ function drawCard(phase) {
     c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill();
   };
   const bg=c.createLinearGradient(0,0,0,600);
-  const stops=['#08172f','#0b2044','#0a2964'];
+  const stops=['#0b243e','#102b46','#123650'];
   stops.forEach((col,i)=>bg.addColorStop(i*.5,col));
   c.fillStyle=bg;c.fillRect(0,0,1200,600);
-  const grid=[133,181,255];
+  const grid=[171,206,226];
   c.lineCap='round';
   for(let x=0;x<=1200;x+=40) for(let y=20;y<615;y+=40) {
     const s=(.10+.90*(1-gauss(x,600,360)*gauss(y,200,200)))*
@@ -54,35 +54,35 @@ function drawCard(phase) {
     for(let x=-3;x<=1203;x+=2)c.lineTo(x,wave(x,z));
     c.stroke();
   };
-  const blue=[61,124,255],cyan=[80,214,255];
+  const slate=[117,192,218],mint=[80,229,196];
   const n=37;
   for(let i=n;i>=0;i--){
     const z=i/n;
     const grad=c.createLinearGradient(0,0,1200,0);
     for(let x=0;x<=1200;x+=100){
       const v=.5+.5*cos(x/132+z*3);
-      const col=mix(blue,cyan,v*.93);
+      const col=mix(slate,mint,v*.93);
       grad.addColorStop(x/1200,rgba(col,(.68-.42*z)*(i%6===0?1:.83)));
     }
     trace(z,i%6===0?2.35:1.55,grad);
   }
   const z=.245;
-  const bright='#9ee6ff';
+  const bright='#99ffe4';
   trace(z,3,bright);
   for(let x=0;x<1200;x+=12) {
-    for(let j=0;j<38;j+=4)dot(x,wave(x,j/n),1.3,rgba([191,228,255],.6-j*.01));
+    for(let j=0;j<38;j+=4)dot(x,wave(x,j/n),1.3,rgba([191,248,234],.6-j*.01));
   }
   const runner=phase*1360-80;
   for(const x of [120,356,600,844,1080]){
     const y=wave(x,z), p=gauss(runner,x,95);
     c.setLineDash([5,7]);line(x,y+10,x,610,rgba(grid,.8),1.5);c.setLineDash([]);
-    dot(x,y,18+13*p,rgba([119,217,255],.22+.18*p));
-    dot(x,y,9+p*3,'#102856');dot(x,y,6+p*2,bright);
+    dot(x,y,18+13*p,rgba(mint,.22+.18*p));
+    dot(x,y,9+p*3,'#102b46');dot(x,y,6+p*2,bright);
   }
   if(runner>-60&&runner<1260){
     const y=wave(runner,z);
     const light=c.createRadialGradient(runner,y,0,runner,y,49);
-    light.addColorStop(0,rgba(cyan,.94));light.addColorStop(1,rgba(cyan,0));
+    light.addColorStop(0,rgba(mint,.94));light.addColorStop(1,rgba(mint,0));
     dot(runner,y,49,light);dot(runner,y,7,'#fff');
   }
   const font=(size,weight,spacing)=>{

@@ -11,14 +11,15 @@
     color: var(--lab-ink);
     background: transparent;
 }
-.search-toggle:hover,
+.search-toggle { color: var(--tsi-on-dark); }
+.search-toggle:hover { color: var(--lab-mint); background: var(--tsi-on-dark-hover); }
 .lab-search-bar button:hover {
     background: var(--tsi-surface);
     color: var(--lab-link);
 }
 .search-toggle:focus-visible,
 .lab-search :is(a, button):focus-visible {
-    outline: 2px solid var(--lab-link);
+    outline: 2px solid var(--tsi-focus);
     outline-offset: -2px;
 }
 html:has(.lab-search[open]) { overflow: hidden; }
@@ -53,7 +54,7 @@ html:has(.lab-search[open]) { overflow: hidden; }
     border-bottom: 1px solid var(--lab-rule);
     color: var(--lab-link);
 }
-.lab-search-bar:focus-within { border-color: var(--lab-link); }
+.lab-search-bar:focus-within { border-color: var(--tsi-focus); box-shadow: inset 0 -1px var(--tsi-focus); }
 .lab-search-bar input {
     min-width: 0;
     flex: 1;

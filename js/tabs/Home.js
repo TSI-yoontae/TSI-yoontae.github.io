@@ -32,8 +32,8 @@ const paperAreaLabels = paper => researchDirections
 
 // Illustrative paths, order depth, agent connections and latent-space clusters.
 const AreaPoint = ({ x, y, r }) => <>
-    <circle cx={x} cy={y} r={r + 3} fill="currentColor" opacity=".12"/>
-    <circle cx={x} cy={y} r={r} fill="var(--lab-paper)" stroke="currentColor" strokeWidth="1.65"/>
+    <circle cx={x} cy={y} r={r + 3} fill="var(--lab-link)" opacity=".12"/>
+    <circle cx={x} cy={y} r={r} fill="var(--lab-mint)" stroke="var(--lab-ink)" strokeWidth="1.7"/>
 </>;
 
 const FinanceArt = () => <>
@@ -43,7 +43,7 @@ const FinanceArt = () => <>
         const d = `M5 ${122+k*20} C52 ${100+k*14} 51 ${37-k*28} 108 ${79+k*11}
             S178 ${113-k*26} 213 ${73-k*19} S270 ${13+k*11} 303 ${45+k*32}
             S340 ${60+group*30} 367 ${20+group*52}`;
-        return <path key={i} d={d} fill="none" stroke="currentColor" strokeWidth={k === 0 ? 2 : 1}
+        return <path key={i} d={d} fill="none" stroke={k === 0 ? "var(--lab-ink)" : "currentColor"} strokeWidth={k === 0 ? 2.6 : 1}
             opacity={k === 0 ? 1 : .18 + Math.abs(k) * .18}/>;
     })}
     <AreaPoint x={108} y={79} r={3.4}/><AreaPoint x={213} y={73} r={3.4}/>
@@ -53,8 +53,8 @@ const FinanceArt = () => <>
 const BookDepth = ({ path, x, y, mirror }) => <g transform={mirror ? 'translate(372 0) scale(-1 1)' : undefined}>
     {Array.from({ length: 12 }, (_, i) => <path key={i} d={path} fill="none" stroke="currentColor"
         strokeWidth="1.15" opacity={.14 + i * .011} transform={`translate(${i*.36} ${i*3.8}) scale(1 ${1-i*.023})`}/>)}
-    <path d={path + ' V150 H10Z'} fill="currentColor" opacity=".095"/>
-    <path d={path} stroke="currentColor" strokeWidth="2.25" fill="none"/>
+    <path d={path + ' V150 H10Z'} fill="currentColor" opacity=".15"/>
+    <path d={path} stroke="var(--lab-ink)" strokeWidth="2.5" fill="none"/>
     <AreaPoint x={x} y={y} r={3.6}/>
 </g>;
 
@@ -75,7 +75,7 @@ const AgentsArt = () => <>
         return rows.map((y,j) => nextRows.map((nextY,k) => {
             const emphasized = j === k || nextRows.length === 1;
             return <path key={`${x}-${j}-${k}`} d={`M${x} ${y} C${mid} ${y} ${mid} ${nextY} ${nextX} ${nextY}`}
-                fill="none" stroke="currentColor" strokeWidth={emphasized ? 1.8 : 1.12} opacity={emphasized ? .84 : .27}/>;
+                fill="none" stroke={emphasized ? "var(--lab-ink)" : "currentColor"} strokeWidth={emphasized ? 2 : 1.12} opacity={emphasized ? .84 : .27}/>;
         }));
     })}
     {agentColumns.map(([x, rows]) => rows.map(y =>
@@ -90,14 +90,14 @@ const latentClusters = [
 const DeepLearningArt = () => <>
     {latentClusters.map(({x,y,angle,rx,ry}, cluster) =>
         <g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
-            <ellipse rx={rx} ry={ry} fill="currentColor" fillOpacity=".04" stroke="currentColor" strokeOpacity=".3"/>
-            <ellipse rx={rx*.7} ry={ry*.7} fill="currentColor" fillOpacity=".055" stroke="currentColor" strokeOpacity=".36"/>
+            <ellipse rx={rx} ry={ry} fill="currentColor" fillOpacity=".075" stroke="currentColor" strokeOpacity=".3"/>
+            <ellipse rx={rx*.7} ry={ry*.7} fill="currentColor" fillOpacity=".08" stroke="currentColor" strokeOpacity=".36"/>
             {Array.from({length: 27}, (_, i) => {
                 // Deterministic positions keep the illustration stable across renders.
                 const theta = i * 2.4 + cluster;
                 const radius = .21 + i / 33 + .12 * Math.sin(i * 3.7 + cluster);
                 return <circle key={i} cx={Math.cos(theta) * rx * radius} cy={Math.sin(theta) * ry * radius}
-                    r={i % 3 === 0 ? 3.2 : 2.3} fill="currentColor" opacity={1 - .55 * radius}/>;
+                    r={i % 3 === 0 ? 3.2 : 2.3} fill={i % 3 === 0 ? "var(--lab-ink)" : "currentColor"} opacity={1 - .55 * radius}/>;
             })}
             <AreaPoint x={0} y={0} r={5.5}/>
         </g>)}

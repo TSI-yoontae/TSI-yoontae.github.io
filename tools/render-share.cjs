@@ -69,11 +69,11 @@ function drawCard(phase) {
     const y=wave(runner,z);
     dot(runner,y,12,oxford);dot(runner,y,9,copper);dot(runner,y,6,ivory(1));
   }
-  const font=(size,weight,spacing)=>{
-    c.font=weight+' '+size+'px Inter,Arial,sans-serif';c.letterSpacing=spacing+'px';c.textAlign='center';
+  const font=(size,weight,spacing,family='Inter')=>{
+    c.font=weight+' '+size+'px '+family;c.letterSpacing=spacing+'px';c.textAlign='center';
   };
-  const label=(copy,y,size,weight,spacing,fill)=>{
-    font(size,weight,spacing);c.fillStyle=fill;c.fillText(copy,600,y);
+  const label=(copy,y,size,weight,spacing,fill,family)=>{
+    font(size,weight,spacing,family);c.fillStyle=fill;c.fillText(copy,600,y);
   };
   function wordmark(y,size) {
     font(size,715,-.049*size);
@@ -86,7 +86,7 @@ function drawCard(phase) {
     c.fillStyle=ivory(1);c.textAlign='left';c.fillText('TSI Lab',left+markWidth+gap,y);
   }
   wordmark(188,124);
-  label('Time Series Intelligence Lab',264,44,575,-1.5,ivory(1));
+  label('Time Series Intelligence Lab',263,51,700,-1.12,ivory(1),'"EB Garamond"');
   label('Pusan National University',324,35,490,-.85,ivory(.8));
   return canvas.toDataURL('image/png').split(',')[1];
 }
@@ -97,7 +97,9 @@ function drawCard(phase) {
     const page=await browser.newPage();
     await page.goto(pathToFileURL(path.join(root,'index.html')).href);
     await page.evaluate(async()=>{
-      await Promise.all([480,555,685,735].map(w=>document.fonts.load(w+' 100px Inter')));
+      for(const font of ['715 124px Inter','700 51px "EB Garamond"','490 35px Inter']){
+        if(!(await document.fonts.load(font)).length)throw new Error('Missing font: '+font);
+      }
       const canvas=document.createElement('canvas');canvas.id='share';canvas.width=2400;canvas.height=1200;
       document.body.append(canvas);
     });

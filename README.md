@@ -152,6 +152,10 @@ Leave unverified affiliations blank for Stop Loss Decisions. Do not infer affili
 
 ## Interface
 
+Heading styles in `design.css` use the locally hosted EB Garamond variable font for Latin text and Noto Serif KR 600 for Hangul. Inter is used for body text, the wordmark and navigation. IBM Plex Mono is used for dates and identifiers. Font licenses are in `fonts/`.
+
+After adding Korean titles, run `npm run build -- --refresh-korean` with Node 20 or newer and commit the updated `fonts/noto-serif-kr-600.woff2`. This optional command sends the distinct, sorted Hangul syllables to Google Fonts to generate a small subset. Regular builds and page visits use local files. New syllables use system fallback fonts until the next refresh.
+
 Teaching has its own `#teaching` page. The old `#for-students?section=teaching` links still work, including links with a focus target. For Students contains the Reading list and Admissions. The legacy `#vacant` URL opens Admissions. The Publications link opens the paper archive directly and its adjacent menu includes Press coverage at `#news`. The legacy `#research-explorer` URL opens Publications. Research-direction links can prefill publication searches with `#publications?q=Portfolio`. The responsive menu, filters, disclosures, and language controls support keyboard access. React is bundled locally.
 
 Members use Korean names followed by English names in parentheses. Students have a compact roster, alphabetized by Korean name within each program, without research-interest labels or portraits. The PI profile shows a portrait, biography and resource links. Its Positions and Awards tabs support keyboard navigation. Existing English spellings were restored from the previous site records. The six newly added members' spellings were approved by the owner on 2026-10-08. Page headings omit promotional subtitles.

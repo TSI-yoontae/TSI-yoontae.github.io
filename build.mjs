@@ -68,6 +68,28 @@ for (const {file, locale, url, title, description, alt} of entries) {
 }
 console.log('Built site.bundle.js, index.html and lab.html.');
 
+// Only the explicit refresh sends the sorted set of distinct syllables to Google Fonts.
+if (process.argv.includes('--refresh-korean')) {
+  const text = [...source, ...entries.map(entry => Object.values(entry).join(' '))].join('\n');
+  const syllables = [...new Set(text.match(/[가-힣]/gu))].sort().join('');
+  if (!syllables) throw new Error('No Korean text found');
+  const fetchFont = async url => {
+    const response = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36' },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!response.ok) throw new Error('Font request failed with HTTP ' + response.status);
+    return response;
+  };
+  const css = await (await fetchFont('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&text=' + encodeURIComponent(syllables))).text();
+  const urls = [...css.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\) format\('woff2'\)/g)];
+  if (urls.length !== 1) throw new Error('Expected one Noto Serif KR subset');
+  const bytes = Buffer.from(await (await fetchFont(urls[0][1])).arrayBuffer());
+  if (bytes.toString('ascii', 0, 4) !== 'wOF2') throw new Error('Invalid WOFF2 file');
+  await writeFile(path.join(root, 'fonts/noto-serif-kr-600.woff2'), bytes);
+  console.log('Refreshed Noto Serif KR for ' + syllables.length + ' syllables.');
+}
+
 if (process.argv.includes('--serve')) {
   const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf' };

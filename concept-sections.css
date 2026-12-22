@@ -244,7 +244,7 @@
 .page-enter[data-page]:not([data-page="home"]) .project-status::before { content:""; width:4px; height:4px; border-radius:50%; background:var(--tsi-line-strong); }
 .page-enter[data-page]:not([data-page="home"]) .project-status.status-ongoing::before { background:var(--tsi-accent); }
 .page-enter[data-page]:not([data-page="home"]) .project-body { padding:0; min-width:0; }
-.page-enter[data-page]:not([data-page="home"]) .project-body h3 { margin:0; font-size:20px; font-weight:550; line-height:1.5; letter-spacing:-.025em; color:var(--tsi-ink); word-break:keep-all; overflow-wrap:anywhere; }
+.page-enter[data-page]:not([data-page="home"]) .project-body h3 { margin:0; font:600 20px/1.5 var(--lab-serif); letter-spacing:-.03em; color:var(--tsi-ink); word-break:keep-all; overflow-wrap:anywhere; }
 .page-enter[data-page]:not([data-page="home"]) .project-collaboration { margin-top:4px; color:var(--tsi-body); font-size:15px; line-height:1.6; }
 .page-enter[data-page]:not([data-page="home"]) .project-organization { margin-top:7px; color:var(--tsi-muted); font-size:14px; line-height:1.65; }
 .page-enter[data-page]:not([data-page="home"]) .project-role { color:var(--tsi-body); font-size:14px; line-height:1.6; margin-top:7px; }

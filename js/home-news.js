@@ -114,7 +114,9 @@ const NewsDate = ({ date }) => (
 
 window.NewsTabContent = () => (
     <>
-        <PageIntro title="Press coverage" />
+        <PageIntro title="Press coverage">
+            <a className="text-link" href="#publications">All publications <ArrowIcon /></a>
+        </PageIntro>
         <ul className="press-list">
             {window.TSI_Data.press.map(article => (
                 <li key={article.href}>

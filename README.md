@@ -25,7 +25,7 @@ Use `npm run dev` to build and start a local preview at http://127.0.0.1:8765. A
 - `js/tabs/Publications.js`: shared author, affiliation, and venue rendering for Publications and Year in Review.
 - `js/tabs/Project.js` supplies the project records shared by Projects and Year in Review. Use `titleEn` and `organizationEn` for English translations and `projectRolesEn` for role names. List the corresponding entries from `projectInstitutions` in the `institutions` array. Linked logos can appear with or without an amount. Translations, institution names and optional `keywords` are searchable.
 - `js/tabs/Home.js`: research directions and selected papers, including seminar links.
-- `js/tabs/Teaching.js` keeps courses and PDF links in `labCourses`. Industry training and guest lectures belong in `teachingEngagements` and appear without a materials prompt. Keep each engagement ID stable for search links.
+- `js/tabs/Teaching.js` keeps courses and PDF links in `labCourses`. Industry training and guest lectures belong in `teachingEngagements`. All entries have a stable ID for `#teaching?focus=...` search links and an icon in `teaching/`. Only courses with PDFs display a materials disclosure.
 - `js/tabs/ForStudents.js`: student section navigation, books, and research resources.
 - `js/tabs/Vacant.js`: admission policies and English/Korean profile copy.
 - `js/tabs/YearInReview.js`: annual views derived from the shared records.
@@ -58,6 +58,10 @@ The files in `funders/` are local copies of the institutions' artwork. Each logo
 - [National University of Singapore](https://nus.edu.sg/) · [horizontal signature](https://www.comp.nus.edu.sg/~gilbert/nus_logo.jpeg)
 - [BK21 FOUR](https://bk21four.nrf.re.kr/) · [program logo](https://bk21four.nrf.re.kr/image/logo.png)
 - [Ministry of Science and ICT](https://www.msit.go.kr/) · [Korean signature](https://www.msit.go.kr/images/user/sub/dm_mi_horizontal_kr_big.svg)
+
+## Teaching icons
+
+Optimization, foundation models and financial applications use original subject illustrations. The guest lecture uses a drawing of Oxford's Radcliffe Camera. Python Programming uses the [Python Software Foundation's standalone logo](https://www.python.org/community/logos/). HINT uses the [Hyundai symbol](https://www.hyundaiusa.com/content/dam/hyundai/us/com/image/general/icons/navigation/hyundai-logo.svg). The icons are decorative because the adjacent text identifies each subject and institution.
 
 ## Publication icons
 
@@ -148,7 +152,7 @@ Leave unverified affiliations blank for Stop Loss Decisions. Do not infer affili
 
 ## Interface
 
-For Students contains the Reading list, Admissions, and Teaching. The legacy `#vacant` and `#teaching` URLs open the corresponding sections. The legacy `#research-explorer` URL opens Publications. Research-direction links can prefill publication searches with `#publications?q=Portfolio`. The responsive menu, filters, disclosures, and language controls support keyboard access. React is bundled locally.
+Teaching has its own `#teaching` page. The old `#for-students?section=teaching` links still work, including links with a focus target. For Students contains the Reading list and Admissions. The legacy `#vacant` URL opens Admissions. The Publications link opens the paper archive directly and its adjacent menu includes Press coverage at `#news`. The legacy `#research-explorer` URL opens Publications. Research-direction links can prefill publication searches with `#publications?q=Portfolio`. The responsive menu, filters, disclosures, and language controls support keyboard access. React is bundled locally.
 
 Members use Korean names followed by English names in parentheses. Students have a compact roster, alphabetized by Korean name within each program, without research-interest labels or portraits. The PI profile shows a portrait, biography and resource links. Its Positions and Awards tabs support keyboard navigation. Existing English spellings were restored from the previous site records. The six newly added members' spellings were approved by the owner on 2026-10-08. Page headings omit promotional subtitles.
 

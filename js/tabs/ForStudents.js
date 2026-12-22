@@ -31,7 +31,6 @@ window.ForStudentsTabContent = ({ section }) => {
     const sections = [
         { id: 'reading', label: 'Reading list', href: '#for-students', Content: StudentReadingList },
         { id: 'admissions', label: 'Admissions', href: '#for-students?section=admissions', Content: AdmissionsSection },
-        { id: 'teaching', label: 'Teaching', href: '#for-students?section=teaching', Content: TeachingSection },
     ];
     const active = sections.find(item => item.id === section) || sections[0];
     const { Content } = active;

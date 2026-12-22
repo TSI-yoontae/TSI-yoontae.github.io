@@ -135,18 +135,7 @@
 .page-enter[data-page="research-explorer"] .terminal-actions { color: var(--tsi-on-dark-muted); }
 .page-enter[data-page="research-explorer"] .terminal-actions button { color: var(--tsi-on-dark); border-color: var(--tsi-on-dark-muted); border-radius: 3px; }
 
-/* Teaching and reference reading. */
-.student-section[data-student-section="teaching"] .course-grid { gap: 20px; }
-.student-section[data-student-section="teaching"] .course-card { border: 0; border-top: 1px solid var(--concept-line); border-radius: 0; background: transparent; }
-.student-section[data-student-section="teaching"] .course-meta { background: transparent; border: 0; padding: 10px 0 0; font-size: 14px; }
-.student-section[data-student-section="teaching"] .course-meta > .mono { color: var(--concept-accent); }
-.student-section[data-student-section="teaching"] .course-card h2 { font: 400 23px/1.35 var(--lab-serif); padding: 10px 0 14px; }
-.student-section[data-student-section="teaching"] .course-materials { margin: 0 0 14px; }
-.student-section[data-student-section="teaching"] .course-materials summary { font-size: 14px; }
-.student-section[data-student-section="teaching"] .course-materials li a { padding: 10px 0; font-size: 14px; }
-.student-section[data-student-section="teaching"] .course-materials li a:hover { color: var(--concept-accent); }
-.student-section[data-student-section="teaching"] .file-type { color: var(--concept-muted); font-size: 12px; }
-.student-section[data-student-section="teaching"] .course-no-materials { padding: 0 0 16px; font-size: 14px; }
+/* Reference reading. */
 .page-enter[data-page="for-students"] .reading-search { background: var(--concept-paper); border: 1px solid var(--tsi-line-strong); }
 .page-enter[data-page="for-students"] .reading-list { border: 0; border-block: 1px solid var(--concept-line); border-radius: 0; }
 .page-enter[data-page="for-students"] .reading-group summary { background: var(--concept-paper); padding: 18px 12px; }
@@ -230,7 +219,6 @@
     .page-enter[data-page="research-explorer"] .desk-paper-list { height: 270px; }
     .page-enter[data-page="research-explorer"] .desk-document { padding: 20px 17px; }
     .page-enter[data-page="research-explorer"] .desk-document h2 { font-size: 22px; }
-    .student-section[data-student-section="teaching"] .course-card h2 { font-size: 22px; }
     .page-enter[data-page="for-students"] .reading-group summary { padding: 17px 8px; gap: 12px; }
     .page-enter[data-page="for-students"] .reading-group summary h2 { font-size: 19px; }
     .page-enter[data-page="for-students"] :is(.reading-group li a,.unlinked-resource) { padding: 14px 8px; }
@@ -310,9 +298,6 @@
 .page-enter[data-page]:not([data-page="home"]) .filter-button:hover { background:var(--tsi-surface); color:var(--tsi-ink); }
 .page-enter[data-page]:not([data-page="home"]) .filter-button.is-active { background:transparent; color:var(--tsi-ink); border-bottom-color:var(--tsi-accent); font-weight:600; }
 .page-enter[data-page]:not([data-page="home"]) :is(.year-switcher,.language-switcher) { background:transparent; border:0; border-bottom:1px solid var(--tsi-line); border-radius:0; padding:0; }
-.student-section[data-student-section="teaching"] .course-meta { color:var(--tsi-muted); }
-.student-section[data-student-section="teaching"] .course-materials summary { color:var(--tsi-body); }
-.student-section[data-student-section="teaching"] .course-materials li a,
 .page-enter[data-page="for-students"] .reading-group li a,
 .page-enter[data-page="research-explorer"] :is(.research-figure figcaption a,.figure-dialog-caption a) {
     color:var(--tsi-accent);
@@ -320,7 +305,6 @@
     text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);
     text-underline-offset:.2em;
 }
-.student-section[data-student-section="teaching"] .course-materials li a:hover { background:var(--tsi-surface); color:var(--tsi-accent); }
 .page-enter[data-page="for-students"] .reading-group summary>.mono { color:var(--tsi-muted); }
 .page-enter[data-page="for-students"] .reading-group summary .disclosure-symbol { color:var(--tsi-accent); }
 .page-enter[data-page="for-students"] .reading-group[open]>summary { background:var(--tsi-surface); }

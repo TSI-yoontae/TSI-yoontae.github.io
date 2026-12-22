@@ -12,7 +12,7 @@ const labSearchIndex = () => {
         ['Press coverage', '#news', 'news media 언론 보도 소식 뉴스'],
         ['Year in Review', '#year-in-review', 'annual report record statistics 연간 성과 실적 통계'],
         ['Reading list', '#for-students', 'for students books resources reference 학생 추천도서 자료 도서'],
-        ['Teaching', '#for-students?section=teaching', 'for students classes courses lectures 강의 수업 교과목'],
+        ['Teaching', '#teaching', 'classes courses lectures 강의 수업 교과목'],
         ['Home', '#home', 'TSI Lab time series intelligence Pusan National University research areas updates 부산대학교 연구실 소개 연구분야'],
     ];
     const papers = [...publications, ...workingPapers].map(paper => {
@@ -44,8 +44,8 @@ const labSearchIndex = () => {
             keywords: [project.period, project.role, projectRolesEn[project.role], project.organization, project.organizationEn,
                 project.keywords, ...(project.institutions || []).map(org => org.name)].join(' '),
         }))],
-        ['Teaching', teachingEngagements.map(entry => ({
-            title: entry.title, href: '#for-students?section=teaching&focus=' + entry.id,
+        ['Teaching', [...labCourses, ...teachingEngagements].map(entry => ({
+            title: entry.title, href: '#teaching?focus=' + entry.id,
             note: [entry.category, entry.institution, entry.term, entry.duration].filter(Boolean).join(' · '),
             keywords: [entry.role, entry.keywords].join(' '),
         }))],

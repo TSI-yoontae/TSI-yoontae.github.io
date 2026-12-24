@@ -57,6 +57,9 @@ window.TSI_Data.venueMetrics = {
         acceptance: { rate: 100 * 79 / 200, year: 2023, source: 'https://note.com/japan_d2/n/n6e06bf3a07c2' },
         oral: { rate: 7.2, year: 2023, note: 'Oral rate provided by TSI Lab' },
     },
+    'cnsns': {
+        acceptance: { rate: 17, approximate: true, reportedIn: 2026, source: 'https://scienceaijournal.com/journals/communications-in-nonlinear-science-and-numerical-simulation-1007-5704' },
+    },
     'expert-systems-with-applications': {
         acceptance: { rate: 11, reportedIn: 2026, source: 'https://manusights.com/blog/expert-systems-with-applications-submission-guide' },
     },
@@ -132,6 +135,20 @@ window.TSI_Data.publications = [
             { text: "code", href: "https://github.com/Yoontae6719/Signature-Informed-Transformer-For-Asset-Allocation" } 
         ], 
         topics: ["Portfolio Theory", "Deep Learning"] 
+    },
+    {
+        id: "[J9]",
+        researchAreas: ["dl"],
+        title: "Exact Worst-Case Data Deletion as an Order-Statistic Equilibrium Problem in Scalar Nonlinear M-Estimation",
+        authors: [
+            { name: "Yoontae Hwang", isHighlight: true }
+        ],
+        venue: "Communications in Nonlinear Science and Numerical Simulation (CNSNS) · 2026",
+        metricsKey: 'cnsns',
+        links: [
+            { text: "GitHub", href: "https://github.com/TSI-yoontae/exact-worst-case-data-deletion" }
+        ],
+        topics: ["Data Deletion", "Order Statistics", "M-Estimation", "Robust Statistics", "OSIF"]
     },
     {
         id: "[C14]",

@@ -187,7 +187,7 @@ const UpdatesPanel = ({ tabId, updates, selected }) => {
                 <div>
                     <h3>{item.link ? <a href={item.link}>{item.title} <ArrowIcon diagonal={!item.link.startsWith('#')} /></a> : item.title}</h3>
                     {item.detail && <p lang={/^[가-힣]/.test(item.detail) ? 'ko' : undefined}>{item.detail}
-                    {item.source && <> <a href={item.source}>Conference results</a></>}</p>}
+                    {item.source && <> <a href={item.source} target="_blank" rel="noopener noreferrer">{item.sourceLabel}</a></>}</p>}
                 </div>
             </li>)}
         </ul>

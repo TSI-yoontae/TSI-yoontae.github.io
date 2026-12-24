@@ -1,4 +1,15 @@
+const cnsnsPaper = window.TSI_Data.publications.find(paper => paper.id === '[J9]');
+
 window.TSI_Data.news = [
+    {
+        date: '2026-12',
+        category: 'Publications',
+        title: 'CNSNS accepts Yoontae Hwang’s paper on worst-case data deletion',
+        detail: 'The paper gives exact bounds on how much a scalar estimate can change when a fixed number of observations are removed.',
+        link: '#publications?q=' + encodeURIComponent(cnsnsPaper.id),
+        source: cnsnsPaper.links.find(link => link.text === 'GitHub')?.href,
+        sourceLabel: 'Code on GitHub',
+    },
     {
         date: '2026-11',
         category: 'Funding',
@@ -13,6 +24,7 @@ window.TSI_Data.news = [
         detail: 'Four lab papers were selected for oral presentation. The conference selected 52 of 1,019 submissions for oral presentation (5.1%).',
         link: '#publications?q=ICAIF%202026',
         source: 'https://icaif2026.org/accepted-papers/',
+        sourceLabel: 'Conference results',
     },
     { date: '2026-10', category: 'Recognition', title: 'Yoontae Hwang named NeurIPS 2026 Top Reviewer' },
     {

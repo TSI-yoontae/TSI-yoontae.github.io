@@ -130,6 +130,7 @@ const publicationIcons = {
     'ACL 2025': 'venues/acl-2025.png',
     'AAAI 2025': 'venues/aaai-2025.svg',
     'KDD 2024': 'venues/kdd-2024.jpg',
+    'Communications in Nonlinear Science and Numerical Simulation (CNSNS)': 'venues/cnsns.jpg',
     'Expert Systems with Applications': 'venues/eswa.jpg',
     'Journal of Applied Physics': 'venues/jap.webp',
     'The Journal of Portfolio Management': 'venues/jpm.webp',
@@ -154,7 +155,8 @@ const PublicationEntry = ({ paper }) => {
     const kind = getPublicationKind(paper.id);
     const [showDetails, setShowDetails] = React.useState(false);
     const hasDetails = paper.authors?.some(author => author.affiliations?.length) || getPublicationMetrics(paper).some(item => !item.inlineRate);
-    const primary = paper.links?.find(link => ['ACM', 'arXiv', 'paper'].includes(link.text));
+    const primary = paper.links?.find(link => ['ACM', 'arXiv', 'paper'].includes(link.text))
+        ?? paper.links?.find(link => link.text === 'GitHub');
     return (
         <article className="publication-entry">
             <div className="publication-index">
